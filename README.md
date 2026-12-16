@@ -4,13 +4,17 @@
 
 - **冲煮**：按上次参数快速记一杯，记录粉量、水温、研磨、评分
 - **豆仓**：录入咖啡豆（支持多产地拼配），按豆袋上的写法搜索产区，选烘焙商；看养豆、赏味期
-- **地图**：
-  - 产区地图：世界地图 → 国家 → 大区 / 下属产区边界，喝过的自动点亮
+- **地图**（都能拖动、双指 / 滚轮缩放）：
+  - 产区地图：世界地图 → 点国家放大 → 大区 / 下属产区边界，喝过的自动点亮
   - 烘焙商地图：可缩放世界地图，按城市标记值得买的烘焙商（含 Roastful 2024 Top 100），可打卡
   - 咖啡馆地图：World's 100 Best Coffee Shops，可打卡
-- **数据**：全部存在本机浏览器里（local-first），可导出
+- **账号与同步**（可选）：邮箱注册登录，手机电脑同步。记录默认先存在本机，上传方式自己选：
+  - **实时上传**：每次保存后自动上传
+  - **攒着再传**（默认）：点「上传 N 条」时一起传
+  - **不上传**：只存在这台设备
+  - 私密的冲煮记录、示例数据永远不上传
 
-纯静态网站，不需要构建，没有后端。
+纯静态网站，不需要构建。`config.js` 留空时是「本地模式」，不需要任何账号。
 
 ---
 
@@ -40,7 +44,19 @@ python3 -m http.server 8000
 3. **Framework Preset** 选 **Other**；Build Command、Output Directory 都留空。不需要环境变量。
 4. 点 **Deploy**，几十秒后得到网址，如 `https://coffee-connection-xxx.vercel.app`。
 
-### 3. 装到手机主屏幕
+### 3. ★ 建 Supabase 数据库（开账号同步才需要）
+
+1. 登录 https://supabase.com ，点 **New project**（建议单独建一个，别和球星卡共用：以后同学注册的账号不会混进去）。区域选 **Frankfurt（eu-central）**；以后主要给国内用，可考虑新加坡或东京。
+2. 左侧 **SQL Editor → New query**，把 `supabase/schema.sql` 全部粘进去，点 **Run**，看到 *Success* 即可（可重复运行）。
+3. 左侧 **Authentication → Sign In / Providers**：确认 Email 开启。
+   - 自己和几个同学试用：可以关掉 **Confirm email**，注册后直接登录。
+   - 开着的话：到 **Authentication → URL Configuration**，把 **Site URL** 改成 Vercel 网址，确认邮件里的链接才会跳回 App。
+4. **Project Settings → API**（或 **Data API**），复制 **Project URL** 和 **anon public** key。
+5. 把这两样填进仓库里的 `config.js`（在 GitHub 网页上点文件 → 铅笔图标编辑 → Commit），或者发给 Claude 帮你填。Vercel 会自动重新部署。
+
+> anon key 本来就是给网页公开用的；数据安全靠 `schema.sql` 里的行级权限，每个账号只能读写自己的记录。**不要**把 service_role key 放进 `config.js`。
+
+### 4. 装到手机主屏幕
 
 - **iPhone**：Safari 打开网址 → 底部「分享」→「添加到主屏幕」
 - **安卓**：Chrome 打开 → 菜单 →「安装应用」或「添加到主屏幕」
@@ -57,18 +73,24 @@ python3 -m http.server 8000
 git add -A && git commit -m "说明" && git push
 ```
 
-改了 `index.html` 或 `map.json` 后，把 `sw.js` 第一行的 `cc-v1` 改成 `cc-v2`（依次递增），手机上才会换掉旧缓存。
+改了 `map.json`、图标或 `vendor/` 里的文件后，把 `sw.js` 里的 `cc-v2` 改成 `cc-v3`（依次递增），手机上才会换掉旧缓存。`index.html` 和 `config.js` 是联网优先，不用改版本号。
 
 ## 注意
 
 - **国内访问**：`*.vercel.app` 在中国大陆经常打不开。国内同学可以先用离线单文件版；以后正式给国内用户，需要国内云 + 备案域名，或绑定自己的域名再看连通性。
-- **数据在本机**：现在没有账号和同步，换浏览器或清缓存会丢数据，记得用「数据」导出备份。
+- **数据在本机**：没登录、或选了「不上传」时，换浏览器或清缓存会丢数据。
+- **同步规则**：每条记录（豆子、冲煮、打卡）单独同步；本机改过还没传的以本机为准，其余以云端为准。删除也会同步。
+- **Supabase 免费版**：项目连续一周没有访问会自动暂停，数据不丢，后台点 **Restore** 即可。
+- **国内访问 Supabase**：`*.supabase.co` 在国内也可能慢或不通；同步失败时 App 照常可用，记录留在本机，下次再传。
 - **地图**：中国、印度等有争议边界的国家不做高亮多边形（国内发布地图需审图号）。
 
 ## 项目结构
 
 ```
 index.html            整个 App（HTML + CSS + JS）
+config.js             Supabase 地址和 anon key（留空 = 本地模式）
+supabase/schema.sql   同步表结构 + 行级权限
+vendor/supabase.js    Supabase 官方浏览器版（2.120.1），只在配置了服务器时加载
 map.json              地图数据（世界、各产国产区边界、可缩放世界地图）
 sw.js                 Service Worker：离线缓存
 manifest.webmanifest  PWA 信息（名字、图标、主题色）
