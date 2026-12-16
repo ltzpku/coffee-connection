@@ -478,7 +478,7 @@ function loadSb(){return new Promise((ok,no)=>{if(window.supabase)return ok();co
 async function sb(){if(!SBOK)return null;if(SB)return SB;await loadSb();if(SB)return SB;
   SB=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'cc-auth'}});
   SB.auth.onAuthStateChange((ev,ses)=>{const u=ses&&ses.user||null;if((u&&u.id)===(AU&&AU.id))return;AU=u;setTimeout(onUser,0)});return SB}
-function onUser(){if(AU){if(S.sync.uid&&S.sync.uid!==AU.id){S.sync.h={};S.sync.last=null}S.sync.uid=AU.id;save0();doSync()}header();if(!$('#sheet').hidden&&$('.acct'))sData()}
+function onUser(){if(AU){if(S.sync.uid&&S.sync.uid!==AU.id){S.sync.h={};S.sync.last=null}S.sync.uid=AU.id;const db=new Set(S.beans.filter(b=>b.demo).map(b=>b.id));if(db.size||S.brews.some(r=>r.demo)){S.beans=S.beans.filter(b=>!b.demo);S.brews=S.brews.filter(r=>!r.demo&&!db.has(r.beanId));render()}save0();doSync()}header();if(!$('#sheet').hidden&&$('.acct'))sData()}
 function syncSoon(){if(!AU||S.sync.mode!=='live')return;clearTimeout(sT);sT=setTimeout(()=>doSync(),1500)}
 const fmtT=t=>{const d=new Date(t);return(d.toDateString()===new Date().toDateString()?'今天 ':(d.getMonth()+1)+'月'+d.getDate()+'日 ')+p2(d.getHours())+':'+p2(d.getMinutes())};
 const errTxt=e=>{const m=String(e&&e.message||e||'');return/invalid login/i.test(m)?'邮箱或密码不对':/not confirmed/i.test(m)?'邮箱还没确认，去邮箱点确认链接':/already registered|already been registered/i.test(m)?'这个邮箱已经注册过，直接登录':/fetch|network|load/i.test(m)?'连不上服务器（网络问题）':/rate limit/i.test(m)?'操作太频繁，稍后再试':m.slice(0,80)};
@@ -728,7 +728,7 @@ document.addEventListener('input',e=>{
 document.addEventListener('change',e=>{if(B&&e.target.dataset.b){B[e.target.dataset.b]=e.target.value;if(e.target.id==='b-country'){const sc=$('.panel').scrollTop;sNewBean();$('.panel').scrollTop=sc}}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet()});
 
-const APPV='0.2.2'; // 每次发布新版本：这里和 version.json 一起改
+const APPV='0.2.3'; // 每次发布新版本：这里和 version.json 一起改
 async function chkUpd(manual){try{const r=await fetch('/version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json(),nw=!!(j.v&&j.v!==APPV);$('#upd').hidden=!nw;if(manual&&!nw)toast('已经是最新版 '+APPV)}catch(e){if(manual)toast('检查失败：连不上服务器')}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)chkUpd()});
 const MAPV='2'; // map.json 改了就加 1，避免浏览器用旧缓存
@@ -743,7 +743,7 @@ async function loadGeo(){
 }
 function start(d){
   let saved=null;try{const r=localStorage.getItem(KEY);if(r)saved=JSON.parse(r)}catch(e){}
-  S=(d&&d.beans)?d:(saved&&saved.beans?saved:seed());
+  S=(d&&d.beans)?d:(saved&&saved.beans?saved:{beans:[],brews:[],visits:{},rv:{},sample:false});
   S.beans.forEach(b=>{if(b.farm===undefined){const r=(REG[b.country]||[]).find(r=>(b.region||'').includes(r[0]));b.farm=r?(b.region.replace(r[0],'').replace(/^[·\s]+|[·\s]+$/g,'')):(b.region||'');b.region=r?r[0]:''}});
   mig(S);
   loadGeo();
