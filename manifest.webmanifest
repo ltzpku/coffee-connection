@@ -1,0 +1,16 @@
+{
+  "name": "Coffee Connection",
+  "short_name": "Coffee",
+  "description": "手冲冲煮记录、豆仓、产区地图和烘焙商地图",
+  "lang": "zh-CN",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#2e1c13",
+  "background_color": "#2e1c13",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

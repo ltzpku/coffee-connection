@@ -1,0 +1,661 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2e1c13">
+<meta name="description" content="Coffee Connection：手冲咖啡冲煮记录、豆仓、产区地图和烘焙商地图">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Coffee">
+<style>body{margin:0}[hidden]{display:none!important}</style>
+<title>Coffee Connection</title></head><body>
+<meta name="claude:search" content="一个手冲咖啡记录 App 的可点击原型，名为 Coffee Connection。可以把咖啡豆录入豆仓、按上次参数快速记一杯冲煮、查看养豆和赏味期状态，喝过的豆子会在世界地图上点亮产国；另有烘焙商地图（值得买的烘焙商，入库时选烘焙商会自动点亮）和咖啡馆地图（世界百佳咖啡馆，可打卡）；点进国家能看到大区和下属产区的边界；入库时可按豆袋上的写法搜索产地并多选。界面是深咖啡色顶栏、樱桃红强调色的手机应用样式，类似冲煮日志、咖啡手帐或咖啡豆库存管理工具。">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f7f4f0,#140e0b);--card:light-dark(#ffffff,#1f1712);--ink:light-dark(#21160f,#f2ebe4);--mut:light-dark(#76665a,#b1a194);
+--line:light-dark(#e8e0d7,#33261d);--top:light-dark(#2e1c13,#0d0806);--topink:#f6eee6;--acc:light-dark(#c9372a,#ff6450);--acc2:light-dark(#fbe3df,#3a1914);
+--amb:light-dark(#b9770f,#f0b03c);--amb2:light-dark(#fbefd6,#3a2a0e);--chip:light-dark(#f1ebe4,#2a1f18)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow:hidden}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.num{font-family:Outfit,"Noto Sans SC",sans-serif;font-variant-numeric:tabular-nums}
+#app{height:100%;max-width:560px;margin:0 auto;display:flex;flex-direction:column;background:var(--bg);position:relative}
+@media(min-width:600px){#app{border-inline:1px solid var(--line)}}
+header{background:var(--top);color:var(--topink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));flex:none}
+.hrow{display:flex;align-items:center;gap:10px}
+.logo{display:flex;align-items:flex-end;gap:6px;color:#fbf3ea}
+.logo-s{height:34px;width:auto;display:block}
+.logo small{font-weight:500;font-size:12px;opacity:.6;padding-bottom:4px}
+.hbtn{margin-left:auto;min-height:36px;padding:0 12px;border-radius:18px;border:1px solid #ffffff33;color:var(--topink);font-size:13px}
+.htitle{font-size:28px;font-weight:900;line-height:1.1;margin:14px 0 4px}
+.hsub{font-size:13px;opacity:.72}
+.cta{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:50px;margin-top:14px;border-radius:14px;background:var(--acc);color:#fff;font-weight:700;font-size:16px}
+main{flex:1;overflow-y:auto;overflow-x:hidden;padding:16px max(16px,env(safe-area-inset-left,0px)) 24px max(16px,env(safe-area-inset-right,0px));-webkit-overflow-scrolling:touch}
+h2{font-size:17px;font-weight:700;margin:22px 0 10px;display:flex;align-items:baseline;gap:8px}
+h2:first-child{margin-top:4px}
+h2 span{font-size:12px;font-weight:400;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.list{display:grid;gap:10px}
+.sample{font-size:12px;color:var(--mut);margin:10px 0 0}
+.pill{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:11px;font-size:12px;font-weight:500;white-space:nowrap}
+.p-best{background:var(--acc2);color:var(--acc)}.p-rest{background:var(--amb2);color:var(--amb)}.p-old,.p-done{background:var(--chip);color:var(--mut)}
+.bn{font-weight:700;font-size:16px;line-height:1.3}
+.meta{font-size:13px;color:var(--mut)}
+.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.sp{margin-left:auto}
+.last{margin-top:10px;padding:10px 12px;border-radius:12px;background:var(--chip);font-size:13px}
+.last b{font-weight:500}
+.go{margin-top:10px;width:100%;min-height:44px;border-radius:12px;border:1.5px solid var(--acc);color:var(--acc);font-weight:700}
+.bar{height:6px;border-radius:3px;background:var(--chip);overflow:hidden;margin:10px 0 4px}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:3px}
+.week{background:var(--top);color:var(--topink);border:0}
+.wgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0 12px}
+.wgrid div{text-align:center}
+.wgrid b{display:block;font-size:24px;line-height:1.1}
+.wgrid span{font-size:12px;opacity:.7}
+.wbtn{width:100%;min-height:44px;border-radius:12px;background:#ffffff1a;color:var(--topink);font-weight:500}
+.hist{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.hist:last-child{border-bottom:0}
+.dt{text-align:center;font-size:12px;color:var(--mut);line-height:1.2}
+.dt b{display:block;font-size:20px;color:var(--ink)}
+.stars{color:var(--acc);font-size:13px;letter-spacing:1px}
+.vis{font-size:11px;color:var(--mut);text-align:right}
+.empty{text-align:center;padding:28px 12px;color:var(--mut);font-size:14px}
+nav{flex:none;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);background:var(--card);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+nav button{min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;color:var(--mut)}
+nav button svg{width:22px;height:22px}
+nav button[aria-current=page]{color:var(--acc);font-weight:700}
+.mapw{overflow-x:auto;border-radius:16px;background:var(--top);margin:0 0 8px}
+.mapw svg{display:block;width:100%;min-width:720px;height:auto}
+.cmap{border-radius:16px;background:var(--top);overflow:hidden;margin:0 0 8px}
+.cmap svg{display:block;width:100%;height:auto}
+.mapw text,.cmap text{paint-order:stroke;stroke:#1a100b;stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+.back{min-height:40px;padding:0 12px 0 8px;border-radius:20px;background:var(--chip);font-size:14px;font-weight:500}
+.loading{height:220px;border-radius:16px;background:var(--top);color:#f6eee6aa;display:grid;place-items:center;font-size:14px}
+.mstat{display:flex;align-items:baseline;gap:6px}
+.mstat b{font-size:40px;line-height:1;font-weight:700}
+.stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.stamp{border:1.5px dashed var(--line);border-radius:12px;padding:10px;text-align:left;min-height:64px}
+.stamp.on{border:1.5px solid var(--acc);background:var(--acc2)}
+.stamp.sel{box-shadow:0 0 0 3px var(--acc)}
+.stamp b{display:block;font-size:14px}
+.stamp .en{display:block;font-size:11px;opacity:.75;overflow-wrap:anywhere}
+.stamp span{font-size:12px;color:var(--mut)}
+.stamp.on span{color:var(--acc)}
+.cont{font-size:13px;color:var(--mut);margin:16px 0 8px}
+.zwrap{position:relative;height:min(62vh,470px);border-radius:16px;overflow:hidden;background:var(--top);margin-bottom:8px}
+#zmap{width:100%;height:100%;display:block;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+#zmap.drag{cursor:grabbing}
+.zl{fill:#4a3226}
+.zc{fill:#6b4b38;stroke:#d9b8a0;stroke-opacity:.55;stroke-width:.8;cursor:pointer}
+.zc.on{fill:#8a644d;stroke:#fff;stroke-opacity:.95;stroke-width:1.6}
+.zp{cursor:pointer}
+.zp .d{fill:#f6eee6;stroke:#2e1c13;stroke-width:1.5}
+.zp .d.l{fill:var(--acc);stroke:#fff}.zp .d.w{fill:#f0b03c}
+.zp.sel .d{stroke:#fff;stroke-width:3}
+.zp .cnt{font:700 9px Outfit,"Noto Sans SC",sans-serif;fill:#2e1c13;text-anchor:middle;pointer-events:none}
+.zp .d.l+.cnt{fill:#fff}
+.zp .cl{font:500 12px "Noto Sans SC",system-ui,sans-serif;fill:#f6eee6;paint-order:stroke;stroke:#1a100b;stroke-width:3px;stroke-linejoin:round;display:none;pointer-events:none}
+#zmap.lab .zp .cl,.zp.ic .cl,.zp.sel .cl{display:block}
+.zp.sel .cl{font-weight:700;fill:#fff}
+.zbtn{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;gap:6px}
+.zbtn button{min-width:44px;min-height:44px;border-radius:12px;background:#fffffff2;color:#2e1c13;font-size:20px;font-weight:700;box-shadow:0 1px 4px #0004}
+.zbtn button.t{font-size:12px;padding:0 6px}
+.zhint{position:absolute;left:10px;bottom:10px;font-size:11px;color:#f6eee6aa;pointer-events:none}
+.city{display:grid;gap:6px;margin-top:8px}
+.shop{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:10px;align-items:center;text-align:left;width:100%;padding:10px 12px}
+.shop.sel{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
+.shop .rk{font-size:17px;font-weight:700;color:var(--mut);text-align:center}
+.shop .si b{display:block;font-size:15px;line-height:1.3}
+.shop .st{font-size:12px;font-weight:700}.shop .st.b{color:var(--acc)}.shop .st.w{color:var(--amb)}
+/* sheet */
+[hidden]{display:none!important}
+#sheet{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center;background:#0008}
+.panel{width:100%;max-width:560px;max-height:92%;overflow-y:auto;background:var(--bg);border-radius:20px 20px 0 0;padding:6px 16px calc(20px + env(safe-area-inset-bottom,0px))}
+.grab{width:40px;height:4px;border-radius:2px;background:var(--line);margin:6px auto 8px}
+.phead{display:flex;align-items:center;gap:8px;position:sticky;top:-6px;background:var(--bg);padding:8px 0;z-index:2}
+.phead h3{margin:0;font-size:19px;font-weight:900}
+.x{margin-left:auto;min-width:44px;min-height:44px;font-size:22px;color:var(--mut)}
+.lbl{font-size:13px;color:var(--mut);margin:14px 0 6px;display:flex;gap:8px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:38px;padding:0 12px;border-radius:19px;background:var(--chip);font-size:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--acc);color:#fff;font-weight:500}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.fld{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 10px}
+.fld span{display:block;font-size:12px;color:var(--mut)}
+.fld input,.fld select{width:100%;border:0;background:none;font-size:18px;padding:2px 0;outline:none}
+.fld input.s,.fld select{font-size:16px}
+.fld:focus-within{border-color:var(--acc)}
+.ratio{display:flex;align-items:center;gap:10px;margin-top:8px;font-size:13px;color:var(--mut)}
+.ratio b{font-size:18px;color:var(--ink)}
+.timer{display:flex;align-items:center;gap:10px;background:var(--top);color:var(--topink);border-radius:14px;padding:10px 12px;margin-top:8px}
+.timer .t{font-size:30px;font-weight:700;flex:1}
+.timer button{min-height:44px;padding:0 16px;border-radius:12px;background:var(--acc);color:#fff;font-weight:700}
+.timer button.ghost{background:#ffffff1a}
+.starsel{display:flex;gap:4px}
+.starsel button{width:44px;height:44px;font-size:28px;color:var(--line)}
+.starsel button.on{color:var(--acc)}
+textarea{width:100%;min-height:64px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px;font-size:16px;resize:vertical}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--chip);border-radius:12px;padding:3px;gap:3px}
+.seg button{min-height:40px;border-radius:9px;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--card);font-weight:700;box-shadow:0 1px 3px #0002}
+.hint{font-size:12px;color:var(--mut);margin-top:6px}
+.save{width:100%;min-height:52px;border-radius:14px;background:var(--acc);color:#fff;font-weight:700;font-size:16px;margin-top:18px}
+.save:disabled{opacity:.4}
+.sec{width:100%;min-height:44px;border-radius:12px;background:var(--chip);font-weight:500;margin-top:8px}
+.danger{color:var(--acc)}
+.kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}
+.kv div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.kv span{display:block;font-size:12px;color:var(--mut)}
+.kv b{font-size:17px}
+.share{background:var(--top);color:var(--topink);border-radius:18px;padding:18px;margin-top:6px}
+.share .big{font-size:44px;font-weight:700;line-height:1}
+.share .tagl{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.share .tagl span{background:#ffffff1a;border-radius:10px;padding:2px 8px;font-size:12px}
+#toast{position:fixed;left:50%;bottom:calc(76px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:22px;font-size:14px;z-index:30;max-width:90%;text-align:center}
+@media(prefers-reduced-motion:no-preference){.panel{animation:up .22s ease-out}@keyframes up{from{transform:translateY(40px);opacity:.6}}}
+</style>
+
+<div id="app">
+<header id="hd"></header>
+<main id="main"></main>
+<nav id="nav">
+<button data-act="tab" data-v="brew"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c0 1.5 1.5 1.5 1.5 3M12 3c0 1.5 1.5 1.5 1.5 3"/></svg>冲煮</button>
+<button data-act="tab" data-v="beans"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 4h12l1 4v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V8z"/><path d="M5 8h14"/><ellipse cx="12" cy="14.5" rx="2.6" ry="3.6"/><path d="M12 11c-.8 1.2-.8 5.8 0 7"/></svg>豆仓</button>
+<button data-act="tab" data-v="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg>地图</button>
+</nav>
+</div>
+<div id="sheet" hidden></div>
+<div id="toast" hidden></div>
+
+<script type="application/json" id="geo">{"c":[["埃塞俄比亚","非洲","231",39.5,8],["肯尼亚","非洲","404",37.9,0.2],["卢旺达","非洲","646",29.9,-2],["布隆迪","非洲","108",29.9,-3.4],["乌干达","非洲","800",32.4,1.3],["坦桑尼亚","非洲","834",35,-6.3],["刚果（金）","非洲","180",28.9,-1.8],["马拉维","非洲","454",33.9,-11.5],["赞比亚","非洲","894",28,-13.5],["津巴布韦","非洲","716",30,-19],["也门","亚洲","887",44,15.5],["哥伦比亚","中南美洲","170",-74,4.6],["巴拿马","中南美洲","591",-80.5,8.6],["哥斯达黎加","中南美洲","188",-84,9.9],["危地马拉","中南美洲","320",-90.4,15.4],["萨尔瓦多","中南美洲","222",-89,13.7],["洪都拉斯","中南美洲","340",-86.9,14.8],["尼加拉瓜","中南美洲","558",-85.5,12.7],["墨西哥","中南美洲","484",-99,19],["牙买加","中南美洲","388",-77.3,18.1],["多米尼加","中南美洲","214",-70.5,18.9],["厄瓜多尔","中南美洲","218",-78.5,-1.5],["秘鲁","中南美洲","604",-75.5,-9.5],["玻利维亚","中南美洲","068",-64.5,-16.5],["巴西","中南美洲","076",-50,-12],["美国·夏威夷","中南美洲","840",-155.5,19.6],["中国·云南","亚洲","156",100.4,23.5],["缅甸","亚洲","104",96.5,21.5],["泰国","亚洲","764",100,16],["老挝","亚洲","418",104.5,17.5],["越南","亚洲","704",106.5,14.5],["印度","亚洲","356",76.5,13],["印度尼西亚","亚洲","360",113,-1.5],["菲律宾","亚洲","608",122,13],["巴布亚新几内亚","大洋洲","598",145,-6.5]],"pts":["中国·云南","印度","美国·夏威夷","刚果（金）"],"nohl":["中国·云南","印度"],"r":{"埃塞俄比亚":[["西达玛",38.65,6.65,"Sidama / Sidamo","西达玛州（大区）","",["Sidamo","Sidama Zone"]],["盖德奥",38.25,6.1,"Gedeo / Yirgacheffe 产区","南埃塞俄比亚州（大区）","",["Gedeo","Gedio","耶加雪菲产区","Yirgacheffe region"]],["古吉",38.85,5.9,"Guji","奥罗米亚州（大区）","",[]],["吉马",36.85,7.8,"Jimma / Djimmah","奥罗米亚州（大区）","",["Jimma","Djimmah","Coche"]],["西阿西",38.8,7.1,"West Arsi","奥罗米亚州（大区）","",[]],["布拉",38.8,6.45,"Bura","西达玛州","西达玛",["Bura","Keramo"]],["博纳祖里亚",38.9,6.55,"Bona Zuria","西达玛州","西达玛",[]],["希雷",38.62,6.3,"Chire","西达玛州","西达玛",[]],["达拉",38.45,6.45,"Dara","西达玛州","西达玛",[]],["耶加雪菲",38.2,6.16,"Yirgacheffe","盖德奥区","盖德奥",["Yirgachefe","Yrgacheffe","耶加"]],["科契尔",38.26,6.0,"Kochere","盖德奥区","盖德奥",["Kochore","Kochere"]],["吉迪布",38.3,5.88,"Gedeb","盖德奥区","盖德奥",["Gedeb","Gedeb Banko"]],["温纳戈",38.33,6.32,"Wenago","盖德奥区","盖德奥",[]],["罕贝拉",38.55,5.95,"Hambela","古吉区","古吉",["Hambella","Hambela Wamena","Dimtu","Buku"]],["夏奇索",38.9,5.75,"Shakiso","古吉区","古吉",["Shakisso","Odo Shakiso","Sakicha"]],["乌拉嘉",38.72,6.2,"Uraga","古吉区","古吉",["Uraga","Raro","Haru"]],["本莎",38.82,6.55,"Bensa","西达玛州","西达玛",["Bensa","Shantawene","Daye"]],["阿贝冈纳",38.72,6.72,"Arbegona","西达玛州","西达玛",["Arbegona","Arbe Gonna"]],["阿列塔翁多",38.42,6.6,"Aleta Wondo","西达玛州","西达玛",[]],["南森波",38.85,6.92,"Nensebo","西阿西区","西阿西",[]],["利姆",37.2,8.05,"Limu","吉马区","吉马",["Limu","Limmu","Limu Kossa"]],["阿嘎罗",36.65,7.85,"Agaro / Gomma","吉马区","吉马",["Agaro","Gomma","Goma"]],["雅尤",35.85,8.4,"Yayu","伊卢巴博尔区","",["Yayu","Illubabor","Ilubabor"]],["卡法",36.25,7.3,"Kaffa","卡法区","",["Kaffa","Keffa","Kafa","Dakiti"]],["盖沙",35.55,7.45,"Gesha","西南州","卡法",["Gesha","Geisha village","瑰夏村"]],["班其马吉",35.58,6.95,"Bench Maji","西南州","",["Bench Maji","Bench Sheko","Mizan"]],["列坎普提",36.55,9.08,"Lekempti / Nekemte","东沃莱加区","",["Lekempti","Nekemte","Wollega","Wellega"]],["金比",35.83,9.17,"Gimbi","西沃莱加区","",[]],["哈拉",42.12,9.31,"Harrar","东哈勒尔盖区","",["Harrar","Harar","Hararghe","Harerge"]]],"肯尼亚":[["涅里",36.95,-0.42,"Nyeri","中部","",["Nyeri","Othaya","Mathira","Tetu"]],["基里尼亚加",37.3,-0.5,"Kirinyaga","中部","",["Kirinyaga","Kerugoya"]],["穆兰卡",37.0,-0.78,"Murang'a","中部","",["Murang'a","Muranga","Thika"]],["基安布",36.83,-1.1,"Kiambu","中部","",[]],["恩布",37.6,-0.48,"Embu","东部","",[]],["梅鲁",37.65,0.05,"Meru","东部","",["Meru","Mt. Kenya"]],["马查科斯",37.26,-1.52,"Machakos","东部","",[]],["基西",34.77,-0.68,"Kisii","西部","",[]],["克里乔",35.28,-0.37,"Kericho","裂谷","",[]],["纳库鲁",36.07,-0.3,"Nakuru","裂谷","",[]],["楠迪",35.1,0.18,"Nandi","裂谷","",[]],["埃尔贡山",34.56,0.75,"Mt. Elgon / Bungoma","西部","",[]],["特兰斯恩佐亚",35.0,1.02,"Trans-Nzoia","裂谷","",[]]],"卢旺达":[["尼亚马舍克",29.12,-2.35,"Nyamasheke","西部省","",[]],["鲁兹济",28.95,-2.55,"Rusizi","西部省","",[]],["卡龙吉",29.38,-2.07,"Karongi","西部省","",[]],["鲁齐罗",29.33,-1.93,"Rutsiro","西部省","",[]],["鲁巴武",29.27,-1.68,"Rubavu / Gisenyi","西部省","",[]],["胡耶",29.74,-2.6,"Huye","南部省","",[]],["尼亚鲁古鲁",29.55,-2.72,"Nyaruguru","南部省","",[]],["尼亚马加贝",29.48,-2.45,"Nyamagabe","南部省","",[]],["恩扬扎",29.75,-2.35,"Nyanza","南部省","",[]],["加肯克",29.78,-1.69,"Gakenke","北部省","",[]],["鲁林多",29.98,-1.73,"Rulindo","北部省","",[]]],"布隆迪":[["卡扬扎",29.62,-2.92,"Kayanza","北部","",[]],["恩戈齐",29.83,-2.91,"Ngozi","北部","",[]],["基龙多",30.1,-2.58,"Kirundo","北部","",[]],["穆因加",30.34,-2.84,"Muyinga","东北","",[]],["卡鲁济",30.17,-3.1,"Karuzi","中部","",[]],["基特加",29.92,-3.43,"Gitega","中部","",[]],["穆拉姆维亚",29.62,-3.27,"Muramvya","中部","",[]],["布琼布拉乡村",29.45,-3.4,"Bujumbura Rural","西部","",[]]],"乌干达":[["布吉苏",34.32,1.08,"Bugisu / Mt. Elgon","东部，埃尔贡山西坡","",[]],["卡普乔鲁瓦",34.45,1.4,"Kapchorwa","东部，埃尔贡山北坡","",[]],["鲁文佐里",30.05,0.3,"Rwenzori","西部，卡塞塞","",[]],["西尼罗",30.9,2.5,"West Nile","西北，佐姆博","",[]],["基索罗",29.69,-1.28,"Kisoro","西南","",[]],["布谢尼",30.19,-0.54,"Bushenyi","西南，罗布斯塔为主","",[]]],"坦桑尼亚":[["乞力马扎罗",37.35,-3.25,"Kilimanjaro","北部","",[]],["阿鲁沙",36.75,-3.3,"Arusha / Mt. Meru","北部","",[]],["卡拉图",35.65,-3.35,"Karatu / Oldeani","北部，恩戈罗恩戈罗","",[]],["塔里梅",34.4,-1.35,"Tarime","北部，马拉","",[]],["卡盖拉",31.5,-1.5,"Kagera","西北，罗布斯塔为主","",[]],["基戈马",30.2,-4.4,"Kigoma","西部","",[]],["莫罗戈罗",37.65,-7.0,"Morogoro","东部","",[]],["姆贝亚",33.45,-8.9,"Mbeya","南部高地","",[]],["姆博齐",32.95,-9.1,"Mbozi / Songwe","南部高地","",[]],["姆宾加",34.99,-10.94,"Mbinga / Ruvuma","南部","",[]]],"刚果（金）":[["南基伍",28.85,-2.5,"South Kivu","基伍湖西岸","",[]],["北基伍",29.2,-1.2,"North Kivu","鲁文佐里南麓","",[]],["伊图里",30.2,1.6,"Ituri","东北","",[]]],"马拉维":[["米苏库",33.55,-9.7,"Misuku Hills","北部，奇蒂帕","",[]],["姆祖祖",34.0,-11.45,"Mzuzu / Viphya","北部","",[]]],"赞比亚":[["卡萨马",31.2,-10.2,"Kasama","北部省","",[]],["纳空德",32.75,-9.35,"Nakonde","姆钦加省","",[]]],"津巴布韦":[["奇平格",32.62,-20.2,"Chipinge","东部高地","",[]],["洪德谷",32.8,-18.3,"Honde Valley / Nyanga","东部高地","",[]]],"也门":[["哈拉兹",43.65,15.12,"Haraz","萨那省西部","",["Haraz","Haraaz","Haraazi"]],["巴尼马塔尔",44.0,15.3,"Bani Matar","萨那省","",["Bani Matar","Matari"]],["海马",43.82,15.02,"Haymah","萨那省","",["Haymah","Haimi"]],["巴尼伊斯梅尔",43.55,15.6,"Bani Ismail","哈杰省","",["Bani Ismail","Ismaeli"]],["布拉",43.4,14.85,"Bura'a","荷台达省山区","",[]],["雷马",43.7,14.65,"Raymah","雷马省","",[]],["安尼斯",44.05,14.62,"Anis","扎玛尔省","",[]],["伊卜",44.18,13.97,"Ibb","伊卜省","",[]],["萨达",43.76,16.94,"Sa'dah","萨达省","",[]],["亚法",45.25,13.55,"Yafa","拉赫季省","",[]]],"哥伦比亚":[["薇拉",-75.55,2.25,"Huila","南部","",["Huila","Pitalito","Acevedo","San Agustín","La Plata","Palestina","Bruselas"]],["考卡",-76.6,2.4,"Cauca","西南","",["Cauca","Inzá","Inza","Popayán","Piendamó","El Tambo"]],["纳里尼奥",-77.3,1.2,"Nariño","西南","",["Nariño","Narino","Buesaco","La Unión","Tablón de Gómez","Aponte","Pasto"]],["托利马",-75.2,4.0,"Tolima","中部","",["Tolima","Planadas","Chaparral","Ataco"]],["安蒂奥基亚",-75.6,6.2,"Antioquia","西北","",["Antioquia","Urrao","Jardín","Ciudad Bolívar"]],["卡尔达斯",-75.5,5.25,"Caldas","咖啡三角","",[]],["里萨拉尔达",-75.9,5.0,"Risaralda","咖啡三角","",[]],["金迪奥",-75.68,4.45,"Quindío","咖啡三角","",[]],["考卡山谷",-76.4,3.9,"Valle del Cauca","西部","",["Valle del Cauca","Valle","Trujillo","Caicedonia"]],["昆迪纳马卡",-74.3,4.8,"Cundinamarca","中部","",[]],["博亚卡",-73.3,5.6,"Boyacá","东部","",[]],["桑坦德",-73.1,6.6,"Santander","东北","",[]],["北桑坦德",-72.7,7.9,"Norte de Santander","东北","",[]],["塞萨尔",-73.3,10.2,"Cesar / Perijá","北部","",[]],["圣玛尔塔内华达山",-74.0,10.85,"Sierra Nevada de Santa Marta","北部，马格达莱纳","",["Sierra Nevada","Santa Marta","Magdalena"]],["卡克塔",-75.6,1.6,"Caquetá","南部","",[]],["梅塔",-73.9,3.6,"Meta","东部","",[]],["卡萨纳雷",-72.6,5.3,"Casanare","东部","",[]]],"巴拿马":[["奇里基",-82.55,8.6,"Chiriquí","奇里基省（大区）","",["Chiriquí","Chiriqui","Tierras Altas"]],["博克特",-82.43,8.78,"Boquete","奇里基省","奇里基",["Boquete","Jaramillo","Cañas Verdes"]],["沃尔坎",-82.64,8.77,"Volcán","奇里基省","奇里基",["Volcán","Volcan","Bugaba","Cerro Punta","Candela"]],["雷纳西米恩托",-82.85,8.66,"Renacimiento","奇里基省","奇里基",[]],["科克莱",-80.4,8.55,"Coclé","中部","",[]]],"哥斯达黎加":[["塔拉珠",-84.05,9.65,"Tarrazú","圣何塞省南部","",["Tarrazú","Tarrazu","Los Santos","Dota","León Cortés"]],["西部山谷",-84.4,10.1,"West Valley","阿拉胡埃拉省","",["West Valley","Valle Occidental","Naranjo","Palmares","San Ramón","Grecia","Sarchí"]],["中央山谷",-84.1,9.97,"Central Valley","圣何塞-埃雷迪亚","",["Central Valley","Valle Central","Heredia","Alajuela","Poás","Barva","Sabanilla"]],["三河",-83.97,9.9,"Tres Ríos","卡塔戈省","",["Tres Ríos","Tres Rios","La Unión"]],["奥罗西",-83.85,9.78,"Orosi","卡塔戈省","",[]],["图里亚尔瓦",-83.68,9.9,"Turrialba","卡塔戈省","",[]],["布伦卡",-83.3,9.0,"Brunca","南部","",["Brunca","Pérez Zeledón","Coto Brus"]],["瓜纳卡斯特",-85.1,10.35,"Guanacaste","西北","",[]]],"危地马拉":[["安提瓜",-90.73,14.56,"Antigua","萨卡特佩克斯省","",["Antigua","Sacatepéquez"]],["阿卡特南果",-90.95,14.5,"Acatenango","奇马尔特南戈省","",["Acatenango","Chimaltenango"]],["阿蒂特兰",-91.2,14.7,"Atitlán","索洛拉省","",["Atitlán","Atitlan","Sololá","San Pedro La Laguna"]],["弗赖哈内斯",-90.45,14.45,"Fraijanes","危地马拉省","",["Fraijanes","Santa Rosa"]],["薇薇特南果",-91.47,15.32,"Huehuetenango","西北","",["Huehuetenango","Huehue","Cuchumatanes","La Libertad"]],["科万",-90.37,15.47,"Cobán","上韦拉帕斯省","",["Cobán","Coban","Alta Verapaz"]],["新东方",-89.5,14.8,"Nuevo Oriente","东部","",["Nuevo Oriente","Chiquimula","Jalapa","Zacapa"]],["圣马科斯",-91.8,14.96,"San Marcos","西部","",["San Marcos"]]],"萨尔瓦多":[["阿帕内卡-伊拉马特佩克",-89.7,13.88,"Apaneca-Ilamatepec","西部","",["Apaneca","Ilamatepec","Santa Ana","Ahuachapán","Sonsonate"]],["阿洛特佩克-梅塔潘",-89.3,14.35,"Alotepec-Metapán","西北","",["Alotepec","Metapán","Chalatenango","查拉特南戈"]],["巴尔萨莫-克萨尔特佩克",-89.3,13.6,"El Bálsamo-Quezaltepec","中西部","",["El Bálsamo","Quezaltepec","La Libertad","San Salvador volcano"]],["钦琼特佩克",-88.85,13.6,"Chinchontepec","中部","",["Chinchontepec","San Vicente","La Paz"]],["特卡帕-奇纳梅卡",-88.4,13.48,"Tecapa-Chinameca","东部","",["Tecapa","Chinameca","Usulután","Usulutan","San Miguel","Santiago de María"]],["卡卡瓦蒂克",-88.2,13.75,"Cacahuatique","东部","",["Cacahuatique","Morazán"]]],"洪都拉斯":[["科潘",-88.9,14.75,"Copán","西部","",["Copán","Ocotepeque","Corquín"]],["奥帕拉卡",-88.35,14.55,"Opalaca","西部","",["Opalaca","Lempira","Intibucá","Intibuca"]],["圣巴巴拉",-88.23,14.92,"Santa Bárbara","西北，奥帕拉卡北缘","",["Santa Bárbara","Santa Barbara"]],["蒙特西约斯",-87.95,14.15,"Montecillos","西南，马卡拉","",["Montecillos","La Paz","Marcala","Chinacla"]],["科马亚瓜",-87.6,14.5,"Comayagua","中部","",["Comayagua","Francisco Morazán","Siguatepeque"]],["埃尔帕拉伊索",-86.6,13.85,"El Paraíso","东南","",["El Paraíso","El Paraiso"]],["阿加尔塔",-85.9,14.95,"Agalta","东部，奥兰乔","",["Agalta","Olancho"]]],"尼加拉瓜":[["新塞哥维亚",-86.4,13.7,"Nueva Segovia","北部","",[]],["马德里斯",-86.48,13.45,"Madriz","北部","",[]],["埃斯特利",-86.35,13.1,"Estelí","北部","",[]],["希诺特加",-85.98,13.15,"Jinotega","中北部","",[]],["马塔加尔帕",-85.92,12.9,"Matagalpa","中部","",[]],["博阿科",-85.6,12.47,"Boaco","中部","",[]],["卡拉索",-86.2,11.8,"Carazo","南部高原","",[]]],"墨西哥":[["恰帕斯",-92.5,15.5,"Chiapas","南部","",["Chiapas","Soconusco","El Triunfo"]],["瓦哈卡",-96.5,15.95,"Oaxaca / Pluma","南部","",["Oaxaca","Pluma Hidalgo"]],["韦拉克鲁斯",-96.95,19.4,"Veracruz / Coatepec","东部","",["Veracruz","Coatepec","Xalapa"]],["普埃布拉",-97.5,20.0,"Puebla / Cuetzalan","中东部","",[]],["伊达尔戈",-98.6,20.9,"Hidalgo","中东部","",[]],["圣路易斯波托西",-99.0,21.4,"San Luis Potosí / Xilitla","中东部","",[]],["格雷罗",-100.4,17.3,"Guerrero / Atoyac","西南","",[]],["哈利斯科",-104.3,19.8,"Jalisco","西部","",[]],["纳亚里特",-104.9,21.5,"Nayarit","西部","",[]]],"牙买加":[["蓝山",-76.6,18.07,"Blue Mountain","东部","",["Blue Mountain","Jamaica Blue Mountain","JBM"]],["高山区",-77.3,18.15,"High Mountain","中部","",[]]],"多米尼加":[["巴拉奥纳",-71.2,18.1,"Barahona","西南","",[]],["内伊巴",-71.42,18.48,"Neyba","西南","",[]],["哈拉瓦科阿",-70.63,19.12,"Jarabacoa / Cibao","中部","",[]],["奥科亚",-70.5,18.55,"Ocoa","南部","",[]]],"厄瓜多尔":[["洛哈",-79.4,-4.0,"Loja","南部","",["Loja","Vilcabamba","Quilanga"]],["萨莫拉-钦奇佩",-78.95,-4.6,"Zamora-Chinchipe","东南","",[]],["埃尔奥罗",-79.7,-3.6,"El Oro","西南","",[]],["阿苏艾",-79.0,-3.1,"Azuay","南部","",[]],["玻利瓦尔",-79.1,-1.6,"Bolívar","中部","",[]],["马纳比",-80.2,-1.2,"Manabí","西部沿海","",[]],["皮钦查",-78.75,0.05,"Pichincha","北部","",["Pichincha","Nanegal","Nanegalito"]],["因巴布拉",-78.4,0.45,"Imbabura","北部","",["Imbabura","Intag"]],["卡尔奇",-78.0,0.75,"Carchi","北部","",[]]],"秘鲁":[["皮乌拉",-79.8,-4.8,"Piura","西北","",[]],["卡哈马卡",-78.85,-5.5,"Cajamarca / Jaén","北部","",["Cajamarca","Jaén","Jaen","San Ignacio"]],["亚马孙",-77.8,-6.2,"Amazonas","北部","",["Amazonas","Rodríguez de Mendoza"]],["圣马丁",-76.97,-6.4,"San Martín","北部","",[]],["瓦努科",-76.0,-9.3,"Huánuco","中部","",[]],["帕斯科",-75.27,-10.73,"Pasco / Villa Rica","中部","",["Pasco","Villa Rica","Oxapampa"]],["胡宁",-75.3,-11.1,"Junín / Chanchamayo","中部","",["Junín","Chanchamayo","Satipo"]],["库斯科",-72.7,-12.9,"Cusco / La Convención","南部","",["Cusco","Cuzco","La Convención","Quillabamba"]],["普诺",-69.47,-14.3,"Puno / Sandia","南部","",["Puno","Sandia","Tunki"]]],"玻利维亚":[["卡拉纳维",-67.57,-15.84,"Caranavi","拉巴斯省","",[]],["永加斯",-67.75,-16.25,"Yungas","拉巴斯省","",[]],["潘多",-67.5,-11.3,"Pando","北部","",[]],["科恰班巴",-65.4,-16.9,"Cochabamba / Chapare","中部","",[]],["圣克鲁斯",-63.9,-18.2,"Santa Cruz / Samaipata","东部","",[]],["塔里哈",-64.5,-22.0,"Tarija","南部","",[]]],"巴西":[["南米纳斯",-45.5,-21.6,"Sul de Minas","米纳斯吉拉斯州","",["Sul de Minas","South Minas"]],["曼蒂凯拉",-45.2,-22.3,"Mantiqueira de Minas","米纳斯吉拉斯州","",["Mantiqueira"]],["塞拉多",-46.9,-18.9,"Cerrado Mineiro","米纳斯吉拉斯州","",["Cerrado","Cerrado Mineiro"]],["马塔斯-德米纳斯",-42.1,-20.5,"Matas de Minas","米纳斯吉拉斯州","",[]],["韦尔滕特斯",-44.3,-21.2,"Campo das Vertentes","米纳斯吉拉斯州","",[]],["米纳斯高原",-42.6,-17.3,"Chapada de Minas","米纳斯吉拉斯州","",[]],["摩吉安娜",-47.4,-20.5,"Alta Mogiana","圣保罗州","",["Mogiana","Alta Mogiana","Franca"]],["平哈尔",-46.75,-22.2,"Pinhal","圣保罗州","",[]],["马里利亚-加尔萨",-49.8,-22.2,"Marília e Garça","圣保罗州","",[]],["圣埃斯皮里图山区",-41.0,-20.25,"Montanhas do Espírito Santo","圣埃斯皮里图州","",[]],["卡帕拉奥",-41.8,-20.5,"Caparaó","米纳斯/圣埃斯皮里图","",[]],["迪亚曼蒂纳高原",-41.4,-13.0,"Chapada Diamantina","巴伊亚州","",["Chapada Diamantina","Piatã","Piata"]],["孔基斯塔高原",-40.85,-14.85,"Planalto de Vitória da Conquista","巴伊亚州","",[]],["巴伊亚西部",-45.5,-12.2,"Oeste da Bahia","巴伊亚州","",[]],["北帕拉纳",-50.0,-23.3,"Norte Pioneiro do Paraná","巴拉那州","",[]],["朗多尼亚",-61.9,-11.0,"Matas de Rondônia","朗多尼亚州","",[]]],"美国·夏威夷":[["科纳",-155.92,19.55,"Kona","夏威夷岛","",["Kona","Holualoa"]],["卡乌",-155.6,19.2,"Ka'u","夏威夷岛","",["Ka'u","Kau"]],["普纳",-155.0,19.5,"Puna","夏威夷岛","",[]],["哈马库亚",-155.4,20.03,"Hāmākua","夏威夷岛","",[]],["毛伊",-156.33,20.8,"Maui","毛伊岛","",[]],["莫洛凯",-157.0,21.13,"Molokai","莫洛凯岛","",[]],["欧胡",-158.0,21.5,"O'ahu","欧胡岛","",[]],["考艾",-159.5,22.0,"Kauai","考艾岛","",[]]],"中国·云南":[["普洱",100.97,22.78,"Pu'er","滇南","",["Pu'er","Puer","思茅"]],["孟连",99.58,22.33,"Menglian","普洱市","",["Menglian"]],["西双版纳",100.8,22.0,"Xishuangbanna","滇南","",[]],["临沧",100.09,23.88,"Lincang","滇西南","",["Lincang","耿马","孟定"]],["保山",99.17,25.12,"Baoshan","滇西","",["Baoshan","潞江坝"]],["德宏",98.58,24.43,"Dehong","滇西","",["Dehong","芒市"]],["怒江",98.85,25.85,"Nujiang","滇西北","",[]],["大理",100.4,25.7,"Dali","滇西","",[]],["红河",103.4,23.36,"Honghe","滇南","",[]],["文山",104.25,23.37,"Wenshan","滇东南","",[]]],"缅甸":[["漾安",96.55,21.17,"Ywangan","掸邦","",[]],["彬乌伦",96.47,22.03,"Pyin Oo Lwin","曼德勒省","",[]],["东枝",97.03,20.78,"Taunggyi","掸邦","",[]]],"泰国":[["清迈",98.98,18.8,"Chiang Mai","北部","",[]],["清莱",99.83,19.9,"Chiang Rai / Doi Chaang","北部","",[]],["夜丰颂",97.97,19.3,"Mae Hong Son","北部","",[]],["楠府",100.77,18.78,"Nan","北部","",[]],["春蓬",99.18,10.5,"Chumphon","南部，罗布斯塔为主","",[]]],"老挝":[["波罗芬高原",106.2,15.2,"Bolaven Plateau","占巴塞省","",[]],["川圹",103.2,19.4,"Xieng Khouang","北部","",[]]],"越南":[["林同",108.45,11.95,"Lâm Đồng / Đà Lạt","西原","",[]],["多乐",108.05,12.67,"Đắk Lắk","西原","",[]],["嘉莱",108.0,13.98,"Gia Lai","西原","",[]],["溪山",106.73,16.63,"Khe Sanh","广治省","",[]],["山罗",103.9,21.3,"Sơn La","西北","",[]],["奠边",103.02,21.4,"Điện Biên","西北","",[]]],"印度":[["奇克马加卢尔",75.77,13.32,"Chikmagalur","卡纳塔克邦","",[]],["巴巴布丹吉里",75.72,13.55,"Bababudangiris","卡纳塔克邦","",[]],["曼贾拉巴德",75.75,12.95,"Manjarabad","卡纳塔克邦，哈桑","",[]],["库格",75.74,12.42,"Coorg","卡纳塔克邦","",[]],["比利吉里",77.2,11.95,"Biligiris","卡纳塔克邦/泰米尔纳德邦","",[]],["瓦亚纳德",76.13,11.7,"Wayanad","喀拉拉邦","",[]],["尼尔吉里",76.7,11.4,"Nilgiris","泰米尔纳德邦","",[]],["舍瓦罗伊",78.2,11.78,"Shevaroys","泰米尔纳德邦","",[]],["阿纳马莱",77.0,10.35,"Anamalais","泰米尔纳德邦","",[]],["普尔尼",77.5,10.25,"Pulneys","泰米尔纳德邦","",[]],["特拉凡科",77.0,9.6,"Travancore","喀拉拉邦","",[]],["阿拉库谷",82.87,18.33,"Araku Valley","安得拉邦","",[]]],"印度尼西亚":[["迦佑",96.85,4.6,"Gayo","苏门答腊，亚齐","",["Gayo","Aceh","Takengon"]],["西迪卡朗",98.32,2.75,"Sidikalang","苏门答腊，北苏门答腊","",[]],["林东",98.9,2.3,"Lintong","苏门答腊，北苏门答腊","",["Lintong","Lake Toba"]],["曼特宁",99.3,1.6,"Mandheling / Tapanuli","苏门答腊，北苏门答腊","",["Mandheling","Mandailing","Sumatra Mandheling"]],["克林芝",101.4,-1.9,"Kerinci","苏门答腊，占碑","",[]],["楠榜",104.5,-5.1,"Lampung","苏门答腊，罗布斯塔为主","",[]],["勿里安格",107.6,-7.1,"Preanger","西爪哇","",[]],["中爪哇",110.2,-7.3,"Central Java","中爪哇","",[]],["伊真",114.15,-8.05,"Ijen","东爪哇","",["Ijen","Java Ijen","East Java"]],["金塔马尼",115.35,-8.25,"Kintamani","巴厘岛","",[]],["坦博拉",118.0,-8.25,"Tambora","松巴哇岛","",[]],["巴贾瓦",120.98,-8.8,"Bajawa","弗洛勒斯岛","",[]],["托拉查",119.85,-3.05,"Toraja","苏拉威西岛","",["Toraja","Sapan"]],["卡洛西",119.8,-3.55,"Kalosi / Enrekang","苏拉威西岛","",["Kalosi","Enrekang"]],["瓦梅纳",138.95,-4.1,"Wamena / Baliem","巴布亚","",[]]],"菲律宾":[["本格特",120.6,16.45,"Benguet","吕宋岛北部","",[]],["萨加达",120.9,17.08,"Sagada","吕宋岛，山地省","",[]],["八打雁",121.05,13.95,"Batangas","吕宋岛南部","",[]],["布基农",125.0,8.0,"Bukidnon","棉兰老岛","",[]]],"巴布亚新几内亚":[["东部高地",145.4,-6.08,"Eastern Highlands","高地地区","",[]],["钦布",144.95,-6.05,"Chimbu / Simbu","高地地区","",[]],["吉瓦卡",144.6,-5.75,"Jiwaka","高地地区","",[]],["西部高地",144.25,-5.86,"Western Highlands","高地地区","",[]],["恩加",143.65,-5.45,"Enga","高地地区","",[]],["莫罗贝",146.7,-6.75,"Morobe","东部","",[]]]},"shops":[[1,"Onyx Coffee Lab","罗杰斯","美国",-94.12,36.33],[2,"Tim Wendelboe","奥斯陆","挪威",10.757,59.923],[3,"Alquimia Coffee","圣安娜","萨尔瓦多",-89.56,13.99],[4,"Only Coffee Project Crows Nest","悉尼","澳大利亚",151.2,-33.826],[5,"Toby's Estate Coffee Roasters","悉尼","澳大利亚",151.198,-33.888],[6,"Apartment Coffee","新加坡","新加坡",103.85,1.3],[7,"Gota Coffee Experts","维也纳","奥地利",16.37,48.21],[8,"Story of Ono","八打灵再也","马来西亚",101.62,3.11],[9,"Tropicalia Coffee","波哥大","哥伦比亚",-74.06,4.65],[10,"Tanat","巴黎","法国",2.38,48.86],[11,"FANKØR","基多","厄瓜多尔",-78.48,-0.18],[12,"Arcane Estate Coffee","纽约","美国",-74.0,40.73],[13,"Beta Coffee","悉尼","澳大利亚",151.21,-33.884],[14,"Nomadic Specialty Coffee","开罗","埃及",31.32,30.09],[15,"Nemesis Coffee","温哥华","加拿大",-123.11,49.285],[16,"Nomad Frutas Selectas","巴塞罗那","西班牙",2.18,41.39],[17,"Kafi Wasi Café Tostaduría","阿雷基帕","秘鲁",-71.54,-16.4],[18,"Benchmark Coffee","","阿联酋",null,null],[19,"Hola Coffee Lagasca","马德里","西班牙",-3.69,40.42],[20,"BlendIn Coffee Club","糖城（得州）","美国",-95.62,29.62],[21,"Holaste! Specialty Coffee","纳塔莱斯港","智利",-72.51,-51.73],[22,"Momos Coffee Flagship Store","釜山","韩国",129.08,35.2],[23,"Monotono Specialty Coffee","利马","秘鲁",-77.03,-12.125],[24,"Ult Coffee","大阪","日本",135.5,34.69],[25,"El Injerto Coffee Shop","危地马拉城","危地马拉",-90.51,14.595],[26,"Three Monkeys Coffee","利马","秘鲁",-77.035,-12.11],[27,"Proud Mary Coffee","墨尔本","澳大利亚",144.99,-37.8],[28,"Koffee Mameya Kakeru","东京","日本",139.8,35.68],[29,"Coffee Anthology","布里斯班","澳大利亚",153.03,-27.47],[30,"7g Roaster","维拉诺瓦-德盖亚（波尔图）","葡萄牙",-8.61,41.13],[31,"Espresso Alchemy","","中国",null,null],[32,"Coffeewerk + Press","戈尔韦","爱尔兰",-9.05,53.27],[33,"Typica Café","拉巴斯","玻利维亚",-68.13,-16.5],[34,"Yardstick","马尼拉","菲律宾",121.02,14.555],[35,"Histórico Café Tostador","圣克里斯托瓦尔-德拉斯卡萨斯","墨西哥",-92.64,16.74],[36,"Coffee Sind","台北","中国台湾",121.52,25.04],[37,"DeLafinca Specialty Coffee","","尼加拉瓜",null,null],[38,"Ottoman Coffeehouse","格拉斯哥","英国",-4.25,55.86],[39,"Casa Canela","","委内瑞拉",null,null],[40,"EspressoLab De Waterkant","开普敦","南非",18.42,-33.92],[41,"Seven Mystery","多伦多","加拿大",-79.26,43.77],[42,"Faro","罗马","意大利",12.5,41.91],[43,"Domestique","伯明翰（阿拉巴马）","美国",-86.8,33.52],[44,"Harvest Coffee","多哈","卡塔尔",51.55,25.37],[45,"Origen Tostadores de Café","利马","秘鲁",-77.04,-12.095],[46,"KEEP Coffee Roastery","高雄","中国台湾",120.32,22.64],[47,"Meet Lab Coffee","伊斯坦布尔","土耳其",29.06,40.97],[48,"Mulano Coffee Shop","皮尼亚斯","厄瓜多尔",-79.68,-3.68],[49,"The Golden Pig","圣佩德罗苏拉","洪都拉斯",-88.03,15.5],[50,"La Cabra","奥胡斯","丹麦",10.21,56.16],[51,"Birch Coffee","波特里（斯凯岛）","英国",-6.19,57.41],[52,"Ruli Coffee","大邱","韩国",128.6,35.87],[53,"Atte For Coffee","危地马拉城","危地马拉",-90.52,14.62],[54,"Single O","悉尼","澳大利亚",151.212,-33.886],[55,"Rubia Coffee Roasters","基加利","卢旺达",30.06,-1.95],[56,"Bob Coffee Lab","布加勒斯特","罗马尼亚",26.1,44.43],[57,"Unfiltered Coffee","都柏林","爱尔兰",-6.26,53.35],[58,"Tomorrow Coffee Roasters","台中","中国台湾",120.65,24.15],[59,"Ça Passe Crème","洛桑","瑞士",6.63,46.52],[60,"Eco Mapu Coffee","比亚里卡","智利",-72.23,-39.28],[61,"43.12 Coffee","瓦尔纳","保加利亚",27.91,43.21],[62,"Fika & Co. Cafe","曼谷","泰国",100.53,13.74],[63,"Ditta Artigianale","佛罗伦萨","意大利",11.26,43.77],[64,"Café Nativo","特古西加尔巴","洪都拉斯",-87.2,14.09],[65,"Caferatto","马尼萨莱斯","哥伦比亚",-75.51,5.07],[66,"Kross Coffee Roasters","哈尼亚（克里特岛）","希腊",24.02,35.51],[67,"Prevail Coffee","蒙哥马利（阿拉巴马）","美国",-86.3,32.38],[68,"MOK Coffee","布鲁塞尔","比利时",4.35,50.85],[69,"Azura – The Coffee Company","马斯喀特","阿曼",58.41,23.59],[70,"Puku Puku","利马","秘鲁",-77.03,-12.12],[71,"Little Victories Coffee","温哥华","加拿大",-123.1,49.27],[72,"Push x Pull","波特兰","美国",-122.65,45.52],[73,"Galani Coffee","亚的斯亚贝巴","埃塞俄比亚",38.77,9.01],[74,"Wake Up Coffee Lab","蓬塔阿雷纳斯","智利",-70.91,-53.16],[75,"Bouche","布鲁塞尔","比利时",4.37,50.83],[76,"Café de Reyes","克萨尔特南戈","危地马拉",-91.52,14.84],[77,"Savaya Coffee Market","图森","美国",-110.93,32.22],[78,"Coffee Stopover Black","台中","中国台湾",120.66,24.14],[79,"FUKU","阿姆斯特丹","荷兰",4.89,52.37],[80,"The Miners Coffee","布拉格","捷克",14.42,50.08],[81,"Cupping Café","圣保罗","巴西",-46.69,-23.55],[82,"Coffea","安提瓜","危地马拉",-90.73,14.56],[83,"D·Origen Coffee Roasters","巴塞罗那","西班牙",2.16,41.4],[84,"Coffee Stain","吉隆坡","马来西亚",101.66,3.17],[85,"The Dude Specialty Coffee","斯科普里","北马其顿",21.43,42.0],[86,"Story and Soil Coffee","哈特福德","美国",-72.68,41.76],[87,"Exploradores","墨西哥城","墨西哥",-99.16,19.42],[88,"The Folks","里斯本","葡萄牙",-9.14,38.72],[89,"Casa Barista & Co.","圣多明各","多米尼加",-69.89,18.47],[90,"Cypher Urban Roastery","迪拜","阿联酋",55.23,25.13],[91,"Cafetano Coffee Roasters","特古西加尔巴","洪都拉斯",-87.19,14.08],[92,"Coffee Five","里约热内卢","巴西",-43.18,-22.9],[93,"Kima Coffee","马拉加","西班牙",-4.42,36.72],[94,"Negro Cueva de Café","布宜诺斯艾利斯","阿根廷",-58.43,-34.59],[95,"Metric Coffee","芝加哥","美国",-87.66,41.89],[96,"El Terrible Juan Café","瓜达拉哈拉","墨西哥",-103.35,20.67],[97,"Flat White Specialty Coffee","多哈","卡塔尔",51.53,25.29],[98,"Cafeoteca","圣何塞","哥斯达黎加",-84.07,9.94],[99,"Surry Hills Coffee","布宜诺斯艾利斯","阿根廷",-58.42,-34.58],[100,"Vacation Coffee","墨尔本","澳大利亚",144.97,-37.81]],"sc":{"美国":"840","挪威":"578","萨尔瓦多":"222","澳大利亚":"036","新加坡":"702","奥地利":"040","马来西亚":"458","哥伦比亚":"170","法国":"250","厄瓜多尔":"218","埃及":"818","加拿大":"124","西班牙":"724","秘鲁":"604","智利":"152","韩国":"410","日本":"392","危地马拉":"320","葡萄牙":"620","爱尔兰":"372","玻利维亚":"068","菲律宾":"608","墨西哥":"484","中国台湾":"158","英国":"826","南非":"710","意大利":"380","卡塔尔":"634","土耳其":"792","洪都拉斯":"340","丹麦":"208","卢旺达":"646","罗马尼亚":"642","瑞士":"756","保加利亚":"100","泰国":"764","希腊":"300","比利时":"056","阿曼":"512","埃塞俄比亚":"231","荷兰":"528","捷克":"203","巴西":"076","北马其顿":"807","多米尼加":"214","阿联酋":"784","阿根廷":"032","哥斯达黎加":"188","瑞典":"752","德国":"276","立陶宛":"440","拉脱维亚":"428","爱沙尼亚":"233","斯洛文尼亚":"705","克罗地亚":"191","匈牙利":"348","中国香港":"344","中国":"156","芬兰":"246"},"ro":[["tim-wendelboe","Tim Wendelboe","奥斯陆","挪威",10.757,59.923,["rf","eo"],"Roastful 第 1 名",1],["coffee-collective","Coffee Collective","腓特烈斯贝（哥本哈根）","丹麦",12.53,55.68,["rf","eo","med"],"Roastful 第 2 名",2],["april","April Coffee","哥本哈根","丹麦",12.55,55.69,["rf"],"Roastful 第 3 名",3],["sey","SEY Coffee","纽约（布鲁克林）","美国",-73.93,40.71,["rf","cr"],"Roastful 第 4 名；社区排名 #13",4],["la-cabra","La Cabra","哥本哈根","丹麦",12.57,55.68,["rf","eo"],"Roastful 第 5 名",5],["koppi","Koppi","赫尔辛堡","瑞典",12.7,56.05,["rf"],"Roastful 第 6 名",6],["nomad","Nomad Coffee","巴塞罗那","西班牙",2.18,41.39,["rf","cr"],"Roastful 第 7 名；社区排名 #2",7],["onyx","Onyx Coffee Lab","罗杰斯","美国",-94.12,36.33,["rf","cr","eo"],"Roastful 第 8 名；社区排名 #7",8],["ona","ONA Coffee","堪培拉","澳大利亚",149.13,-35.28,["rf"],"Roastful 第 9 名",9],["manhattan","Manhattan Coffee Roasters","鹿特丹","荷兰",4.47,51.92,["rf","eo"],"Roastful 第 10 名",10],["friedhats","Friedhats","阿姆斯特丹","荷兰",4.88,52.36,["rf","eo"],"Roastful 第 11 名",11],["kawa","KAWA","巴黎","法国",2.37,48.87,["rf"],"Roastful 第 12 名",12],["dak","DAK Coffee Roasters","阿姆斯特丹","荷兰",4.9,52.37,["rf","cr","eo"],"Roastful 第 13 名；社区排名 #1",13],["momos","Momos Coffee","釜山","韩国",129.08,35.2,["rf","eo"],"Roastful 第 14 名",14],["archers","Archers Coffee","沙迦","阿联酋",55.4,25.35,["rf"],"Roastful 第 15 名",15],["heart","Heart Coffee","波特兰（俄勒冈）","美国",-122.66,45.52,["rf"],"Roastful 第 16 名",16],["morgon","Morgon Coffee Roasters","哥德堡","瑞典",11.96,57.7,["rf"],"Roastful 第 17 名",17],["leaves","Leaves Coffee Roasters","东京","日本",139.79,35.7,["rf","eo","med"],"Roastful 第 18 名",18],["prodigal","Prodigal","博尔德","美国",-105.27,40.01,["rf","cr","eo"],"Roastful 第 19 名；社区排名 #59",19],["market-lane","Market Lane Coffee","墨尔本","澳大利亚",144.98,-37.77,["rf","med"],"Roastful 第 20 名",20],["colonna","Colonna Coffee","布里斯托","英国",-2.59,51.45,["rf","eo"],"Roastful 第 21 名",21],["code-black","Code Black Coffee","墨尔本（布伦瑞克）","澳大利亚",144.96,-37.77,["rf"],"Roastful 第 22 名",22],["mame","MAME","苏黎世","瑞士",8.54,47.38,["rf","eo"],"Roastful 第 22 名",22],["passenger","Passenger Coffee","兰开斯特（宾州）","美国",-76.31,40.04,["rf","cr"],"Roastful 第 24 名；社区排名 #16",24],["square-mile","Square Mile Coffee","伦敦","英国",-0.06,51.53,["rf","eo"],"Roastful 第 24 名",24],["glitch","Glitch Coffee & Roasters","东京","日本",139.76,35.69,["rf"],"Roastful 第 26 名",26],["ilse","Ilse Coffee","北迦南（康州）","美国",-73.33,42.02,["rf"],"Roastful 第 27 名",27],["assembly","Assembly Coffee","伦敦","英国",-0.11,51.46,["rf"],"Roastful 第 28 名",28],["drop-coffee","Drop Coffee","斯德哥尔摩","瑞典",18.07,59.32,["rf","med"],"Roastful 第 29 名",29],["hex","Hex Coffee","夏洛特","美国",-80.84,35.23,["rf"],"Roastful 第 29 名",29],["weekenders","Weekenders Coffee","京都","日本",135.765,35.005,["rf"],"Roastful 第 31 名",31],["rosso","Rosso Coffee Roasters","卡尔加里","加拿大",-114.04,51.03,["rf"],"Roastful 第 32 名",32],["five-elephant","Five Elephant","柏林","德国",13.43,52.5,["rf"],"Roastful 第 33 名",33],["calendar","Calendar Coffee","戈尔韦","爱尔兰",-9.05,53.27,["rf"],"Roastful 第 34 名",34],["gardelli","Gardelli Specialty Coffees","弗利","意大利",12.04,44.22,["rf"],"Roastful 第 34 名",34],["proud-mary","Proud Mary","墨尔本","澳大利亚",144.99,-37.8,["rf","eo","med"],"Roastful 第 36 名",36],["luna","Luna Coffee","温哥华","加拿大",-123.1,49.27,["rf","cr","eo"],"Roastful 第 37 名；社区排名 #22",37],["oma","OMA Coffee Roaster","香港","中国香港",114.19,22.28,["rf"],"Roastful 第 37 名",37],["rose","Rose Coffee","苏黎世","瑞士",8.53,47.37,["rf"],"Roastful 第 37 名",37],["tandem","Tandem Coffee Roasters","波特兰（缅因）","美国",-70.26,43.66,["rf","cr"],"Roastful 第 37 名；社区排名 #40",37],["the-barn","The Barn","柏林","德国",13.4,52.53,["rf","eo"],"Roastful 第 37 名",37],["philocoffea","Philocoffea","船桥","日本",139.98,35.69,["rf"],"Roastful 第 42 名",42],["monogram","Monogram Coffee","卡尔加里","加拿大",-114.06,51.04,["rf","cr","eo"],"Roastful 第 43 名；社区排名 #15",43],["hatch","Hatch Coffee","马卡姆","加拿大",-79.34,43.86,["rf","cr","eo","rd"],"Roastful 第 44 名；社区排名 #19",44],["black-white","Black & White Coffee Roasters","韦克福里斯特（北卡）","美国",-78.51,35.98,["rf","cr","eo","rd"],"Roastful 第 45 名；社区排名 #8",45],["subtext","Subtext Coffee Roasters","多伦多","加拿大",-79.4,43.66,["rf","eo","rd"],"Roastful 第 46 名",46],["swerl","Swerl Coffee Roasters","法尔肯贝里","瑞典",12.49,56.9,["rf"],"Roastful 第 47 名",47],["kurasu","Kurasu","京都","日本",135.76,35.0,["rf","eo"],"Roastful 第 48 名",48],["botz","Botz Coffee","怀廷（印第安纳）","美国",-87.49,41.68,["rf"],"Roastful 第 49 名",49],["one-half","One Half Coffee","八打灵再也","马来西亚",101.61,3.11,["rf"],"Roastful 第 49 名",49],["20grams","20grams Coffee Roastery","新加坡","新加坡",103.84,1.29,["rf"],"Roastful Top 100",100],["amoc","A Matter of Concrete","鹿特丹","荷兰",4.48,51.915,["rf","cr","eo"],"Roastful Top 100；社区排名 #49",100],["amor-perfecto","Amor Perfecto","波哥大","哥伦比亚",-74.05,4.66,["rf"],"Roastful Top 100",100],["apollons-gold","Apollon's Gold","东京","日本",139.7,35.66,["rf"],"Roastful Top 100",100],["archetype","Archetype Coffee","奥马哈","美国",-95.94,41.26,["rf"],"Roastful Top 100",100],["artificer","Artificer Coffee","悉尼","澳大利亚",151.21,-33.885,["rf"],"Roastful Top 100",100],["axil","Axil Coffee Roasters","墨尔本","澳大利亚",145.03,-37.82,["rf","med"],"Roastful Top 100",100],["blendin","BlendIn Coffee Club","糖城（得州）","美国",-95.62,29.62,["rf"],"Roastful Top 100",100],["bob","BOB Coffee Lab","布加勒斯特","罗马尼亚",26.1,44.43,["rf"],"Roastful Top 100",100],["bonanza","Bonanza Coffee","柏林","德国",13.42,52.54,["rf"],"Roastful Top 100",100],["cat-cloud","Cat & Cloud","圣克鲁兹（加州）","美国",-122.03,36.97,["rf"],"Roastful Top 100",100],["coffea-circulor","Coffea Circulor","哥德堡","瑞典",11.97,57.71,["rf","cr"],"Roastful Top 100；社区排名 #28",100],["coffee-county","Coffee County","久留米","日本",130.51,33.32,["rf"],"Roastful Top 100",100],["cupping-room","Cupping Room","香港","中国香港",114.16,22.28,["rf","eo"],"Roastful Top 100",100],["dark-arts","Dark Arts Coffee","伦敦","英国",-0.05,51.55,["rf"],"Roastful Top 100",100],["ditta","Ditta Artigianale","佛罗伦萨","意大利",11.26,43.77,["rf"],"Roastful Top 100",100],["doubleshot","Doubleshot","布拉格","捷克",14.42,50.08,["rf","eo"],"Roastful Top 100",100],["fathers","Father's Coffee","俄斯特拉发","捷克",18.29,49.83,["rf"],"Roastful Top 100",100],["fjord","Fjord Coffee","柏林","德国",13.41,52.49,["rf"],"Roastful Top 100",100],["flower-child","Flower Child Coffee","奥克兰（加州）","美国",-122.27,37.8,["rf","cr"],"Roastful Top 100；社区排名 #45",100],["fritz","Fritz Coffee Company","首尔","韩国",126.96,37.54,["rf","eo"],"Roastful Top 100",100],["frukt","Frukt Coffee","图尔库","芬兰",22.27,60.45,["rf"],"Roastful Top 100",100],["fuglen","Fuglen","奥斯陆 / 东京","挪威",10.74,59.91,["rf"],"Roastful Top 100",100],["homeground","Homeground Coffee","新加坡","新加坡",103.86,1.31,["rf"],"Roastful Top 100",100],["intelligentsia","Intelligentsia","芝加哥","美国",-87.67,41.89,["rf","cr"],"Roastful Top 100；社区排名 #9",100],["kaffeelix","Kaffeelix","圣珀尔滕","奥地利",15.63,48.2,["rf"],"Roastful Top 100",100],["kb","KB Coffee Roasters","巴黎","法国",2.34,48.88,["rf"],"Roastful Top 100",100],["lilo","LiLo Coffee Roasters","大阪","日本",135.5,34.67,["rf","med"],"Roastful Top 100",100],["mok","MOK Coffee","布鲁塞尔","比利时",4.35,50.85,["rf"],"Roastful Top 100",100],["moklair","Moklair","兰斯","法国",4.03,49.26,["rf"],"Roastful Top 100",100],["nylon","Nylon Coffee Roasters","新加坡","新加坡",103.84,1.28,["rf"],"Roastful Top 100",100],["onibus","Onibus Coffee","东京","日本",139.7,35.64,["rf","med"],"Roastful Top 100",100],["process","Process Coffee","贝尔法斯特","英国",-5.93,54.6,["rf"],"Roastful Top 100",100],["prolog","Prolog Coffee","哥本哈根","丹麦",12.56,55.67,["rf"],"Roastful Top 100",100],["round-hill","Round Hill Roastery","巴斯","英国",-2.36,51.38,["rf"],"Roastful Top 100",100],["september","September Coffee Co.","渥太华","加拿大",-75.7,45.42,["rf","cr","eo"],"Roastful Top 100；社区排名 #51",100],["seven-seeds","Seven Seeds","墨尔本","澳大利亚",145.02,-37.78,["rf","med"],"Roastful Top 100",100],["simple-kaffa","Simple Kaffa","台北","中国台湾",121.55,25.04,["rf"],"Roastful Top 100",100],["single-o","Single O","悉尼","澳大利亚",151.21,-33.886,["rf"],"Roastful Top 100",100],["small-batch","Small Batch Roasting Co.","墨尔本","澳大利亚",144.95,-37.8,["rf","med"],"Roastful Top 100",100],["special-guests","Special Guests","伦敦","英国",-0.13,51.53,["rf"],"Roastful Top 100",100],["standout","Standout Coffee","斯德哥尔摩","瑞典",18.06,59.32,["rf"],"Roastful Top 100",100],["style","Style Coffee","京都","日本",135.75,35.01,["rf"],"Roastful Top 100",100],["substance","Substance Café","巴黎","法国",2.34,48.86,["rf"],"Roastful Top 100",100],["terarosa","Terarosa","江陵","韩国",128.9,37.75,["rf"],"Roastful Top 100",100],["terres-de-cafe","Terres de Café","巴黎","法国",2.35,48.86,["rf","gca"],"Roastful Top 100；白咖啡组金奖",100],["terroir-lab","Terroir Laboratory","墨尔本","澳大利亚",144.97,-37.81,["rf"],"Roastful Top 100",100],["naughty-dog","The Naughty Dog","伊洛维（布拉格近郊）","捷克",14.49,49.9,["rf"],"Roastful Top 100",100],["underdog","The Underdog","雅典","希腊",23.72,37.98,["rf"],"Roastful Top 100",100],["three-marks","Three Marks Coffee","巴塞罗那","西班牙",2.17,41.4,["rf"],"Roastful Top 100",100],["workshop","Workshop Coffee","伦敦","英国",-0.11,51.52,["rf"],"Roastful Top 100",100],["zest","Zest Specialty Coffee Roasters","墨尔本","澳大利亚",144.97,-37.83,["rf"],"Roastful Top 100",100],["3fe","3FE","都柏林","爱尔兰",-6.26,53.34,["rd"],"",999],["49th","49th Parallel","温哥华","加拿大",-123.09,49.26,["cr"],"社区排名 #33",999],["arise","Arise Coffee Roasters","东京","日本",139.8,35.68,["med"],"",999],["bell-lane","Bell Lane Coffee","马林加（韦斯特米斯）","爱尔兰",-7.35,53.53,["cr"],"社区排名 #4",999],["blue-bottle","Blue Bottle Coffee","旧金山","美国",-122.42,37.77,["cr"],"社区排名 #43",999],["bocca","Bocca Coffee","阿姆斯特丹","荷兰",4.89,52.375,["med"],"",999],["bolt","Bolt Coffee","普罗维登斯","美国",-71.41,41.82,["cr"],"社区排名 #23",999],["brandywine","Brandywine Coffee Roasters","威尔明顿（特拉华）","美国",-75.55,39.74,["eo"],"",999],["cafe-cultor","Café Cultor","波哥大","哥伦比亚",-74.06,4.67,["gca"],"世界总决赛铜奖",999],["casino-mocca","Casino Mocca","布达佩斯","匈牙利",19.04,47.5,["med"],"",999],["center","Center Coffee","首尔","韩国",127.04,37.54,["eo"],"",999],["coffee-libre","Coffee Libre","首尔","韩国",126.92,37.56,["eo"],"",999],["coffee-wrights","Coffee Wrights","东京","日本",139.79,35.71,["med"],"",999],["corvus","Corvus Coffee","丹佛","美国",-104.99,39.7,["rd","cr50"],"",999],["counter-culture","Counter Culture","达勒姆","美国",-78.9,35.99,["cr"],"社区排名 #17",999],["dark-woods","Dark Woods Coffee","哈德斯菲尔德","英国",-1.78,53.65,["cr"],"社区排名 #53",999],["dayglow","Dayglow Coffee","芝加哥","美国",-87.7,41.92,["cr"],"社区排名 #21",999],["detour","Detour Coffee","汉密尔顿（安大略）","加拿大",-79.87,43.26,["rd"],"",999],["drip-drop","Drip & Drop Coffee Supply","京都","日本",135.77,35.01,["med"],"",999],["george-howell","George Howell","阿克顿（麻省）","美国",-71.43,42.49,["cr"],"社区排名 #46",999],["huracan","Huracán Coffee","维尔纽斯","立陶宛",25.28,54.69,["gca"],"世界总决赛金奖",999],["hydrangea","Hydrangea Coffee","伯克利","美国",-122.27,37.87,["cr"],"社区排名 #37",999],["jbc","JBC Coffee Roasters","麦迪逊","美国",-89.4,43.07,["cr","cr50"],"社区排名 #27",999],["kafea-terra","KAFEA TERRA","佩亚尼亚","希腊",23.84,37.95,["gca"],"世界总决赛银奖",999],["kakalove","Kakalove Cafe","嘉义","中国台湾",120.45,23.48,["cr50"],"两支豆入选",999],["little-darling","Little Darling Coffee Roasters","东京","日本",139.72,35.67,["med"],"",999],["mvm","Man Versus Machine","慕尼黑","德国",11.57,48.13,["med"],"",999],["maruyama","Maruyama Coffee","长野","日本",138.19,36.65,["med"],"",999],["mel","Mel Coffee Roasters","大阪","日本",135.5,34.68,["med"],"",999],["metal-hands","Metal Hands","北京","中国",116.4,39.93,["med"],"",999],["mirra","Mirra Coffee","金斯顿（纽约州）","美国",-74.0,41.93,["cr"],"社区排名 #10",999],["moxie","Moxie Coffee Co.","菲尼克斯","美国",-112.07,33.45,["cr"],"社区排名 #11",999],["nemesis","Nemesis Coffee","温哥华","加拿大",-123.11,49.285,["eo"],"",999],["origo","Origo","布加勒斯特","罗马尼亚",26.1,44.44,["med"],"",999],["people-possession","People Possession","巴黎","法国",2.35,48.87,["cr"],"社区排名 #26",999],["perc","PERC Coffee","萨凡纳","美国",-81.1,32.08,["eo"],"",999],["phil-sebastian","Phil & Sebastian","卡尔加里","加拿大",-114.07,51.05,["cr","eo"],"社区排名 #5",999],["pirates","Pirates of Coffee","多伦多","加拿大",-79.38,43.65,["cr"],"社区排名 #25",999],["prism","Prism Coffee Works","首尔","韩国",127.0,37.57,["cr"],"社区排名 #50",999],["quahwa","Quahwa","萨格勒布","克罗地亚",15.98,45.81,["med"],"",999],["rabbit-hole","Rabbit Hole Roasters","蒙特利尔","加拿大",-73.57,45.5,["cr","eo"],"社区排名 #48",999],["resident","Resident Coffee Roasters","盖恩斯维尔","美国",-82.33,29.65,["cr"],"社区排名 #6",999],["rocket-bean","Rocket Bean Roastery","里加","拉脱维亚",24.11,56.95,["med"],"",999],["rogue-wave","Rogue Wave Coffee","埃德蒙顿","加拿大",-113.49,53.55,["cr","eo","rd"],"社区排名 #3",999],["stow","Stow Coffee Roasters","卢布尔雅那","斯洛文尼亚",14.51,46.05,["med"],"",999],["strangelove","StrangeLove Coffee","维尔纽斯","立陶宛",25.27,54.68,["med"],"",999],["suedhang","Suedhang","图宾根","德国",9.06,48.52,["cr"],"社区排名 #14",999],["sweet-bloom","Sweet Bloom","莱克伍德（科罗拉多）","美国",-105.08,39.7,["rd"],"",999],["switch","Switch Coffee","东京","日本",139.71,35.63,["med"],"",999],["tanat","Tanat","巴黎","法国",2.38,48.86,["cr","eo","rd"],"社区排名 #24",999],["ten-belles","Ten Belles","巴黎","法国",2.36,48.872,["med"],"",999],["the-brick","The Brick Coffee Roastery","塔林","爱沙尼亚",24.75,59.44,["med"],"",999],["tiny-arms","Tiny Arms","洛厄尔（麻省）","美国",-71.32,42.63,["cr"],"社区排名 #12",999],["traffic","Traffic Coffee","蒙特利尔","加拿大",-73.6,45.53,["cr","eo"],"社区排名 #56",999],["vagabond","Vagabond Coffee Roasters","伦敦","英国",-0.1,51.55,["med"],"",999]],"src":{"cr":"CoffeeRoast.com 社区评分排名","eo":"Eight Ounce Coffee 国际选品","med":"媒体与城市指南推荐","gca":"Global Coffee Awards 2026 获奖","cr50":"Coffee Review 2025 年度 Top 50 入选","rd":"Reddit 讨论高频推荐","rf":"Roastful 2024 Top 100（业内评审投票）"},"scnohl":["中国"]}</script>
+<script>
+{
+const KEY='douji-proto-v1';
+const METHODS=['V60','Kalita','Origami','聪明杯','爱乐压','意式'];
+const ROASTS=['浅','中浅','中','中深','深'];
+const PROC=['水洗','日晒','蜜处理','厌氧日晒','厌氧水洗','湿刨'];
+const TAGS=['花香','柑橘','莓果','核果','热带水果','茶感','焦糖','坚果','巧克力','发酵感','明亮酸','甜感干净'];
+const G=JSON.parse(document.getElementById('geo').textContent),C=G.c,REG=G.r,SHOPS=G.shops||[],RO=G.ro||[],SRC=G.src||{},roById=id=>RO.find(r=>r[0]===id);
+const VIS={private:['私密','只存在这台手机上，不上传'],stats:['匿名统计','只贡献杯数等统计，用于评价加权，内容不公开'],public:['公开','可以出现在你的主页和社区']};
+
+let S,tab='brew',F=null,B=null,mapMode='origin',selS=null,shopC=null,roC=null,selRo=null,selCity=null,zPend=null,zDrag=0,roF='all',roQ='',shopF='all',shopQ='',mapC=null,selR=null,GEO=null,geoMsg='地图加载中…',pend=null,tm={on:false,t0:0,acc:0,id:0};
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const p2=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());
+const pday=s=>{const[a,b,c]=s.split('-').map(Number);return new Date(a,b-1,c)};
+const day0=()=>{const d=new Date();d.setHours(0,0,0,0);return d};
+const ago=n=>{const d=day0();d.setDate(d.getDate()-n);return d};
+const since=s=>Math.round((day0()-pday(s))/864e5);
+const mmss=s=>Math.floor(s/60)+':'+p2(Math.round(s%60));
+const pt=v=>{v=String(v).trim();if(!v)return 0;if(v.includes(':')){const[m,s]=v.split(':');return(+m||0)*60+(+s||0)}return +v||0};
+const ratio=(d,w)=>d>0&&w>0?'1:'+(w/d).toFixed(1):'—';
+const stars=n=>'★'.repeat(n)+'<span style="opacity:.25">'+'★'.repeat(5-n)+'</span>';
+const store=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const bean=id=>S.beans.find(b=>b.id===id);
+const ors=b=>b.origins&&b.origins.length?b.origins:[{c:b.country||'',r:b.region||''}];
+const cset=b=>[...new Set(ors(b).map(o=>o.c))];
+const origin=b=>ors(b).map(o=>esc(o.c)+(o.r?' '+esc(o.r):'')).join(' + ')+(b.farm?' · '+esc(b.farm):'');
+const mig=st=>{st.beans.forEach(b=>{if(!b.origins){b.origins=[{c:b.country,r:b.region||''}]}});st.visits=st.visits||{};st.rv=st.rv||{};return st};
+const nrm=t=>String(t||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[\s'’·\-.()]/g,'');
+const IDX=C.flatMap(([c])=>[{c,r:'',lab:c,sub:'整个国家 · 产区不确定',keys:[c]}].concat((REG[c]||[]).map(r=>({c,r:r[0],lab:(r[5]?r[5]+' · ':'')+r[0],sub:c+' · '+r[3],keys:[r[0],r[3],...(r[6]||[])]})))).map(e=>({...e,nk:e.keys.map(nrm)}));
+function search(q){const n=nrm(q);if(!n)return[];const out=[];for(const e of IDX){let sc=0,hit='';e.nk.forEach((k,i)=>{const v=k===n?3:k.startsWith(n)?2:k.includes(n)?1:0;if(v>sc){sc=v;hit=e.keys[i]}});if(sc)out.push({...e,sc:sc+(e.r?0.5:0),hit})}return out.sort((a,b)=>b.sc-a.sc).slice(0,8)}
+const brewsOf=id=>S.brews.filter(r=>r.beanId===id).sort((a,b)=>b.at-a.at);
+
+function status(b){
+  if(b.left<=0)return['p-done','已喝完'];
+  const d=since(b.roastDate);
+  if(d<7)return['p-rest','养豆中 · 第'+d+'天'];
+  if(d<=35)return['p-best','赏味期 · 第'+d+'天'];
+  return['p-old','渐衰 · 第'+d+'天'];
+}
+
+function seed(){
+  const at=(n,h)=>{const d=ago(n);d.setHours(h,12);return d.getTime()};
+  const beans=[
+    {id:'b1',name:'孔加 水洗',roaster:'山岚烘焙',country:'埃塞俄比亚',region:'耶加雪菲',farm:'孔加处理站',process:'水洗',roast:'浅',weight:200,left:125,roastDate:ymd(ago(13)),price:98},
+    {id:'b2',name:'粉波旁 厌氧日晒',roaster:'北纬咖啡',country:'哥伦比亚',region:'薇拉',farm:'',process:'厌氧日晒',roast:'浅',weight:150,left:150,roastDate:ymd(ago(4)),price:128},
+    {id:'b3',name:'铁皮卡 日晒',roaster:'白塔烘焙所',country:'中国·云南',region:'普洱',farm:'',process:'日晒',roast:'中浅',weight:250,left:70,roastDate:ymd(ago(38)),price:75},
+    {id:'b4',name:'AA 卡拉图',roaster:'山岚烘焙',country:'肯尼亚',region:'涅里',farm:'卡拉图处理站',process:'水洗',roast:'浅',weight:200,left:0,roastDate:ymd(ago(48)),price:118}];
+  const mk=(beanId,n,h,dose,water,temp,grind,time,rating,tags,vis)=>({id:uid(),beanId,method:'V60',dose,water,temp,grind,time,rating,tags,note:'',vis,at:at(n,h)});
+  const brews=[mk('b1',8,8,15,240,93,'22格',165,3,['花香','柑橘'],'private'),mk('b1',5,8,15,240,92,'24格',155,4,['花香','茶感','甜感干净'],'stats'),
+    mk('b1',2,9,15,240,92,'24格',150,5,['花香','柑橘','茶感'],'public'),mk('b1',1,8,16,250,92,'24格',158,4,['花香','甜感干净'],'private'),
+    mk('b3',6,15,16,240,90,'26格',170,3,['坚果','焦糖'],'private'),mk('b3',3,16,16,240,89,'27格',165,4,['发酵感','莓果','焦糖'],'stats'),
+    mk('b4',20,8,15,240,93,'22格',160,5,['莓果','明亮酸'],'public'),mk('b4',16,8,15,225,94,'22格',150,4,['莓果','核果'],'private')];
+  brews[4].method='Kalita';brews[5].method='Kalita';
+  return{beans,brews,sample:true};
+}
+
+/* ---------- header ---------- */
+function header(){
+  const act=S.beans.filter(b=>b.left>0).length;
+  const lit=new Set(S.beans.flatMap(cset)).size,lr=new Set(S.beans.flatMap(b=>ors(b).filter(o=>o.r).map(o=>o.c+o.r))).size;
+  const T={brew:['今天喝哪包？',act+' 包在架 · 已点亮 '+lit+' 个产区'],beans:['豆仓',act+' 包在架 · 共 '+S.beans.reduce((s,b)=>s+Math.max(0,b.left),0)+' g'],map:mapMode==='roaster'?['烘焙商地图',RO.length+' 家值得买的烘焙商 · 已点亮 '+RO.filter(r=>roState(r[0]).lit).length+' 家']:mapMode==='shop'?['咖啡馆地图','世界百佳咖啡馆 2026 · 已打卡 '+Object.values(S.visits||{}).filter(v=>v.been).length+' 家']:[mapC||'产区地图',mapC?'选一个产区，看看你喝过的豆子':'已点亮 '+lit+' 个国家 · '+lr+' 个产区']};
+  $('#hd').innerHTML=`<div class="hrow"><div class="logo"><svg class="logo-s" viewBox="0.1 32.4 641.8 106.3" role="img" aria-label="Coffee Connection"><path d="M0.2 87.7L0.1 85.8Q0.2 76.5 6.7 66.7Q13.1 56.8 22.7 49.3Q32.3 41.9 44 37.1Q55.7 32.4 66 32.4L66 32.4Q71.9 32.4 77.0 34.8Q82 37.3 82 42.3Q82 47.2 76.4 52.9Q70.7 58.7 62.9 62.8Q55 66.8 49.1 66.8L49.1 66.8Q46.4 66.8 43.5 65.3Q40.6 63.8 40.6 61.1L40.6 61.1Q40.6 59.6 43 58.5L43 58.5Q51.5 55.1 55.8 51.9L55.8 51.9Q56.7 50.9 57.2 50.9Q57.6 50.9 57.6 51.7L57.6 51.7Q57.6 53.1 54.2 55L54.2 55Q51.8 56.8 51.8 57Q51.8 57.2 51.9 57.2L51.9 57.2Q53.9 57.2 64.1 49.5Q74.3 41.8 74.3 39.6L74.3 39.6Q74.3 38.2 71.6 38.2L71.6 38.2Q62 38.2 52.1 42.8Q42.2 47.3 34.6 54.1Q26.9 61 20.7 68.7Q14.5 76.3 11.2 82.8Q7.9 89.4 7.9 93L7.9 93Q7.9 95.2 10 95.2L10 95.2Q11.8 95.2 17.2 93.6Q22.6 92 32.9 87.2Q43.1 82.4 52.6 75.7L52.6 75.7Q53.3 75.1 53.6 75.1Q53.8 75.1 53.8 75.5Q53.8 75.9 52.1 78.9Q50.3 81.9 46.8 86.2Q43.2 90.5 38.7 94.5Q34.2 98.6 27.9 101.5Q21.5 104.4 16.2 104.4Q10.8 104.4 7.8 102.5Q4.7 100.6 3.3 97.8L3.3 97.8Q0.4 92.2 0.2 87.7L0.2 87.7ZM56.8 95.6L56.8 95.6Q60 95.6 64.7 91.4Q69.4 87.2 69.6 85.6L69.6 85.6Q68.4 84.6 67.0 82.0Q65.7 79.3 65.6 79.3L65.6 79.3Q62.5 82.2 60.1 86L60.1 86Q56.3 92.4 56.3 94.8L56.3 94.8Q56.3 95.6 56.8 95.6ZM78.4 71.1L78.4 71.1Q77.4 71.1 74.3 74.2Q71.1 77.3 71.1 78.5L71.1 78.5Q71.1 78.8 71.7 79.7Q72.3 80.6 72.6 80.6L72.6 80.6Q74.3 80.6 76.5 76.5Q78.6 72.4 78.6 71.8Q78.6 71.1 78.4 71.1ZM78.6 84L78.6 84Q81.4 84 87.3 80.6Q93.3 77.2 97.8 73.8L97.8 73.8L102.3 70.3Q103.2 71 103.2 72Q103.2 73 102.3 73.8L102.3 73.8Q85.8 89.1 77.3 89.1L77.3 89.1Q76.7 89.1 75.5 88.9L75.5 88.9Q64.2 102 56.1 102L56.1 102Q50.7 101.2 49.3 98.2L49.3 98.2Q48.5 96.7 48.5 94.4L48.5 94.4Q48.5 87.8 56.1 78.7Q63.7 69.5 75.2 65.2L75.2 65.2Q76.2 65.2 76.7 65.7Q77.2 66.1 77.6 66.2Q78 66.2 78.7 65.8Q79.3 65.3 80.4 65.3Q81.5 65.2 82.7 66.5L82.7 66.5Q84.3 67.8 84.3 69.7L84.3 69.7Q84.3 75.3 78.6 84ZM88.3 100.9L88.3 100.9Q88.3 101.1 88.8 101.9L88.8 101.9Q90.2 104.1 90.2 108.7Q90.2 113.3 85.5 120.7Q80.7 128 74.5 133.3Q68.2 138.7 64.2 138.7L64.2 138.7Q59.2 138.7 57.9 129.7L57.9 129.7Q57.9 117.3 76 96.9L76 96.9L130.5 35.2Q131.1 33.2 133.5 33.2L133.5 33.2Q137.2 33.2 138.4 34.1Q139.6 35 139.6 36.3Q139.6 37.5 137.5 39.9L137.5 39.9L88.7 93.2Q88.8 93.3 89.4 93.3Q89.9 93.3 90.5 93L90.5 93Q109 83.1 126.9 69.8L126.9 69.8Q127.8 70.5 127.8 71.5Q127.8 72.5 126.9 73.4Q125.9 74.3 124.2 76.0Q122.5 77.6 117.6 82.0Q112.7 86.3 108.2 89.8Q103.6 93.4 98 96.7Q92.4 100 88.3 100.9ZM64.8 129.9L64.8 129.9Q67.4 129.9 72.6 124.8Q77.8 119.7 82 113.3Q86.2 106.9 86.2 103.5Q86.2 100.2 84.1 100.2L84.1 100.2Q83.2 100.2 82 101.2L82 101.2Q77.2 105.8 72.8 112.6Q68.4 119.4 66.3 123.9Q64.2 128.4 64.2 129.2Q64.2 129.9 64.8 129.9ZM115.2 100.9L115.2 100.9Q115.2 101.1 115.7 101.9L115.7 101.9Q117.1 104.1 117.1 108.7Q117.1 113.3 112.3 120.7Q107.6 128 101.3 133.3Q95.1 138.7 91.1 138.7L91.1 138.7Q86.1 138.7 84.8 129.7L84.8 129.7Q84.8 117.3 102.9 96.9L102.9 96.9L157.4 35.2Q158 33.2 160.4 33.2L160.4 33.2Q164.1 33.2 165.3 34.1Q166.5 35 166.5 36.3Q166.5 37.5 164.4 39.9L164.4 39.9L115.6 93.2Q115.7 93.3 116.3 93.3Q116.8 93.3 117.4 93L117.4 93Q135.9 83.1 153.8 69.8L153.8 69.8Q154.7 70.5 154.7 71.5Q154.7 72.5 153.8 73.4Q152.8 74.3 151.1 76.0Q149.4 77.6 144.5 82.0Q139.6 86.3 135.1 89.8Q130.5 93.4 124.9 96.7Q119.3 100 115.2 100.9ZM91.7 129.9L91.7 129.9Q94.3 129.9 99.5 124.8Q104.7 119.7 108.9 113.3Q113.1 106.9 113.1 103.5Q113.1 100.2 111 100.2L111 100.2Q110.1 100.2 108.9 101.2L108.9 101.2Q104.1 105.8 99.7 112.6Q95.3 119.4 93.2 123.9Q91.1 128.4 91.1 129.2Q91.1 129.9 91.7 129.9ZM165.6 69.8L165.6 69.8Q163 69.8 156.8 75.2Q150.6 80.5 150.6 81.7L150.6 81.7Q150.6 81.9 150.9 81.9L150.9 81.9Q153.1 81.9 159.7 77Q166.2 72.1 166.2 70.3L166.2 70.3Q166.2 69.8 165.6 69.8ZM144.3 101.8L144.3 101.8Q136.6 101.8 136.6 92.4L136.6 92.4Q136.6 86.5 141.8 79.8Q146.9 73.2 153.9 69.0Q160.9 64.7 166.3 64.7L166.3 64.7Q168.7 64.7 170.8 66.6Q172.8 68.5 172.8 70.3L172.8 70.3Q172.8 73.6 168.1 77.8Q163.4 81.9 158.3 84.5Q153.1 87 151.4 87Q149.8 87 149 85.5L149 85.5Q148.6 85.2 147.9 85.2Q147.2 85.2 145.6 87.8Q144 90.5 144 92.2Q144 93.8 145.2 94.2L145.2 94.2Q152.8 94.2 161.7 89.8Q170.6 85.3 186.3 74.1L186.3 74.1Q187.4 73.3 189.7 71.7Q191.9 70.1 192.3 69.8L192.3 69.8Q193.2 70.5 193.2 71.5Q193.2 72.5 192.3 73.3L192.3 73.3Q187.3 78.3 179.3 84.5Q171.4 90.7 161.1 96.3Q150.8 101.8 144.3 101.8ZM202 69.8L202 69.8Q199.4 69.8 193.2 75.2Q187 80.5 187 81.7L187 81.7Q187 81.9 187.3 81.9L187.3 81.9Q189.5 81.9 196.1 77Q202.6 72.1 202.6 70.3L202.6 70.3Q202.6 69.8 202 69.8ZM180.7 101.8L180.7 101.8Q173 101.8 173 92.4L173 92.4Q173 86.5 178.2 79.8Q183.3 73.2 190.3 69.0Q197.3 64.7 202.7 64.7L202.7 64.7Q205.1 64.7 207.2 66.6Q209.2 68.5 209.2 70.3L209.2 70.3Q209.2 73.6 204.5 77.8Q199.8 81.9 194.7 84.5Q189.5 87 187.8 87Q186.2 87 185.4 85.5L185.4 85.5Q185 85.2 184.3 85.2Q183.6 85.2 182 87.8Q180.4 90.5 180.4 92.2Q180.4 93.8 181.6 94.2L181.6 94.2Q189.2 94.2 198.1 89.8Q207 85.3 222.7 74.1L222.7 74.1Q223.8 73.3 226.1 71.7Q228.3 70.1 228.7 69.8L228.7 69.8Q229.6 70.5 229.6 71.5Q229.6 72.5 228.7 73.3L228.7 73.3Q223.7 78.3 215.8 84.5Q207.8 90.7 197.5 96.3Q187.2 101.8 180.7 101.8ZM232.6 87.7L232.5 85.8Q232.6 76.5 239.1 66.7Q245.5 56.8 255.1 49.3Q264.7 41.9 276.4 37.1Q288.1 32.4 298.4 32.4L298.4 32.4Q304.3 32.4 309.4 34.8Q314.4 37.3 314.4 42.3Q314.4 47.2 308.8 52.9Q303.1 58.7 295.3 62.8Q287.4 66.8 281.5 66.8L281.5 66.8Q278.8 66.8 275.9 65.3Q273 63.8 273 61.1L273 61.1Q273 59.6 275.4 58.5L275.4 58.5Q283.9 55.1 288.2 51.9L288.2 51.9Q289.1 50.9 289.6 50.9Q290 50.9 290 51.7L290 51.7Q290 53.1 286.6 55L286.6 55Q284.2 56.8 284.2 57Q284.2 57.2 284.3 57.2L284.3 57.2Q286.3 57.2 296.5 49.5Q306.7 41.8 306.7 39.6L306.7 39.6Q306.7 38.2 304 38.2L304 38.2Q294.4 38.2 284.5 42.8Q274.6 47.3 266.9 54.1Q259.3 61 253.1 68.7Q246.9 76.3 243.6 82.8Q240.3 89.4 240.3 93L240.3 93Q240.3 95.2 242.4 95.2L242.4 95.2Q244.2 95.2 249.6 93.6Q255 92 265.3 87.2Q275.5 82.4 285 75.7L285 75.7Q285.7 75.1 285.9 75.1Q286.2 75.1 286.2 75.5Q286.2 75.9 284.4 78.9Q282.7 81.9 279.1 86.2Q275.6 90.5 271.1 94.5Q266.6 98.6 260.3 101.5Q253.9 104.4 248.6 104.4Q243.2 104.4 240.2 102.5Q237.1 100.6 235.7 97.8L235.7 97.8Q232.8 92.2 232.6 87.7L232.6 87.7ZM289.2 95.6L289.2 95.6Q292.4 95.6 297.1 91.4Q301.8 87.2 302 85.6L302 85.6Q300.8 84.6 299.4 82.0Q298.1 79.3 298 79.3L298 79.3Q294.9 82.2 292.5 86L292.5 86Q288.7 92.4 288.7 94.8L288.7 94.8Q288.7 95.6 289.2 95.6ZM310.8 71.1L310.8 71.1Q309.8 71.1 306.6 74.2Q303.5 77.3 303.5 78.5L303.5 78.5Q303.5 78.8 304.1 79.7Q304.7 80.6 305 80.6L305 80.6Q306.7 80.6 308.9 76.5Q311 72.4 311 71.8Q311 71.1 310.8 71.1ZM311 84L311 84Q313.8 84 319.8 80.6Q325.7 77.2 330.2 73.8L330.2 73.8L334.7 70.3Q335.6 71 335.6 72Q335.6 73 334.7 73.8L334.7 73.8Q318.2 89.1 309.7 89.1L309.7 89.1Q309.1 89.1 307.9 88.9L307.9 88.9Q296.6 102 288.5 102L288.5 102Q283.1 101.2 281.7 98.2L281.7 98.2Q280.9 96.7 280.9 94.4L280.9 94.4Q280.9 87.8 288.5 78.7Q296.1 69.5 307.6 65.2L307.6 65.2Q308.6 65.2 309.1 65.7Q309.6 66.1 310 66.2Q310.4 66.2 311.1 65.8Q311.7 65.3 312.8 65.3Q313.9 65.2 315.1 66.5L315.1 66.5Q316.7 67.8 316.7 69.7L316.7 69.7Q316.7 75.3 311 84ZM338.2 66.9L338.2 66.9Q339 66.9 340.9 67.7Q342.7 68.5 342.7 69.5L342.7 69.5Q342.7 70.2 342.2 70.9L342.2 70.9L334.7 81.3Q333.4 82.9 333.4 83.1Q333.4 83.3 333.5 83.3L333.5 83.3L334 83Q345.6 74.9 353.1 68.8L353.1 68.8Q354.5 67.8 355.5 67.8Q356.4 67.8 356.7 68L356.7 68L359.5 68.8Q360.5 69.3 360.5 70.1Q360.5 70.9 360.1 71.4L360.1 71.4Q358.2 73.5 355.8 76.2Q353.3 78.8 352.1 80.2Q350.9 81.5 349.4 83.2Q347.9 84.9 347.3 85.8Q346.6 86.7 345.8 87.8Q345 89 344.7 89.8L344.7 89.8Q344.1 92.1 344.1 93.8L344.1 93.8Q344.1 94.7 345.3 94.7Q346.4 94.7 349.4 93.3Q352.5 91.9 356.8 89Q361 86.1 368.1 80.8Q375.1 75.4 380.4 71.7L380.4 71.7Q381.3 72.4 381.3 73.4Q381.3 74.4 380.4 75.2L380.4 75.2Q377.2 78.3 372.3 83.0Q367.4 87.6 357.4 95.4Q347.3 103.2 343.3 103.2L343.3 103.2Q335.6 103.2 335.6 95L335.6 95Q335.6 91.9 338 88.5L338 88.5L342.3 82.6Q342.9 81.7 342.9 81.5Q342.9 81.4 342.3 81.9L342.3 81.9Q324.9 96.4 320.1 98.9L320.1 98.9Q319.3 99.4 318.1 99.4L318.1 99.4Q314.8 99.4 314.8 96.4L314.8 96.4Q314.8 95.4 315.3 94.6L315.3 94.6Q322.7 87.8 325.7 83.5L325.7 83.5Q328.1 81.1 330.8 76.8Q333.4 72.5 335.3 69.7Q337.1 66.9 338.2 66.9ZM384.2 66.9L384.2 66.9Q385 66.9 386.9 67.7Q388.7 68.5 388.7 69.5L388.7 69.5Q388.7 70.2 388.2 70.9L388.2 70.9L380.7 81.3Q379.4 82.9 379.4 83.1Q379.4 83.3 379.5 83.3L379.5 83.3L380 83Q391.6 74.9 399.1 68.8L399.1 68.8Q400.5 67.8 401.5 67.8Q402.4 67.8 402.7 68L402.7 68L405.5 68.8Q406.5 69.3 406.5 70.1Q406.5 70.9 406.1 71.4L406.1 71.4Q404.2 73.5 401.8 76.2Q399.3 78.8 398.1 80.2Q396.9 81.5 395.4 83.2Q393.9 84.9 393.3 85.8Q392.6 86.7 391.8 87.8Q391 89 390.7 89.8L390.7 89.8Q390.1 92.1 390.1 93.8L390.1 93.8Q390.1 94.7 391.3 94.7Q392.4 94.7 395.4 93.3Q398.5 91.9 402.8 89Q407 86.1 414.1 80.8Q421.1 75.4 426.4 71.7L426.4 71.7Q427.3 72.4 427.3 73.4Q427.3 74.4 426.4 75.2L426.4 75.2Q423.2 78.3 418.3 83.0Q413.4 87.6 403.4 95.4Q393.3 103.2 389.3 103.2L389.3 103.2Q381.6 103.2 381.6 95L381.6 95Q381.6 91.9 384 88.5L384 88.5L388.3 82.6Q388.9 81.7 388.9 81.5Q388.9 81.4 388.3 81.9L388.3 81.9Q370.9 96.4 366.1 98.9L366.1 98.9Q365.3 99.4 364.1 99.4L364.1 99.4Q360.8 99.4 360.8 96.4L360.8 96.4Q360.8 95.4 361.3 94.6L361.3 94.6Q368.7 87.8 371.7 83.5L371.7 83.5Q374.1 81.1 376.8 76.8Q379.4 72.5 381.3 69.7Q383.1 66.9 384.2 66.9ZM439.3 69.8L439.3 69.8Q436.7 69.8 430.5 75.2Q424.3 80.5 424.3 81.7L424.3 81.7Q424.3 81.9 424.6 81.9L424.6 81.9Q426.8 81.9 433.4 77Q439.9 72.1 439.9 70.3L439.9 70.3Q439.9 69.8 439.3 69.8ZM418 101.8L418 101.8Q410.3 101.8 410.3 92.4L410.3 92.4Q410.3 86.5 415.4 79.8Q420.6 73.2 427.6 69.0Q434.6 64.7 440 64.7L440 64.7Q442.4 64.7 444.4 66.6Q446.5 68.5 446.5 70.3L446.5 70.3Q446.5 73.6 441.8 77.8Q437.1 81.9 431.9 84.5Q426.8 87 425.2 87Q423.5 87 422.7 85.5L422.7 85.5Q422.3 85.2 421.6 85.2Q420.9 85.2 419.3 87.8Q417.7 90.5 417.7 92.2Q417.7 93.8 418.9 94.2L418.9 94.2Q426.5 94.2 435.4 89.8Q444.3 85.3 460 74.1L460 74.1Q461.1 73.3 463.4 71.7Q465.6 70.1 466 69.8L466 69.8Q466.9 70.5 466.9 71.5Q466.9 72.5 466 73.3L466 73.3Q461 78.3 453.1 84.5Q445.1 90.7 434.8 96.3Q424.5 101.8 418 101.8ZM486.5 68.1L486.7 69.1Q486.6 72.7 482.3 76.2Q477.9 79.7 471.7 79.7L471.7 79.7Q469.1 79.7 469.1 78.2L469.1 78.2Q469.1 77.6 470 77.3L470 77.3Q476 73.8 477.6 71.6L477.6 71.6Q477.8 71.2 477.8 70.7Q477.8 70.2 477.3 70.2L477.3 70.2Q468.8 71.4 461.1 79.5Q453.4 87.6 453.4 92.1L453.4 92.1Q453.4 94.2 455 94.2L455 94.2Q462.4 94.2 470.6 89.9Q478.8 85.6 495 74.1L495 74.1Q496.1 73.3 498.4 71.7Q500.6 70.1 501 69.8L501 69.8Q501.9 70.5 501.9 71.5Q501.9 72.5 501 73.3L501 73.3Q496 78.3 488.1 84.5Q480.1 90.7 469.8 96.3Q459.5 101.8 453 101.8L453 101.8Q445.3 101.8 445.3 93.6L445.3 93.6Q445.3 87.9 449.1 82.5Q452.9 77 458.4 73.3Q463.9 69.6 469.9 67.3Q475.9 65.1 479.6 65.1Q483.2 65.1 484.8 66.1Q486.4 67.1 486.5 68.1L486.5 68.1ZM528.7 53.8L528.7 53.8L533.8 53.7Q543.7 53.7 548.2 56.5L548.2 56.5Q550.4 57.2 550.4 58.3L550.4 58.3Q550.4 59.1 548.5 59.4Q546.5 59.7 535.0 60.9Q523.4 62.2 519.1 62.4L519.1 62.4Q517.2 62.5 510.4 69Q503.5 75.5 497.3 83.3Q491.1 91.1 491.1 94.2L491.1 94.2Q491.1 94.7 491.6 95.0Q492.1 95.4 492.9 95.4Q493.6 95.4 495.2 94.8L495.2 94.8Q514.2 83.6 532.1 70.3L532.1 70.3Q533 71 533 72Q533 73 532 74.0Q531 74.9 529.0 76.7Q527.1 78.5 521.8 83.2Q516.5 87.9 511.8 91.6L511.8 91.6Q499.2 101.8 494.2 103.4L494.2 103.4Q492.4 103.9 489.9 103.9Q487.5 103.9 485.4 101.4Q483.4 98.9 483.4 94.6Q483.4 90.3 488.9 82.2Q494.5 74.1 504.1 65.6L504.1 65.6Q505 64.9 505 64.3Q505 63.7 502.9 63.7L502.9 63.7L496.6 63.9Q483.3 63.9 482.9 60.9L482.9 60.9Q479.8 60.3 479.8 59.1L479.8 59.1Q479.8 58.7 480.2 58.6Q480.6 58.6 480.9 58.5Q481.2 58.5 481.9 58.4Q482.6 58.3 492.9 56.8Q503.3 55.3 516.5 54.3L516.5 54.3L523.4 45.1Q524 43.9 527.6 43.9Q531.2 43.9 531.2 45.4L531.2 45.4Q531.2 45.9 530.4 47.2L530.4 47.2L527.9 50.7Q527.4 52.3 527.3 53.1L527.3 53.1Q527.3 53.8 528.7 53.8ZM549.2 50.5L549.2 50.5Q550.2 50.5 550.5 50.9L550.5 50.9Q551.9 52.6 551.9 53.6Q551.9 54.7 551.3 55.4Q550.7 56.2 549.9 57.1Q549 58.1 546.5 59.8Q543.9 61.4 541.5 61.4L541.5 61.4Q539.7 61.1 539.7 59.2L539.7 59.2Q539.7 56.2 543.3 53.3Q546.9 50.5 549.2 50.5ZM525.2 89.9L525.2 89.9Q524.4 91.3 524.4 92.4Q524.4 93.5 525.6 93.5L525.6 93.5Q526.3 93.5 528 92.9L528 92.9Q546.7 83.1 564.6 69.8L564.6 69.8Q565.5 70.5 565.5 71.5Q565.5 72.5 564.5 73.4Q563.5 74.3 561.6 76Q559.8 77.7 554.6 82.1Q549.4 86.5 544.9 90.1L544.9 90.1Q533.1 99.6 527.5 101.3L527.5 101.3Q525.7 101.8 523.6 101.8L523.6 101.8Q515.9 101.8 515.9 93.6L515.9 93.6Q515.9 90.4 519.4 84.5Q522.9 78.5 526.6 74.0Q530.3 69.4 531.5 68.9L531.5 68.9Q533.3 67.8 535.4 67.8Q537.5 67.8 539.4 68.6L539.4 68.6Q540 68.9 540 69.4Q540 69.9 539.1 70.9Q538.1 71.9 536.1 74Q534.2 76.1 530.4 81.3Q526.5 86.4 525.2 89.9ZM549.8 95.6L549.8 95.6Q553 95.6 557.7 91.4Q562.4 87.2 562.6 85.6L562.6 85.6Q561.4 84.6 560.1 82.0Q558.7 79.3 558.6 79.3L558.6 79.3Q555.5 82.2 553.1 86L553.1 86Q549.3 92.4 549.3 94.8L549.3 94.8Q549.3 95.6 549.8 95.6ZM571.4 71.1L571.4 71.1Q570.4 71.1 567.3 74.2Q564.1 77.3 564.1 78.5L564.1 78.5Q564.1 78.8 564.7 79.7Q565.3 80.6 565.6 80.6L565.6 80.6Q567.3 80.6 569.5 76.5Q571.6 72.4 571.6 71.8Q571.6 71.1 571.4 71.1ZM571.6 84L571.6 84Q574.4 84 580.4 80.6Q586.3 77.2 590.8 73.8L590.8 73.8L595.3 70.3Q596.2 71 596.2 72Q596.2 73 595.3 73.8L595.3 73.8Q578.8 89.1 570.3 89.1L570.3 89.1Q569.7 89.1 568.5 88.9L568.5 88.9Q557.2 102 549.1 102L549.1 102Q543.7 101.2 542.3 98.2L542.3 98.2Q541.5 96.7 541.5 94.4L541.5 94.4Q541.5 87.8 549.1 78.7Q556.7 69.5 568.2 65.2L568.2 65.2Q569.2 65.2 569.7 65.7Q570.2 66.1 570.6 66.2Q571 66.2 571.6 65.8Q572.3 65.3 573.4 65.3Q574.5 65.2 575.7 66.5L575.7 66.5Q577.3 67.8 577.3 69.7L577.3 69.7Q577.3 75.3 571.6 84ZM598.8 66.9L598.8 66.9Q599.6 66.9 601.4 67.7Q603.3 68.5 603.3 69.5L603.3 69.5Q603.3 70.2 602.8 70.9L602.8 70.9L595.3 81.3Q594 82.9 594 83.1Q594 83.3 594.1 83.3L594.1 83.3L594.6 83Q606.2 74.9 613.7 68.8L613.7 68.8Q615.1 67.8 616.0 67.8Q617 67.8 617.3 68L617.3 68L620.1 68.8Q621.1 69.3 621.1 70.1Q621.1 70.9 620.7 71.4L620.7 71.4Q618.8 73.5 616.4 76.2Q613.9 78.8 612.7 80.2Q611.5 81.5 610 83.2Q608.5 84.9 607.9 85.8Q607.2 86.7 606.4 87.8Q605.6 89 605.3 89.8L605.3 89.8Q604.7 92.1 604.7 93.8L604.7 93.8Q604.7 94.7 605.9 94.7Q607 94.7 610.0 93.3Q613.1 91.9 617.4 89Q621.6 86.1 628.6 80.8Q635.7 75.4 641 71.7L641 71.7Q641.9 72.4 641.9 73.4Q641.9 74.4 641 75.2L641 75.2Q637.8 78.3 632.9 83.0Q628 87.6 617.9 95.4Q607.9 103.2 603.9 103.2L603.9 103.2Q596.2 103.2 596.2 95L596.2 95Q596.2 91.9 598.6 88.5L598.6 88.5L602.9 82.6Q603.5 81.7 603.5 81.5Q603.5 81.4 602.9 81.9L602.9 81.9Q585.5 96.4 580.7 98.9L580.7 98.9Q579.9 99.4 578.7 99.4L578.7 99.4Q575.4 99.4 575.4 96.4L575.4 96.4Q575.4 95.4 575.9 94.6L575.9 94.6Q583.3 87.8 586.3 83.5L586.3 83.5Q588.7 81.1 591.4 76.8Q594 72.5 595.9 69.7Q597.7 66.9 598.8 66.9Z" fill="currentColor"/></svg><small>原型</small></div><button class="hbtn" data-act="data">数据</button></div>
+  <div class="htitle">${T[tab][0]}</div><div class="hsub">${T[tab][1]}</div>
+  ${tab==='beans'?'<button class="cta" data-act="newbean">＋ 新豆入库</button>':tab==='brew'?'<button class="cta" data-act="brew">＋ 记一杯</button>':''}`;
+}
+
+/* ---------- brew tab ---------- */
+function lastLine(r){return r?`<b>上次</b> ${esc(r.method)} · <span class="num">${r.dose}g : ${r.water}g</span>（${ratio(r.dose,r.water)}）· <span class="num">${r.temp}°</span> · ${esc(r.grind)} · <span class="num">${mmss(r.time)}</span> · <span class="stars">${stars(r.rating)}</span>`:'还没冲过，首次冲煮会用默认参数'}
+function week(){
+  const t0=ago(6).getTime(),wk=S.brews.filter(r=>r.at>=t0),old=S.brews.filter(r=>r.at<t0);
+  const cs=r=>{const b=bean(r.beanId);return b?cset(b):[]},seen=new Set(old.flatMap(cs));
+  const nc=[...new Set(wk.flatMap(cs))].filter(c=>c&&!seen.has(c));
+  const g=wk.reduce((s,r)=>s+r.dose,0),avg=wk.length?(wk.reduce((s,r)=>s+r.rating,0)/wk.length).toFixed(1):'—';
+  const tags={};wk.forEach(r=>r.tags.forEach(t=>tags[t]=(tags[t]||0)+1));
+  return{wk,g,avg,nc,tags:Object.entries(tags).sort((a,b)=>b[1]-a[1]).slice(0,4).map(x=>x[0]),beans:new Set(wk.map(r=>r.beanId)).size};
+}
+function vBrew(){
+  const order={'p-best':0,'p-rest':1,'p-old':2};
+  const act=S.beans.filter(b=>b.left>0).sort((a,b)=>order[status(a)[0]]-order[status(b)[0]]);
+  const w=week();
+  const hist=[...S.brews].sort((a,b)=>b.at-a.at).slice(0,12);
+  return `<h2>在架的豆子<span>按赏味状态排序</span></h2><div class="list">${act.length?act.map(b=>{const[c,t]=status(b),r=brewsOf(b.id)[0];return`
+  <div class="card"><div class="row"><div class="bn">${esc(b.name)}</div><span class="pill ${c} sp">${t}</span></div>
+  <div class="meta">${esc(b.roaster)} · ${cset(b).map(esc).join(' + ')} · 余 <span class="num">${b.left}g</span></div>
+  <div class="last">${lastLine(r)}</div>
+  <button class="go" data-act="brew" data-v="${b.id}">${r?'按上次参数记一杯':'开始第一杯'}</button></div>`}).join(''):'<div class="card empty">豆仓空了，先去录一包豆</div>'}</div>
+  <h2>本周小结<span>攒一周，一次发布</span></h2>
+  <div class="card week"><div class="wgrid">
+   <div><b class="num">${w.wk.length}</b><span>杯</span></div><div><b class="num">${w.g}</b><span>克豆</span></div>
+   <div><b class="num">${w.avg}</b><span>平均分</span></div><div><b class="num">${w.nc.length}</b><span>新产区</span></div></div>
+   <button class="wbtn" data-act="weekcard">生成本周小结卡</button></div>
+  <h2>冲煮记录</h2><div class="card" style="padding:2px 14px">${hist.length?hist.map(r=>{const b=bean(r.beanId),d=new Date(r.at);return`
+  <div class="hist"><div class="dt"><b class="num">${d.getDate()}</b>${d.getMonth()+1}月</div>
+  <div><div style="font-weight:500">${esc(b?b.name:'已删除的豆')}</div><div class="meta">${esc(r.method)} · <span class="num">${r.dose}:${r.water} · ${r.temp}° · ${mmss(r.time)}</span></div></div>
+  <div><div class="stars">${stars(r.rating)}</div><div class="vis">${VIS[r.vis][0]}</div></div></div>`}).join(''):'<div class="empty">还没有记录</div>'}</div>
+  ${S.sample?'<p class="sample">当前是示例数据，可在右上角「数据」里清空。</p>':''}`;
+}
+
+/* ---------- beans tab ---------- */
+function vBeans(){
+  const live=S.beans.filter(b=>b.left>0),done=S.beans.filter(b=>b.left<=0);
+  const card=b=>{const[c,t]=status(b),n=brewsOf(b.id).length,pct=Math.max(0,Math.min(100,b.left/b.weight*100));return`
+  <button class="card" style="text-align:left;width:100%" data-act="bean" data-v="${b.id}">
+  <div class="row"><div class="bn">${esc(b.name)}</div><span class="pill ${c} sp">${t}</span></div>
+  <div class="meta">${esc(b.roaster)} · ${origin(b)} · ${esc(b.process)} · ${esc(b.roast)}烘</div>
+  <div class="bar"><i style="width:${pct}%"></i></div>
+  <div class="row meta"><span class="num">${b.left} / ${b.weight} g</span><span class="sp">${n} 次冲煮${b.price?' · <span class="num">¥'+(b.price/b.weight*15).toFixed(1)+'</span>/杯':''}</span></div></button>`};
+  return `<h2>在架<span>${live.length} 包</span></h2><div class="list">${live.map(card).join('')||'<div class="card empty">没有在架的豆子</div>'}</div>
+  ${done.length?`<h2>空袋墙<span>喝完的豆子依然点亮着地图</span></h2><div class="list">${done.map(card).join('')}</div>`:''}
+  ${S.sample?'<p class="sample">当前是示例数据。单杯成本按 15g 粉量估算。</p>':''}`;
+}
+
+/* ---------- map tab ---------- */
+function litMap(){const m={};S.beans.forEach(b=>cset(b).forEach(c=>{(m[c]=m[c]||[]).push(b)}));return m}
+function vMap(){const seg=`<div class="seg" style="margin-bottom:14px">${[['origin','产区'],['roaster','烘焙商'],['shop','咖啡馆']].map(([k,l])=>`<button data-act="mode" data-v="${k}" aria-pressed="${mapMode===k}">${l}</button>`).join('')}</div>`;
+  return seg+(mapMode==='shop'?vShops():mapMode==='roaster'?vRoasters():mapC?vCountry(mapC):vWorld())}
+const ZV={};
+const ckey=(city,ct)=>ct+'|'+String(city).replace(/（.*?）/g,'').trim();
+function zEnts(kind){const Z=GEO.wz;
+  if(kind==='roaster')return RO.map(r=>{const st=roState(r[0]);return{id:r[0],name:r[1],city:r[2],ct:r[3],p:Z.r[r[0]],lit:st.lit,want:st.want&&!st.lit}});
+  return SHOPS.filter(x=>Z.s[x[0]]).map(x=>{const v=S.visits[x[0]]||{};return{id:x[0],name:x[1],city:x[2],ct:x[3],p:Z.s[x[0]],lit:!!v.been,want:!!v.want&&!v.been}})}
+function zClusters(kind){const m={};zEnts(kind).forEach(e=>{if(!e.p)return;const k=ckey(e.city,e.ct);(m[k]=m[k]||{k,city:String(e.city).replace(/（.*?）/g,'').trim(),ct:e.ct,items:[]}).items.push(e)});
+  return Object.values(m).map(c=>({...c,x:c.items.reduce((s,e)=>s+e.p[0],0)/c.items.length,y:c.items.reduce((s,e)=>s+e.p[1],0)/c.items.length,lit:c.items.some(e=>e.lit),want:c.items.some(e=>e.want)}))}
+function zmap(kind,curC){
+  const Z=GEO.wz,cs=zClusters(kind),has=new Set(cs.map(c=>c.ct)),vb=ZV[kind];
+  const countries=Object.entries(Z.c).filter(([n])=>has.has(n)).map(([n,o])=>`<path class="zc ${curC===n?'on':''}" d="${o.d}" data-act="zc" data-v="${esc(n)}" vector-effect="non-scaling-stroke"/>`).join('');
+  const pins=cs.sort((a,b)=>(a.lit+a.want*.5+(selCity===a.k?3:0))-(b.lit+b.want*.5+(selCity===b.k?3:0))).map(c=>{const n=c.items.length;
+    return`<g class="zp ${selCity===c.k?'sel':''} ${curC===c.ct?'ic':''}" data-x="${c.x}" data-y="${c.y}" data-act="zcity" data-v="${esc(c.k)}" transform="translate(${c.x} ${c.y}) scale(.3)"><circle r="16" fill="transparent"/><circle class="d ${c.lit?'l':c.want?'w':''}" r="${n>1?8:5.5}"/>${n>1?`<text class="cnt" y="3.2">${n}</text>`:''}<text class="cl" x="${n>1?12:9}" y="4">${esc(c.city)}${n>1?' · '+n:''}</text></g>`}).join('');
+  return `<div class="zwrap"><svg id="zmap" data-kind="${kind}" ${vb?`viewBox="${vb.x} ${vb.y} ${vb.w} ${vb.h}"`:''} preserveAspectRatio="xMidYMid meet" aria-label="可缩放世界地图"><path class="zl" d="${Z.land}"/>${countries}${pins}</svg>
+  <div class="zbtn"><button data-act="zin" aria-label="放大">+</button><button data-act="zout" aria-label="缩小">−</button><button class="t" data-act="zhome">全球</button></div>
+  <div class="zhint">拖动平移 · 双指或滚轮缩放 · 点国家放大</div></div>`;
+}
+function zHome(kind,cw,ch){const cs=zClusters(kind);let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;cs.forEach(c=>{x0=Math.min(x0,c.x);y0=Math.min(y0,c.y);x1=Math.max(x1,c.x);y1=Math.max(y1,c.y)});return zFit([x0,y0,x1,y1],cw,ch,.06)}
+function zFit(bb,cw,ch,pad=.12,minW=0){const a=ch/cw;let w=(bb[2]-bb[0])*(1+2*pad),h=(bb[3]-bb[1])*(1+2*pad);w=Math.max(w,h/a,minW,.25);h=w*a;return{x:(bb[0]+bb[2])/2-w/2,y:(bb[1]+bb[3])/2-h/2,w,h}}
+function zinit(){
+  const svg=$('#zmap');if(!svg||!GEO)return;const kind=svg.dataset.kind,r0=svg.getBoundingClientRect(),cw=r0.width,ch=r0.height;if(!cw)return;
+  const home=zHome(kind,cw,ch);let st=ZV[kind]&&Math.abs(ZV[kind].h/ZV[kind].w-ch/cw)<.01?ZV[kind]:(ZV[kind]?{...ZV[kind],h:ZV[kind].w*ch/cw}:{...home});
+  const maxW=home.w*1.4,pins=[...svg.querySelectorAll('.zp')];
+  const apply=()=>{ZV[kind]=st;svg.setAttribute('viewBox',`${st.x} ${st.y} ${st.w} ${st.h}`);const s=st.w/cw;pins.forEach(p=>p.setAttribute('transform',`translate(${p.dataset.x} ${p.dataset.y}) scale(${s})`));svg.classList.toggle('lab',home.w/st.w>=5)};
+  const clampW=w=>Math.min(maxW,Math.max(.25,w));
+  const zoomAt=(px,py,f)=>{const ux=st.x+px/cw*st.w,uy=st.y+py/ch*st.h,w=clampW(st.w*f),h=w*ch/cw;st={x:ux-px/cw*w,y:uy-py/ch*h,w,h};apply()};
+  let anim=0;const go=t=>{cancelAnimationFrame(anim);const a={...st},rm=matchMedia('(prefers-reduced-motion: reduce)').matches,t0=performance.now(),D=rm?0:320;
+    const step=now=>{const k=D?Math.min(1,(now-t0)/D):1,e=1-Math.pow(1-k,3);st={x:a.x+(t.x-a.x)*e,y:a.y+(t.y-a.y)*e,w:a.w+(t.w-a.w)*e,h:a.h+(t.h-a.h)*e};apply();if(k<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)};
+  svg._go=go;svg._home=()=>go(home);svg._zoom=f=>zoomAt(cw/2,ch/2,f);
+  apply();
+  if(zPend){const z=zPend;zPend=null;if(z.home)go(home);else if(z.bb)go(zFit(z.bb,cw,ch,.12));else if(z.pt)go(zFit([z.pt[0],z.pt[1],z.pt[0],z.pt[1]],cw,ch,0,Math.min(st.w,z.w||5)))}
+  const P=new Map();let g=null;
+  const rect=()=>svg.getBoundingClientRect();
+  svg.addEventListener('pointerdown',e=>{if(e.button)return;P.set(e.pointerId,[e.clientX,e.clientY]);g={st:{...st},P:new Map(P),moved:0};cancelAnimationFrame(anim)});
+  const mv=e=>{if(!P.has(e.pointerId)||!g)return;P.set(e.pointerId,[e.clientX,e.clientY]);const r=rect();
+    if(P.size===1){const [sx,sy]=g.P.get(e.pointerId)||[e.clientX,e.clientY],dx=e.clientX-sx,dy=e.clientY-sy;if(Math.hypot(dx,dy)>6){g.moved=1;svg.classList.add('drag')}if(g.moved){st={...g.st,x:g.st.x-dx/cw*g.st.w,y:g.st.y-dy/ch*g.st.h};apply()}}
+    else if(P.size===2){const ids=[...P.keys()],a0=g.P.get(ids[0]),b0=g.P.get(ids[1]);if(!a0||!b0){g={st:{...st},P:new Map(P),moved:1};return}
+      const a1=P.get(ids[0]),b1=P.get(ids[1]),d0=Math.hypot(a0[0]-b0[0],a0[1]-b0[1]),d1=Math.hypot(a1[0]-b1[0],a1[1]-b1[1]);g.moved=1;
+      const m0=[(a0[0]+b0[0])/2-r.left,(a0[1]+b0[1])/2-r.top],m1=[(a1[0]+b1[0])/2-r.left,(a1[1]+b1[1])/2-r.top];
+      const ux=g.st.x+m0[0]/cw*g.st.w,uy=g.st.y+m0[1]/ch*g.st.h,w=clampW(g.st.w*d0/Math.max(d1,1)),h=w*ch/cw;st={x:ux-m1[0]/cw*w,y:uy-m1[1]/ch*h,w,h};apply()}};
+  const up=e=>{if(!P.has(e.pointerId))return;P.delete(e.pointerId);if(g&&g.moved)zDrag=Date.now();svg.classList.remove('drag');g=P.size?{st:{...st},P:new Map(P),moved:1}:null};
+  window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
+  svg.addEventListener('wheel',e=>{e.preventDefault();const r=rect();zoomAt(e.clientX-r.left,e.clientY-r.top,Math.exp(e.deltaY*.0018))},{passive:false});
+  const obs=new MutationObserver(()=>{if(!document.body.contains(svg)){window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',up);obs.disconnect()}});obs.observe(document.body,{childList:true,subtree:true});
+}
+function cityCard(kind){if(!selCity)return'';const c=zClusters(kind).find(x=>x.k===selCity);if(!c)return'';
+  return`<div class="card" style="margin:12px 0"><div class="row"><div class="bn">${esc(c.city)}</div><span class="meta">${esc(c.ct)} · ${c.items.length} 家</span></div>
+  <div class="city">${c.items.map(e=>`<button class="chip" style="justify-content:flex-start;height:auto;min-height:44px;text-align:left;white-space:normal" data-act="${kind==='roaster'?'ro':'shop'}" data-v="${esc(e.id)}">${esc(e.name)}${e.lit?' · <b style="color:var(--acc)">已点亮</b>':e.want?' · 想'+(kind==='roaster'?'买':'去'):''}</button>`).join('')}</div></div>`}
+function roBeans(id){return S.beans.filter(b=>b.roasterId===id)}
+function roState(id){const v=(S.rv||{})[id]||{},n=roBeans(id).length;return{n,want:!!v.want,visited:!!v.visited,at:v.at,lit:n>0||!!v.visited}}
+function spread(P,ids,cell,rad){const grp={},pos={};ids.forEach(id=>{const p=P[id];if(!p)return;const k=Math.round(p[0]/cell)+','+Math.round(p[1]/cell);(grp[k]=grp[k]||[]).push(id)});
+  Object.values(grp).forEach(g=>g.forEach((id,i)=>{const p=P[id];if(g.length===1){pos[id]=p;return}const a=i/g.length*2*Math.PI-Math.PI/2,r=rad*(g.length>4?1.5:1);pos[id]=[p[0]+r*Math.cos(a),p[1]+r*Math.sin(a)]}));return pos}
+function roRows(){const q=nrm(roQ);return RO.filter(([id,n,city,ct])=>{const st=roState(id);return(!roC||ct===roC)&&(roF==='all'||(roF==='lit'?st.lit:roF==='want'?st.want&&!st.lit:!st.lit))&&(!q||[n,city,ct].some(x=>nrm(x).includes(q)))})}
+function roList(){const rows=roRows();return rows.length?rows.map(([id,n,city,ct,,,src,note,rk])=>{const st=roState(id);return`<button class="card shop ${selRo===id?'sel':''}" data-act="ro" data-v="${esc(id)}">
+  <span class="rk num" style="${rk>50?'font-size:12px':''}">${rk<=50?rk:rk===100?'100':'·'}</span><span class="si"><b>${esc(n)}</b><span class="meta">${esc(city)} · ${esc(ct)}${note?' · '+esc(note):''}</span></span>
+  <span class="st ${st.lit?'b':st.want?'w':''}">${st.n?'买过 '+st.n+' 包':st.visited?'去过':st.want?'想买':''}</span></button>`}).join(''):'<div class="card empty">没有符合的烘焙商</div>'}
+function vRoasters(){
+  const lit=RO.filter(r=>roState(r[0]).lit),cn=new Set(lit.map(r=>r[3])).size;
+  const map=GEO&&GEO.wz?zmap('roaster',roC)+(roC?`<div class="row" style="margin:6px 0"><span class="meta">当前：<b style="color:var(--ink)">${esc(roC)}</b> · ${RO.filter(r=>r[3]===roC).length} 家烘焙商</span><button class="sp" data-act="roback" style="color:var(--acc);font-size:13px;min-height:36px">回到全球</button></div>`:''):'<div class="loading">'+esc(geoMsg)+'</div>';
+  const sel=selRo&&roById(selRo),st=sel?roState(selRo):null,bs=sel?roBeans(selRo):[];
+  return `<div class="row" style="margin-bottom:10px;gap:18px"><div class="mstat"><b class="num">${lit.length}</b><span class="meta">/ ${RO.length} 家已点亮</span></div><div class="meta">${cn} 个国家/地区 · 想买 ${RO.filter(r=>roState(r[0]).want).length}</div></div>
+  ${map}
+  ${!sel?cityCard('roaster'):''}
+  ${sel?`<div class="card" style="margin:12px 0">${sel[8]<=50?`<span class="pill p-best num">Roastful 2024 · No.${sel[8]}</span>`:sel[8]===100?'<span class="pill p-best">Roastful 2024 · Top 100</span>':''}<div class="bn" style="font-size:19px;margin-top:6px">${esc(sel[1])}</div><div class="meta">${esc(sel[2])} · ${esc(sel[3])}</div>
+    <div class="chips" style="margin-top:8px">${sel[6].map(k=>`<span class="pill p-best">${esc(SRC[k]||k)}</span>`).join('')}${(()=>{const n=String(sel[7]||'').replace(/^Roastful[^；]*；?/,'');return n?`<span class="pill p-rest">${esc(n)}</span>`:''})()}</div>
+    <div class="last">${bs.length?'你买过 '+bs.length+' 包：'+bs.map(b=>esc(b.name)).join('、'):'还没买过这家的豆子。入库时选这家，就会自动点亮。'}${st.visited?'<br>已于 '+fmtD(st.at)+' 到店打卡':''}</div>
+    <div class="g2" style="margin-top:10px"><button class="go" style="margin:0" data-act="rowant" data-v="${esc(sel[0])}">${st.want?'取消想买':'想买'}</button>
+    <button class="go" style="margin:0" data-act="rovisit" data-v="${esc(sel[0])}">${st.visited?(pend==='unro'+sel[0]?'再点一次取消':'取消到店打卡'):'到店打卡'}</button></div>
+    <button class="save" style="margin-top:8px;min-height:46px" data-act="newbeanro" data-v="${esc(sel[0])}">用这家新豆入库</button></div>`:''}
+  <div class="seg" style="grid-template-columns:repeat(4,1fr);margin:14px 0 8px">${[['all','全部'],['want','想买'],['lit','已点亮'],['todo','未点亮']].map(([k,l])=>`<button data-act="rof" data-v="${k}" aria-pressed="${roF===k}">${l}</button>`).join('')}</div>
+  <label class="fld"><span>搜索烘焙商、城市或国家</span><input id="ro-q" class="s" value="${esc(roQ)}" placeholder="如 Oslo、东京、La Cabra" autocomplete="off"></label>
+  ${roC?`<div class="cont">${esc(roC)}的烘焙商 · <button data-act="roback" style="color:var(--acc);font-size:13px;min-height:32px">看全部 ${RO.length} 家</button></div>`:''}
+  <div class="list" id="rolist" style="margin-top:10px">${roList()}</div>
+  <p class="sample">左侧数字是 Roastful 2024 名次（32 位业内评审投票，1–50 有排名，「100」表示 Top 100 中未排名的部分，「·」为其他来源补充）。另外综合了社区评分（CoffeeRoast.com）、多烘焙商零售商的国际选品（Eight Ounce Coffee）、Reddit 讨论、媒体和城市指南、以及 Global Coffee Awards 与 Coffee Review 的结果，每家至少有一处来源，卡片上可以看到。中国大陆的烘焙商在这些公开来源里几乎没有，目前只收录了 1 家，正式版需要另外从国内社区整理。</p>`;
+}
+const fmtD=t=>{const d=new Date(t);return d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日'};
+function shopRows(){const q=nrm(shopQ),V=S.visits;return SHOPS.filter(([rk,n,city,ct])=>(!shopC||ct===shopC)&&(shopF==='all'||(shopF==='been'?V[rk]?.been:shopF==='want'?V[rk]?.want&&!V[rk]?.been:!V[rk]?.been))&&(!q||[n,city,ct].some(x=>nrm(x).includes(q))))}
+function shopList(){const rows=shopRows(),V=S.visits;return rows.length?rows.map(([rk,n,city,ct,lo])=>{const v=V[rk]||{};return`<button class="card shop ${selS===rk?'sel':''}" data-act="shop" data-v="${rk}">
+  <span class="rk num">${rk}</span><span class="si"><b>${esc(n)}</b><span class="meta">${esc(city||'城市待核实')} · ${esc(ct)}${lo==null?' · 未上图':''}</span></span>
+  <span class="st ${v.been?'b':v.want?'w':''}">${v.been?'已打卡':v.want?'想去':''}</span></button>`}).join(''):'<div class="card empty">没有符合的店</div>'}
+function vShops(){
+  const V=S.visits,been=SHOPS.filter(s=>V[s[0]]?.been),want=SHOPS.filter(s=>V[s[0]]?.want&&!V[s[0]]?.been),pinned=SHOPS.filter(s=>s[4]!=null).length;
+  const cn=new Set(been.map(s=>s[3])).size;
+  const map=GEO&&GEO.wz?zmap('shop',shopC)+(shopC?`<div class="row" style="margin:6px 0"><span class="meta">当前：<b style="color:var(--ink)">${esc(shopC)}</b> · ${SHOPS.filter(x=>x[3]===shopC).length} 家上榜</span><button class="sp" data-act="sback" style="color:var(--acc);font-size:13px;min-height:36px">回到全球</button></div>`:''):'<div class="loading">'+esc(geoMsg)+'</div>';
+  const sel=selS&&SHOPS.find(s=>s[0]===selS),sv=sel?(V[selS]||{}):null;
+  return `<div class="row" style="margin-bottom:10px;gap:18px"><div class="mstat"><b class="num">${been.length}</b><span class="meta">/ 100 家已打卡</span></div><div class="meta">想去 ${want.length} · 走过 ${cn} 个国家</div></div>
+  ${map}
+  ${!sel?cityCard('shop'):''}
+  ${sel?`<div class="card" style="margin:12px 0"><div class="row"><span class="pill p-best num">No.${sel[0]}</span><span class="meta">世界百佳咖啡馆 2026</span></div>
+    <div class="bn" style="margin-top:6px;font-size:19px">${esc(sel[1])}</div><div class="meta">${esc(sel[2]||'城市待核实')} · ${esc(sel[3])}</div>
+    ${sv.been?`<div class="last">已于 ${fmtD(sv.at)} 打卡</div><label class="fld" style="margin-top:8px"><span>这次喝了什么（选填）</span><input id="sv-note" class="s" data-sn="${sel[0]}" value="${esc(sv.note||'')}" placeholder="如：瑰夏手冲，茉莉花香很明显"></label>`:''}
+    <div class="g2" style="margin-top:10px"><button class="go" style="margin:0" data-act="want" data-v="${sel[0]}">${sv.want?'取消想去':'想去'}</button>
+    <button class="save" style="margin:0;min-height:44px" data-act="visit" data-v="${sel[0]}">${sv.been?(pend==='unv'+sel[0]?'再点一次取消打卡':'取消打卡'):'打卡'}</button></div></div>`:''}
+  <div class="seg" style="grid-template-columns:repeat(4,1fr);margin:14px 0 8px">${[['all','全部'],['want','想去'],['been','已打卡'],['todo','未去过']].map(([k,l])=>`<button data-act="sf" data-v="${k}" aria-pressed="${shopF===k}">${l}</button>`).join('')}</div>
+  <label class="fld"><span>搜索店名、城市或国家</span><input id="s-q" class="s" value="${esc(shopQ)}" placeholder="如 Oslo、东京、秘鲁" autocomplete="off"></label>
+  ${shopC?`<div class="cont">${esc(shopC)}的上榜店铺 · <button data-act="sback" style="color:var(--acc);font-size:13px;min-height:32px">看全部 100 家</button></div>`:''}
+  <div class="list" id="shoplist" style="margin-top:10px">${shopList()}</div>
+  <p class="sample">榜单来自 The World's 100 Best Coffee Shops 2026，城市经逐家核实；有 ${100-pinned} 家城市未能核实，暂不上图。店铺位置按城市标注。</p>`;
+}
+function vWorld(){
+  const lit=litMap(),n=C.filter(c=>lit[c[0]]).length;
+  let svg='<div class="loading">'+esc(geoMsg)+'</div>';
+  if(GEO){const W=GEO.world;
+    const cs=C.map(([nm])=>{const o=W.c[nm],on=lit[nm];return o.d?`<path d="${o.d}" fill="${on?'var(--acc)':'#7d5a45'}" stroke="#2e1c13" stroke-width=".6" data-act="country" data-v="${esc(nm)}" style="cursor:pointer"/>`:''}).join('');
+    const mk=C.map(([nm])=>{const o=W.c[nm],on=lit[nm];return`<g data-act="country" data-v="${esc(nm)}" style="cursor:pointer"><circle cx="${o.x}" cy="${o.y}" r="${on?4.5:3}" fill="${on?'#fff':'#e9c9b4'}" stroke="${on?'var(--acc)':'none'}" stroke-width="2"/><circle cx="${o.x}" cy="${o.y}" r="12" fill="transparent"/>${on?`<text x="${o.x+7}" y="${o.y-7}" fill="#fff" font-size="12" font-weight="700">${esc(nm)}</text>`:''}</g>`}).join('');
+    svg=`<div class="mapw" id="mapw"><svg viewBox="0 ${W.y0} ${W.w} ${W.h}" aria-label="世界咖啡产区地图">
+    <rect x="0" y="${W.tN}" width="${W.w}" height="${W.tS-W.tN}" fill="#ffffff" fill-opacity=".05"/>
+    <path d="${W.land}" fill="#4a3226"/>${cs}
+    ${[[W.tN,'北回归线'],[W.eq,'赤道'],[W.tS,'南回归线']].map(([y,t])=>`<line x1="0" x2="${W.w}" y1="${y}" y2="${y}" stroke="#f6eee6" stroke-opacity=".22" stroke-dasharray="3 5"/><text x="6" y="${y-4}" fill="#f6eee6" fill-opacity=".5" font-size="10" stroke-width="0">${t}</text>`).join('')}
+    ${mk}</svg></div><p class="sample" style="margin-top:0">深色是咖啡产国，红色是你已点亮的。点国家进入产区。</p>`}
+  const groups=['中南美洲','非洲','亚洲','大洋洲'];
+  const stamp=([c])=>{const on=lit[c],rs=on?[...new Set(on.flatMap(b=>ors(b).filter(o=>o.c===c&&o.r).map(o=>o.r)))]:[];return`<button class="stamp ${on?'on':''}" data-act="country" data-v="${esc(c)}"><b>${esc(c)}</b><span>${on?rs.length+' / '+(REG[c]||[]).length+' 个产区 · '+on.length+' 包':(REG[c]||[]).length+' 个产区未点亮'}</span></button>`};
+  return `<div class="row" style="margin-bottom:10px"><div class="mstat"><b class="num">${n}</b><span class="meta">/ ${C.length} 个产国已点亮</span></div></div>${svg}
+  ${groups.map(g=>{const cs=C.filter(c=>c[1]===g).sort((a,b)=>(lit[b[0]]?1:0)-(lit[a[0]]?1:0));return`<div class="cont">${g}</div><div class="stamps">${cs.map(stamp).join('')}</div>`}).join('')}`;
+}
+function place(items,W,H){
+  const boxes=items.map(i=>[i.x-6,i.y-6,i.x+6,i.y+6]);return items.map(it=>{const w=[...it.t].reduce((n,ch)=>n+(ch.charCodeAt(0)<256?(it.P?9:6.8):(it.P?16.5:12.5)),0)+4,h=it.P?17:15,c=[[it.x+8,it.y+4,'start'],[it.x-8,it.y+4,'end'],[it.x,it.y-10,'middle'],[it.x,it.y+18,'middle']];
+    for(const[x,y,a] of c){const x0=a==='start'?x:a==='end'?x-w:x-w/2,b=[x0,y-h+3,x0+w,y+3];
+      if(x0<2||b[2]>W-2||b[1]<2||b[3]>H-2)continue;
+      if(!boxes.some(o=>b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1])){boxes.push(b);return{...it,lx:x,ly:y,a}}}
+    const fw=[...it.t].reduce((n,ch)=>n+(ch.charCodeAt(0)<256?7.4:13),0);return it.on||it.s?(it.x+8+fw>W-2?{...it,lx:it.x-8,ly:it.y+4,a:'end'}:{...it,lx:it.x+8,ly:it.y+4,a:'start'}):{...it,lx:null}});
+}
+function vCountry(c){
+  const lit=litMap()[c]||[],R=REG[c]||[],D=GEO&&GEO.d[c];
+  const has=(b,r)=>ors(b).some(o=>o.c===c&&o.r===r),kids=p=>R.filter(r=>r[5]===p).map(r=>r[0]);
+  const on=r=>lit.filter(b=>has(b,r)),onAll=r=>lit.filter(b=>has(b,r)||kids(r).some(k=>has(b,k)));
+  const isP=r=>kids(r).length>0,nl=R.filter(r=>on(r[0]).length).length;
+  let map='<div class="loading">'+esc(geoMsg)+'</div>';
+  if(D){const its=place(R.map(([r])=>({t:r,x:D.p[r][0],y:D.p[r][1],on:onAll(r).length>0,s:selR===r,P:isP(r)})).sort((a,b)=>(b.s-a.s)||(b.on-a.on)||(b.P-a.P)),400,D.h);
+    map=`<div class="cmap" style="overflow-x:auto"><svg style="min-width:${D.h<260?Math.round(400*260/D.h):0}px" viewBox="0 0 400 ${D.h}" aria-label="${esc(c)}产区地图"><path d="${D.land}" fill="#4a3226"/>${D.d?`<path d="${D.d}" fill="#6e4d3a" stroke="#c9a58c" stroke-width=".8" stroke-opacity=".5"/>`:''}
+    ${Object.entries(D.s||{}).map(([r,d])=>{const o=on(r).length>0,v=!o&&onAll(r).length>0,s=selR===r;return`<path d="${d}" data-act="region" data-v="${esc(r)}" style="cursor:pointer" fill="${o||v?'var(--acc)':'#a07a5f'}" fill-opacity="${o?(s?.95:.75):v?(s?.55:.3):(s?.75:.38)}" stroke="${s?'#fff':'#f3dccb'}" stroke-opacity="${s?1:.55}" stroke-width="${s?2:.7}" stroke-linejoin="round"/>`}).join('')}
+    ${its.map(i=>{const s=selR===i.t;return`<g data-act="region" data-v="${esc(i.t)}" style="cursor:pointer">${i.P?'':`<circle cx="${i.x}" cy="${i.y}" r="${i.on?4:3}" fill="${i.on?'#fff':'#f6eee6'}" stroke="${i.on?'var(--acc)':'none'}" stroke-width="2"/><circle cx="${i.x}" cy="${i.y}" r="16" fill="transparent"/>`}
+    ${i.lx===null?'':`<text x="${i.lx}" y="${i.ly}" text-anchor="${i.a}" fill="${i.on||s?'#fff':'#f6eee6cc'}" font-size="${i.P?14:i.on||s?13:12}" font-weight="${i.on||s||i.P?700:400}" ${i.P?'letter-spacing="2"':''}>${esc(i.t)}</text>`}</g>`}).join('')}</svg></div>`}
+  const other=lit.filter(b=>ors(b).some(o=>o.c===c&&(!o.r||!R.some(r=>r[0]===o.r))));
+  const sb=selR?onAll(selR):[],sr=R.find(r=>r[0]===selR)||[];
+  return `<div class="row" style="margin-bottom:10px"><button class="back" data-act="back">‹ 世界地图</button><div class="sp meta"><b class="num" style="font-size:20px;color:var(--ink)">${nl}</b> / ${R.length} 个产区已点亮</div></div>
+  ${map}
+  ${selR?`<div class="card" style="margin:12px 0"><div class="row"><div class="bn">${esc(selR)}</div><span class="meta">${esc(sr[3]||'')}</span></div><div class="meta">${esc(c)}${sr[5]?' · '+esc(sr[5]):''} · ${esc(sr[4]||'')}</div>
+    ${isP(selR)?`<div class="meta">下属产区：${kids(selR).map(esc).join('、')}</div>`:''}${(sr[6]||[]).length?`<div class="meta">豆袋上也写作：${sr[6].map(esc).join('、')}</div>`:''}
+    ${sb.length?sb.map(b=>`<div class="meta" style="margin-top:6px">${esc(b.name)} · ${esc(b.roaster)}${b.farm?' · '+esc(b.farm):''} · ${esc(b.process)}</div>`).join(''):'<div class="meta" style="margin-top:6px">还没喝过这个产区的豆子。</div>'}
+    <button class="go" data-act="newbeanat" data-v="${esc(selR)}">以「${esc(selR)}」新豆入库</button></div>`:''}
+  ${(()=>{const st=([r,,,en,pa])=>{const b=onAll(r),d=on(r);return`<button class="stamp ${b.length?'on':''} ${selR===r?'sel':''}" data-act="region" data-v="${esc(r)}"><b>${isP(r)?'整个'+esc(r):esc(r)}</b><span class="en">${esc(en)}</span><span>${b.length?b.length+' 包'+(b.length>d.length?'（含下属）':'')+' · ':''}${esc(pa)}</span></button>`};
+    const tops=R.filter(r=>!r[5]),grp=tops.filter(r=>isP(r[0])),rest=tops.filter(r=>!isP(r[0]));
+    return grp.map(g=>`<div class="cont">${esc(g[0])} · 大区，含 ${kids(g[0]).length} 个下属产区</div><div class="stamps">${[g,...R.filter(r=>r[5]===g[0])].map(st).join('')}</div>`).join('')
+      +(rest.length?`<div class="cont">${grp.length?'其他产区':'全部 '+rest.length+' 个产区'} · 点地图或卡片查看</div><div class="stamps">${rest.map(st).join('')}</div>`:'')})()}
+  ${other.length?`<div class="cont">未标注产区的豆子</div>${other.map(b=>`<div class="meta">${esc(b.name)} · ${esc(b.roaster)}${b.farm?' · '+esc(b.farm):''}</div>`).join('')}`:''}
+  <p class="sample">产区范围按对应的省、州、县等行政区绘制；没有现成行政区的产区，用周边县市拼出近似范围。点产区即可显示名字。</p>`;
+}
+
+/* ---------- sheets ---------- */
+function openSheet(h){const s=$('#sheet');s.innerHTML=`<div class="panel" role="dialog" aria-modal="true"><div class="grab"></div>${h}</div>`;s.hidden=false}
+function closeSheet(){stopTimer();$('#sheet').hidden=true;$('#sheet').innerHTML='';F=null;B=null;pend=null}
+
+function newBrew(beanId){
+  const act=S.beans.filter(b=>b.left>0);
+  const b=bean(beanId)||act[0];
+  const r=b?brewsOf(b.id)[0]:null;
+  F={beanId:b?b.id:'',method:r?r.method:'V60',dose:r?r.dose:15,water:r?r.water:240,temp:r?r.temp:92,grind:r?r.grind:'24格',time:r?r.time:0,rating:0,tags:new Set(),note:'',vis:'private'};
+  tm={on:false,t0:0,acc:0,id:0};
+  sBrew();
+}
+function sBrew(){
+  const act=S.beans.filter(b=>b.left>0);
+  openSheet(`<div class="phead"><h3>记一杯</h3><button class="x" data-act="close" aria-label="关闭">×</button></div>
+  <div class="lbl">豆子</div><div class="chips">${act.map(b=>`<button class="chip" data-act="fbean" data-v="${b.id}" aria-pressed="${F.beanId===b.id}">${esc(b.name)}</button>`).join('')||'<span class="meta">先去豆仓录一包豆</span>'}</div>
+  <div class="lbl">器具</div><div class="chips">${METHODS.map(m=>`<button class="chip" data-act="fmeth" data-v="${m}" aria-pressed="${F.method===m}">${m}</button>`).join('')}</div>
+  <div class="lbl">参数${F.beanId&&brewsOf(F.beanId).length?'<span>已带入这包豆上一次的参数</span>':''}</div>
+  <div class="g2"><label class="fld"><span>粉量 g</span><input id="f-dose" class="num" type="number" inputmode="decimal" data-f="dose" value="${F.dose}"></label>
+  <label class="fld"><span>水量 g</span><input id="f-water" class="num" type="number" inputmode="decimal" data-f="water" value="${F.water}"></label>
+  <label class="fld"><span>水温 °C</span><input id="f-temp" class="num" type="number" inputmode="decimal" data-f="temp" value="${F.temp}"></label>
+  <label class="fld"><span>研磨度</span><input id="f-grind" class="s" type="text" data-f="grind" value="${esc(F.grind)}"></label></div>
+  <div class="ratio">粉水比 <b class="num" id="ratio">${ratio(F.dose,F.water)}</b>${F.beanId?`<span class="sp">本杯约 <b class="num" style="font-size:15px">¥${(()=>{const b=bean(F.beanId);return b&&b.price?(b.price/b.weight*F.dose).toFixed(1):'—'})()}</b></span>`:''}</div>
+  <div class="timer"><div class="t num" id="tdisp">${mmss(F.time)}</div><button id="tbtn" data-act="timer">${tm.on?'停止':F.time?'继续':'开始计时'}</button>${F.time&&!tm.on?'<button class="ghost" data-act="treset">清零</button>':''}</div>
+  <div class="hint">冲完点停止，时间自动填入。也可以不计时直接保存。</div>
+  <div class="lbl">评分</div><div class="starsel">${[1,2,3,4,5].map(i=>`<button data-act="star" data-v="${i}" class="${i<=F.rating?'on':''}" aria-label="${i}星">★</button>`).join('')}</div>
+  <div class="lbl">风味</div><div class="chips">${TAGS.map(t=>`<button class="chip" data-act="ftag" data-v="${t}" aria-pressed="${F.tags.has(t)}">${t}</button>`).join('')}</div>
+  <div class="lbl">笔记</div><textarea id="f-note" data-f="note" placeholder="比如：降了一格，酸更圆了">${esc(F.note)}</textarea>
+  <div class="lbl">这一杯谁能看到</div><div class="seg">${Object.entries(VIS).map(([k,v])=>`<button data-act="fvis" data-v="${k}" aria-pressed="${F.vis===k}">${v[0]}</button>`).join('')}</div>
+  <div class="hint">${VIS[F.vis][1]}</div>
+  <button class="save" data-act="savebrew" ${F.beanId?'':'disabled'}>保存 · 扣除 <span class="num">${F.dose||0}g</span></button>`);
+}
+function startTimer(){tm.on=true;tm.t0=Date.now();tm.acc=F.time;tm.id=setInterval(()=>{F.time=tm.acc+(Date.now()-tm.t0)/1000;const d=$('#tdisp');if(d)d.textContent=mmss(F.time)},250)}
+function stopTimer(){if(tm.id)clearInterval(tm.id);if(tm.on&&F){F.time=Math.round(tm.acc+(Date.now()-tm.t0)/1000)}tm.on=false;tm.id=0}
+
+function sBean(id){
+  const b=bean(id);if(!b)return;
+  const[c,t]=status(b),rs=brewsOf(id),best=[...rs].sort((a,b)=>b.rating-a.rating||b.at-a.at)[0];
+  openSheet(`<div class="phead"><h3>${esc(b.name)}</h3><button class="x" data-act="close" aria-label="关闭">×</button></div>
+  <div class="meta">${esc(b.roaster)} · ${origin(b)} · ${esc(b.process)} · ${esc(b.roast)}烘</div>
+  <div style="margin-top:8px"><span class="pill ${c}">${t}</span> <span class="meta">烘焙日 ${esc(b.roastDate)}</span></div>
+  <div class="kv"><div><span>余量</span><b class="num">${b.left}g</b></div><div><span>冲煮</span><b class="num">${rs.length}次</b></div><div><span>克价</span><b class="num">${b.price?'¥'+(b.price/b.weight).toFixed(2):'—'}</b></div></div>
+  <div class="lbl">最佳配方</div><div class="last" style="margin-top:0">${best?lastLine(best).replace('<b>上次</b>','<b>最高分</b>'):'还没有记录'}</div>
+  <div class="lbl">调整余量（称一下袋子）</div>
+  <div class="row"><label class="fld" style="flex:1"><span>实际余量 g</span><input id="adj" class="num" type="number" inputmode="decimal" value="${b.left}"></label><button class="chip" style="min-height:52px" data-act="adj" data-v="${b.id}">更新</button></div>
+  <div class="lbl">记录</div><div class="card" style="padding:2px 14px">${rs.map(r=>{const d=new Date(r.at);return`<div class="hist"><div class="dt"><b class="num">${d.getDate()}</b>${d.getMonth()+1}月</div><div><div class="meta">${esc(r.method)} · <span class="num">${r.dose}:${r.water} · ${r.temp}° · ${esc(r.grind)} · ${mmss(r.time)}</span></div><div class="meta">${r.tags.map(esc).join(' · ')}</div></div><div class="stars">${stars(r.rating)}</div></div>`}).join('')||'<div class="empty">还没冲过</div>'}</div>
+  ${b.left>0?`<button class="save" data-act="brew" data-v="${b.id}">用这包豆记一杯</button>`:''}
+  <button class="sec danger" data-act="delbean" data-v="${b.id}">${pend==='del'+b.id?'再点一次，确认删除这包豆和它的记录':'删除这包豆'}</button>`);
+}
+
+function newBean(pre){B={name:'',roaster:'',roasterId:null,origins:[],q:'',bc:'埃塞俄比亚',farm:'',...(pre||{}),process:'水洗',roast:'浅',weight:200,roastDate:ymd(ago(3)),price:'',...(pre||{})};sNewBean()}
+const oKey=(c,r)=>c+'|'+r,hasO=(c,r)=>B.origins.some(o=>o.c===c&&o.r===r);
+function oChips(){return B.origins.length?B.origins.map((o,i)=>`<button class="chip" aria-pressed="true" data-act="bodel" data-v="${i}">${esc(o.c)}${o.r?' · '+esc(o.r):''} ×</button>`).join(''):'<span class="meta">还没选产地</span>'}
+function resChips(){const q=B.q||'';if(!q.trim())return'';const rs=search(q);return rs.length?rs.map(e=>`<button class="chip" data-act="boadd" data-v="${esc(oKey(e.c,e.r))}" aria-pressed="${hasO(e.c,e.r)}" style="height:auto;min-height:44px;padding:4px 12px;text-align:left;white-space:normal"><b>${esc(e.lab)}</b> <span style="opacity:.7;font-size:12px">${esc(e.r?e.c:e.sub)}${e.hit&&nrm(e.hit)!==nrm(e.r||e.c)&&!e.lab.includes(e.hit)?' · 匹配「'+esc(e.hit)+'」':''}</span></button>`).join(''):'<span class="meta">没找到。可以按国家浏览，或先选整个国家。</span>'}
+function browseChips(){const R=REG[B.bc]||[],ch=(r,l,P)=>`<button class="chip" data-act="boadd" data-v="${esc(oKey(B.bc,r))}" aria-pressed="${hasO(B.bc,r)}" ${P?'style="font-weight:700"':''}>${esc(l)}</button>`;
+  const tops=R.filter(r=>!r[5]);return ch('','整个国家 / 不确定')+tops.map(t=>{const k=R.filter(r=>r[5]===t[0]);return k.length?ch(t[0],t[0],1)+k.map(r=>ch(r[0],'· '+r[0])).join(''):ch(t[0],t[0])}).join('')}
+function roChips(){if(B.roasterId){const r=roById(B.roasterId);return r?`<button class="chip" aria-pressed="true" data-act="brodel">已关联：${esc(r[1])} · ${esc(r[2])} ×</button>`:''}
+  const q=nrm(B.roaster);if(!q)return'<span class="meta">选名单里的烘焙商，地图上会自动点亮</span>';const rs=RO.filter(r=>nrm(r[1]).includes(q)||nrm(r[2]).includes(q)).slice(0,6);
+  return rs.length?rs.map(r=>`<button class="chip" data-act="bro" data-v="${esc(r[0])}">${esc(r[1])} <span style="opacity:.6;font-size:12px">${esc(r[2])}</span></button>`).join(''):'<span class="meta">名单里没有，会按你填写的名字保存</span>'}
+function sNewBean(){
+  openSheet(`<div class="phead"><h3>新豆入库</h3><button class="x" data-act="close" aria-label="关闭">×</button></div>
+  <div class="hint" style="margin-top:0">正式版会支持拍豆袋自动识别，这里先手动填。</div>
+  <div class="lbl">基本信息</div>
+  <div class="list"><label class="fld"><span>豆子名称 *</span><input id="b-name" class="s" data-b="name" value="${esc(B.name)}" placeholder="如：瑰夏 水洗"></label>
+  <label class="fld"><span>烘焙商</span><input id="b-roaster" class="s" data-b="roaster" value="${esc(B.roaster)}" placeholder="搜索烘焙商，或直接填写" autocomplete="off"></label></div>
+  <div class="chips" id="b-rres" style="margin-top:6px">${roChips()}</div>
+  <div class="lbl">产地 *<span>可多选，拼配或跨产区的豆子都能记</span></div>
+  <div class="chips" id="b-sel">${oChips()}</div>
+  <label class="fld" style="margin-top:8px"><span>搜索国家、产区或豆袋上的写法</span><input id="b-q" class="s" data-b="q" value="${esc(B.q)}" placeholder="如 Sidamo、Lempira、Usulután、耶加" autocomplete="off"></label>
+  <div class="chips" id="b-res" style="margin-top:6px">${resChips()}</div>
+  <div class="lbl">或按国家浏览</div>
+  <label class="fld"><span>国家</span><select id="b-country" data-b="bc">${C.map(c=>`<option ${c[0]===B.bc?'selected':''}>${esc(c[0])}</option>`).join('')}</select></label>
+  <div class="chips" style="margin-top:8px">${browseChips()}</div>
+  <label class="fld" style="margin-top:8px"><span>庄园 / 处理站（选填）</span><input id="b-farm" class="s" data-b="farm" value="${esc(B.farm)}" placeholder="如：罕贝拉处理站"></label>
+  <div class="lbl">处理法</div><div class="chips">${PROC.map(p=>`<button class="chip" data-act="bproc" data-v="${p}" aria-pressed="${B.process===p}">${p}</button>`).join('')}</div>
+  <div class="lbl">烘焙度</div><div class="chips">${ROASTS.map(p=>`<button class="chip" data-act="broast" data-v="${p}" aria-pressed="${B.roast===p}">${p}</button>`).join('')}</div>
+  <div class="lbl">规格</div>
+  <div class="g2"><label class="fld"><span>重量 g *</span><input id="b-weight" class="num" type="number" inputmode="decimal" data-b="weight" value="${esc(B.weight)}"></label>
+  <label class="fld"><span>价格 ¥</span><input id="b-price" class="num" type="number" inputmode="decimal" data-b="price" value="${esc(B.price)}"></label>
+  <label class="fld" style="grid-column:1/-1"><span>烘焙日期</span><input id="b-date" class="s" type="date" data-b="roastDate" value="${esc(B.roastDate)}"></label></div>
+  <button class="save" data-act="savebean">入库</button>`);
+}
+
+function sWeek(){
+  const w=week();
+  openSheet(`<div class="phead"><h3>本周小结卡</h3><button class="x" data-act="close" aria-label="关闭">×</button></div>
+  <div class="share"><div class="meta" style="color:#f6eee6aa">Coffee Connection · 最近 7 天</div>
+  <div class="row" style="margin-top:10px;align-items:flex-end"><div class="big num">${w.wk.length}</div><div style="padding-bottom:4px">杯 · ${w.beans} 支豆 · <span class="num">${w.g}g</span></div></div>
+  <div style="margin-top:10px">平均 <b class="num">${w.avg}</b> 分${w.nc.length?' · 新点亮 <b>'+w.nc.map(esc).join('、')+'</b>':''}</div>
+  ${w.tags.length?`<div class="tagl">${w.tags.map(t=>`<span>${esc(t)}</span>`).join('')}</div>`:''}</div>
+  <div class="hint">只汇总数字和风味标签，不会带出单杯笔记和参数。</div>
+  <button class="save" data-act="publish">${pend==='pub'?'原型阶段：这里会把小结发布到社区':'发布到社区'}</button>`);
+}
+
+function sData(){
+  openSheet(`<div class="phead"><h3>数据</h3><button class="x" data-act="close" aria-label="关闭">×</button></div>
+  <div class="kv"><div><span>豆子</span><b class="num">${S.beans.length}</b></div><div><span>冲煮</span><b class="num">${S.brews.length}</b></div><div><span>私密记录</span><b class="num">${S.brews.filter(r=>r.vis==='private').length}</b></div></div>
+  <div class="hint">原型的数据只存在这个浏览器里，换设备不会同步。</div>
+  <button class="sec" data-act="reseed">${pend==='seed'?'再点一次，恢复示例数据':'恢复示例数据'}</button>
+  <button class="sec danger" data-act="wipe">${pend==='wipe'?'再点一次，清空全部记录':'清空全部，从零开始'}</button>`);
+}
+
+/* ---------- render ---------- */
+function render(){
+  header();
+  $('#main').innerHTML=tab==='brew'?vBrew():tab==='beans'?vBeans():vMap();
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===tab?'page':'false'));
+  if(tab==='map'&&!mapC&&!shopC&&!roC){const m=$('#mapw');if(m)m.scrollLeft=(m.scrollWidth-m.clientWidth)*.5}
+  zinit();
+}
+let tt=0;
+function toast(t){const e=$('#toast');e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(()=>e.hidden=true,2400)}
+
+document.addEventListener('click',e=>{
+  if(e.target.id==='sheet'){closeSheet();return}
+  const el=e.target.closest('[data-act]');if(!el)return;
+  const a=el.dataset.act,v=el.dataset.v;
+  if(a!=='delbean'&&a!=='reseed'&&a!=='wipe'&&a!=='publish'&&a!=='visit'&&a!=='rovisit')pend=null;
+  switch(a){
+    case 'tab':tab=v;mapC=null;selR=null;selS=null;shopC=null;roC=null;selRo=null;selCity=null;render();$('#main').scrollTop=0;break;
+    case 'close':closeSheet();break;
+    case 'brew':closeSheet();newBrew(v);break;
+    case 'fbean':{const r=brewsOf(v)[0];F.beanId=v;if(r){Object.assign(F,{method:r.method,dose:r.dose,water:r.water,temp:r.temp,grind:r.grind})}sBrew();break}
+    case 'fmeth':F.method=v;sBrew();break;
+    case 'ftag':F.tags.has(v)?F.tags.delete(v):F.tags.add(v);el.setAttribute('aria-pressed',F.tags.has(v));break;
+    case 'star':F.rating=+v;document.querySelectorAll('.starsel button').forEach((b,i)=>b.classList.toggle('on',i<F.rating));break;
+    case 'fvis':F.vis=v;sBrew();break;
+    case 'timer':if(tm.on){stopTimer();sBrew()}else{startTimer();el.textContent='停止'}break;
+    case 'treset':F.time=0;sBrew();break;
+    case 'savebrew':{
+      stopTimer();const b=bean(F.beanId);if(!b||!(F.dose>0)){toast('请先选豆子并填粉量');break}
+      S.brews.push({id:uid(),beanId:b.id,method:F.method,dose:+F.dose,water:+F.water||0,temp:+F.temp||0,grind:F.grind,time:Math.round(F.time),rating:F.rating||3,tags:[...F.tags],note:F.note,vis:F.vis,at:Date.now()});
+      b.left=Math.max(0,Math.round((b.left-F.dose)*10)/10);store();closeSheet();tab='brew';render();
+      toast(b.left>0?'已记录 · '+b.name+' 余 '+b.left+'g':'已记录 · '+b.name+' 喝完了，移到空袋墙');break}
+    case 'bean':sBean(v);break;
+    case 'adj':{const b=bean(v),n=+$('#adj').value;if(b&&n>=0){b.left=n;store();render();sBean(v);toast('余量已更新')}break}
+    case 'delbean':if(pend==='del'+v){S.beans=S.beans.filter(b=>b.id!==v);S.brews=S.brews.filter(r=>r.beanId!==v);store();closeSheet();render();toast('已删除')}else{pend='del'+v;sBean(v)}break;
+    case 'newbean':closeSheet();newBean();break;
+    case 'newbeanat':closeSheet();newBean({origins:[{c:mapC,r:v}],bc:mapC});break;
+    case 'boadd':{const i=v.indexOf('|'),c=v.slice(0,i),r=v.slice(i+1);if(hasO(c,r))B.origins=B.origins.filter(o=>!(o.c===c&&o.r===r));else B.origins.push({c,r});const sc=$('.panel').scrollTop;sNewBean();$('.panel').scrollTop=sc;break}
+    case 'bodel':{B.origins.splice(+v,1);const sc=$('.panel').scrollTop;sNewBean();$('.panel').scrollTop=sc;break}
+    case 'bproc':B.process=v;sNewBean();break;
+    case 'broast':B.roast=v;sNewBean();break;
+    case 'savebean':{
+      if(!B.name.trim()||!(+B.weight>0)){toast('请填豆子名称和重量');break}
+      if(!B.origins.length){toast('请至少选一个产地');break}
+      const nc=B.origins.map(o=>o.c).filter(c=>!S.beans.some(b=>cset(b).includes(c))),nr=B.origins.filter(o=>o.r&&!S.beans.some(b=>ors(b).some(x=>x.c===o.c&&x.r===o.r))).map(o=>o.r);
+      const newRo=B.roasterId&&!roBeans(B.roasterId).length?B.roaster:'';S.beans.push({id:uid(),name:B.name.trim(),roaster:B.roaster.trim()||'未填烘焙商',roasterId:B.roasterId||null,origins:B.origins.slice(),farm:(B.farm||'').trim(),process:B.process,roast:B.roast,weight:+B.weight,left:+B.weight,roastDate:B.roastDate||ymd(day0()),price:+B.price||0});
+      const wasMap=tab==='map';store();closeSheet();tab=wasMap?'map':'beans';render();toast(newRo?'入库成功 · 点亮烘焙商：'+newRo:nc.length?'入库成功 · 点亮新国家：'+[...new Set(nc)].join('、'):nr.length?'入库成功 · 点亮新产区：'+nr.join('、'):'入库成功');break}
+    case 'mode':mapMode=v;mapC=null;selR=null;shopC=null;selS=null;roC=null;selRo=null;selCity=null;render();$('#main').scrollTop=0;break;
+    case 'shop':{const k=+v,sh=SHOPS.find(s=>s[0]===k),p=GEO&&GEO.wz.s[k];selS=k;if(sh&&sh[4]!=null){shopC=sh[3];selCity=ckey(sh[2],sh[3]);if(p)zPend={pt:p,w:4}}render();$('#main').scrollTop=0;break}
+    case 'bro':{const r=roById(v);B.roasterId=v;B.roaster=r[1];const sc=$('.panel').scrollTop;sNewBean();$('.panel').scrollTop=sc;break}
+    case 'brodel':{B.roasterId=null;const sc=$('.panel').scrollTop;sNewBean();$('.panel').scrollTop=sc;break}
+    case 'ro':{const r=roById(v),p=GEO&&GEO.wz.r[v];selRo=v;roC=r[3];selCity=ckey(r[2],r[3]);if(p)zPend={pt:p,w:4};render();$('#main').scrollTop=0;break}
+    case 'roback':roC=null;selRo=null;selCity=null;zPend={home:1};render();break;
+    case 'zc':{if(Date.now()-zDrag<350)break;const bb=GEO.wz.c[v]&&GEO.wz.c[v].bb;if(mapMode==='roaster'){roC=v;selRo=null}else{shopC=v;selS=null}selCity=null;if(bb)zPend={bb};render();break}
+    case 'zcity':{if(Date.now()-zDrag<350)break;const c=zClusters(mapMode).find(x=>x.k===v);if(!c)break;selCity=v;if(mapMode==='roaster'){roC=c.ct;selRo=c.items.length===1?c.items[0].id:null}else{shopC=c.ct;selS=c.items.length===1?c.items[0].id:null}zPend={pt:[c.x,c.y],w:4};render();break}
+    case 'zin':$('#zmap')?._zoom(.5);break;
+    case 'zout':$('#zmap')?._zoom(2);break;
+    case 'zhome':if(mapMode==='roaster'){roC=null;selRo=null}else{shopC=null;selS=null}selCity=null;zPend={home:1};render();break;
+    case 'rof':roF=v;render();break;
+    case 'rowant':{const o=S.rv[v]||{};o.want=!o.want;S.rv[v]=o;store();render();toast(o.want?'已加入想买':'已移出想买');break}
+    case 'rovisit':{const o=S.rv[v]||{};if(o.visited&&pend!=='unro'+v){pend='unro'+v;render();break}if(o.visited){o.visited=false;delete o.at;toast('已取消到店打卡')}else{o.visited=true;o.at=Date.now();toast('到店打卡成功')}pend=null;S.rv[v]=o;store();render();break}
+    case 'newbeanro':{const r=roById(v);closeSheet();newBean({roaster:r[1],roasterId:v});break}
+    case 'sback':shopC=null;selS=null;selCity=null;zPend={home:1};render();break;
+    case 'want':{const k=+v,o=S.visits[k]||{};o.want=!o.want;S.visits[k]=o;store();render();toast(o.want?'已加入想去':'已移出想去');break}
+    case 'visit':{const k=+v,o=S.visits[k]||{};if(o.been&&pend!=='unv'+k){pend='unv'+k;render();break}
+      if(o.been){o.been=false;delete o.at;toast('已取消打卡')}else{o.been=true;o.at=Date.now();const n=Object.values(S.visits).filter(x=>x.been).length+1;toast('打卡成功 · 这是你的第 '+n+' 家百佳咖啡馆')}
+      pend=null;S.visits[k]=o;store();render();break}
+    case 'sf':shopF=v;render();break;
+    case 'country':mapC=v;selR=null;render();$('#main').scrollTop=0;break;
+    case 'region':selR=selR===v?null:v;render();break;
+    case 'back':mapC=null;selR=null;render();$('#main').scrollTop=0;break;
+    case 'weekcard':sWeek();break;
+    case 'publish':pend=pend==='pub'?null:'pub';sWeek();break;
+    case 'data':sData();break;
+    case 'reseed':if(pend==='seed'){S=mig(seed());store();closeSheet();render();toast('已恢复示例数据')}else{pend='seed';sData()}break;
+    case 'wipe':if(pend==='wipe'){S={beans:[],brews:[],visits:{},rv:{},sample:false};store();closeSheet();render();toast('已清空，去录第一包豆吧')}else{pend='wipe';sData()}break;
+  }
+});
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.id==='ro-q'){roQ=t.value;const l=$('#rolist');if(l)l.innerHTML=roList();return}
+  if(t.id==='s-q'){shopQ=t.value;const l=$('#shoplist');if(l)l.innerHTML=shopList();return}
+  if(t.dataset.sn){const o=S.visits[+t.dataset.sn];if(o){o.note=t.value;store()}return}
+  if(F&&t.dataset.f){const k=t.dataset.f;F[k]=(k==='grind'||k==='note')?t.value:(+t.value||0);
+    if(k==='dose'||k==='water'){const r=$('#ratio');if(r)r.textContent=ratio(F.dose,F.water);const s=$('.save .num');if(s)s.textContent=(F.dose||0)+'g'}}
+  if(B&&t.dataset.b&&t.tagName!=='SELECT'){B[t.dataset.b]=t.value;if(t.id==='b-q'){const r=$('#b-res');if(r)r.innerHTML=resChips()}if(t.id==='b-roaster'){B.roasterId=null;const r=$('#b-rres');if(r)r.innerHTML=roChips()}}
+});
+document.addEventListener('change',e=>{if(B&&e.target.dataset.b){B[e.target.dataset.b]=e.target.value;if(e.target.id==='b-country'){const sc=$('.panel').scrollTop;sNewBean();$('.panel').scrollTop=sc}}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet()});
+
+async function loadGeo(){
+  if(GEO)return;
+  try{const res=await fetch('map.json');if(!res.ok)throw 0;const rd=res.body.getReader(),parts=[];let n=0;
+    for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;geoMsg='地图加载中 · '+Math.round(n/1024)+' KB';const l=document.querySelector('.loading');if(l)l.textContent=geoMsg}
+    const all=new Uint8Array(n);let o=0;for(const p of parts){all.set(p,o);o+=p.length}
+    GEO=JSON.parse(new TextDecoder().decode(all));
+  }catch(e){geoMsg='地图没加载出来，下方列表仍可使用'}
+  if(tab==='map')render();
+}
+function start(d){
+  let saved=null;try{const r=localStorage.getItem(KEY);if(r)saved=JSON.parse(r)}catch(e){}
+  S=(d&&d.beans)?d:(saved&&saved.beans?saved:seed());
+  S.beans.forEach(b=>{if(b.farm===undefined){const r=(REG[b.country]||[]).find(r=>(b.region||'').includes(r[0]));b.farm=r?(b.region.replace(r[0],'').replace(/^[·\s]+|[·\s]+$/g,'')):(b.region||'');b.region=r?r[0]:''}});
+  mig(S);
+  loadGeo();
+  window.claude?.hot?.snapshot?.(()=>S);
+  render();
+}
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+
+<script>if('serviceWorker' in navigator&&(location.protocol==='https:'||location.hostname==='localhost')){addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}))}</script>
+</body></html>
