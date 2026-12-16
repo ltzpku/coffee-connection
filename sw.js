@@ -1,8 +1,8 @@
 // Coffee Connection service worker
 // 页面和配置：联网优先（拿到最新版），断网时用缓存
 // 地图数据、图标、同步组件：缓存优先（离线也能用）
-const V = 'cc-v2';
-const CORE = ['/', '/index.html', '/config.js', '/map.json', '/manifest.webmanifest', '/icon.svg', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png'];
+const V = 'cc-v3';
+const CORE = ['/', '/index.html', '/config.js', '/map.json?v=2', '/manifest.webmanifest', '/icon.svg', '/icon-192.png', '/icon-512.png', '/apple-touch-icon.png'];
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(V).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
 });

@@ -723,9 +723,10 @@ document.addEventListener('input',e=>{
 document.addEventListener('change',e=>{if(B&&e.target.dataset.b){B[e.target.dataset.b]=e.target.value;if(e.target.id==='b-country'){const sc=$('.panel').scrollTop;sNewBean();$('.panel').scrollTop=sc}}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet()});
 
+const MAPV='2'; // map.json 改了就加 1，避免浏览器用旧缓存
 async function loadGeo(){
   if(GEO)return;
-  try{const res=await fetch('map.json');if(!res.ok)throw 0;const rd=res.body.getReader(),parts=[];let n=0;
+  try{const res=await fetch('map.json?v='+MAPV);if(!res.ok)throw 0;const rd=res.body.getReader(),parts=[];let n=0;
     for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);n+=value.length;geoMsg='地图加载中 · '+Math.round(n/1024)+' KB';const l=document.querySelector('.loading');if(l)l.textContent=geoMsg}
     const all=new Uint8Array(n);let o=0;for(const p of parts){all.set(p,o);o+=p.length}
     GEO=JSON.parse(new TextDecoder().decode(all));

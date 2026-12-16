@@ -73,7 +73,7 @@ python3 -m http.server 8000
 git add -A && git commit -m "说明" && git push
 ```
 
-改了 `map.json`、图标或 `vendor/` 里的文件后，把 `sw.js` 里的 `cc-v2` 改成 `cc-v3`（依次递增），手机上才会换掉旧缓存。`index.html` 和 `config.js` 是联网优先，不用改版本号。
+改了 `map.json` 后，把 `index.html` 里的 `MAPV` 和 `sw.js` 里 `map.json?v=` 的数字同时加 1；改了图标或 `vendor/` 里的文件后，把 `sw.js` 里的 `cc-v3` 依次加 1。这样手机和浏览器才会换掉旧缓存。`index.html` 和 `config.js` 是联网优先，不用改版本号。
 
 ## 注意
 
