@@ -73,6 +73,8 @@ python3 -m http.server 8000
 git add -A && git commit -m "说明" && git push
 ```
 
+每次发布新版本，把 `index.html` 里的 `APPV` 和 `version.json` 改成同一个新版本号，App 会在用户切回来时提示「有新版本，点这里更新」。
+
 改了 `map.json` 后，把 `index.html` 里的 `MAPV` 和 `sw.js` 里 `map.json?v=` 的数字同时加 1；改了图标或 `vendor/` 里的文件后，把 `sw.js` 里的 `cc-v3` 依次加 1。这样手机和浏览器才会换掉旧缓存。`index.html` 和 `config.js` 是联网优先，不用改版本号。
 
 ## 注意
