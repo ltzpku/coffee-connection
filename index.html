@@ -27,9 +27,9 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;border:0;background:none;padding:0}
 :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 .num{font-family:Outfit,"Noto Sans SC",sans-serif;font-variant-numeric:tabular-nums}
-#app{height:100%;max-width:560px;margin:0 auto;display:flex;flex-direction:column;background:var(--bg);position:relative}
+#app{height:100%;height:100dvh;max-width:560px;margin:0 auto;display:flex;flex-direction:column;background:var(--bg);position:relative}
 @media(min-width:600px){#app{border-inline:1px solid var(--line)}}
-header{background:var(--top);color:var(--topink);margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));flex:none}
+header{background:var(--top);color:var(--topink);padding-top:calc(env(safe-area-inset-top,0px) + 14px);padding-bottom:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));flex:none}
 .hrow{display:flex;align-items:center;gap:10px}
 .logo{display:flex;align-items:flex-end;gap:6px;color:#fbf3ea}
 .logo-s{height:34px;width:auto;display:block}
@@ -728,7 +728,7 @@ document.addEventListener('input',e=>{
 document.addEventListener('change',e=>{if(B&&e.target.dataset.b){B[e.target.dataset.b]=e.target.value;if(e.target.id==='b-country'){const sc=$('.panel').scrollTop;sNewBean();$('.panel').scrollTop=sc}}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet()});
 
-const APPV='0.2.1'; // 每次发布新版本：这里和 version.json 一起改
+const APPV='0.2.2'; // 每次发布新版本：这里和 version.json 一起改
 async function chkUpd(manual){try{const r=await fetch('/version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json(),nw=!!(j.v&&j.v!==APPV);$('#upd').hidden=!nw;if(manual&&!nw)toast('已经是最新版 '+APPV)}catch(e){if(manual)toast('检查失败：连不上服务器')}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)chkUpd()});
 const MAPV='2'; // map.json 改了就加 1，避免浏览器用旧缓存
