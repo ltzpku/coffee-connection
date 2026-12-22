@@ -111,6 +111,9 @@ nav button[aria-current=page]{color:var(--acc);font-weight:700}
 .zbtn button.t{font-size:12px;padding:0 6px}
 .zhint{position:absolute;left:10px;bottom:10px;font-size:11px;color:#f6eee6aa;pointer-events:none}
 .city{display:grid;gap:6px;margin-top:8px}
+.place{display:flex;align-items:center;gap:10px;background:#f0b03c;color:#2e1c13;border-radius:14px;padding:10px 12px;margin-bottom:10px;font-weight:600}
+.place span{flex:1;min-width:0}.place button{min-height:40px;padding:0 12px;border-radius:12px;background:#2e1c13;color:#fff;font-weight:700}
+#zmap.placing{cursor:crosshair}
 .acct{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:12px 0}
 .acct .row b{font-size:15px;overflow-wrap:anywhere}
 .hbtn b{display:inline-grid;place-items:center;min-width:18px;height:18px;padding:0 5px;margin-left:4px;border-radius:9px;background:var(--acc);color:#fff;font-size:11px}
@@ -195,7 +198,10 @@ const METHODS=['V60','Kalita','Origami','聪明杯','爱乐压','意式'];
 const ROASTS=['浅','中浅','中','中深','深'];
 const PROC=['水洗','日晒','蜜处理','厌氧日晒','厌氧水洗','湿刨'];
 const TAGS=['花香','柑橘','莓果','核果','热带水果','茶感','焦糖','坚果','巧克力','发酵感','明亮酸','甜感干净'];
-const G=JSON.parse(document.getElementById('geo').textContent),C=G.c,REG=G.r,SHOPS=G.shops||[],RO=G.ro||[],SRC=G.src||{},roById=id=>RO.find(r=>r[0]===id);
+const G=JSON.parse(document.getElementById('geo').textContent),C=G.c,REG=G.r,SHOPS=G.shops||[],RO0=G.ro||[],SRC=G.src||{},roById=id=>RO.find(r=>r[0]===id);
+let RO=RO0;SRC.mine='你标记的';
+function syncRO(){RO=Object.entries(S.myro||{}).map(([id,m])=>[id,m.name,m.city,m.ct,null,null,['mine'],m.note||'',999]).concat(RO0)}
+const roPos=id=>(GEO&&GEO.wz.r[id])||(S.myro&&S.myro[id]&&S.myro[id].p);
 const VIS={private:['私密','只存在这台手机上，不上传'],stats:['匿名统计','只贡献杯数等统计，用于评价加权，内容不公开'],public:['公开','可以出现在你的主页和社区']};
 
 let S,tab='brew',F=null,B=null,mapMode='origin',selS=null,shopC=null,roC=null,selRo=null,selCity=null,zPend=null,zDrag=0,roF='all',roQ='',shopF='all',shopQ='',mapC=null,selR=null,GEO=null,geoMsg='地图加载中…',pend=null,tm={on:false,t0:0,acc:0,id:0};
@@ -218,7 +224,7 @@ const bean=id=>S.beans.find(b=>b.id===id);
 const ors=b=>b.origins&&b.origins.length?b.origins:[{c:b.country||'',r:b.region||''}];
 const cset=b=>[...new Set(ors(b).map(o=>o.c))];
 const origin=b=>ors(b).map(o=>esc(o.c)+(o.r?' '+esc(o.r):'')).join(' + ')+(b.farm?' · '+esc(b.farm):'');
-const mig=st=>{st.beans.forEach(b=>{if(!b.origins){b.origins=[{c:b.country,r:b.region||''}]}});st.visits=st.visits||{};st.rv=st.rv||{};st.sync=st.sync||{mode:'batch',h:{},last:null,at:0};if(st.sample){const ids=new Set(['b1','b2','b3','b4']);st.beans.forEach(b=>{if(ids.has(b.id))b.demo=true});st.brews.forEach(r=>{if(ids.has(r.beanId))r.demo=true});st.sample=false}return st};
+const mig=st=>{st.beans.forEach(b=>{if(!b.origins){b.origins=[{c:b.country,r:b.region||''}]}});st.visits=st.visits||{};st.rv=st.rv||{};st.myro=st.myro||{};st.sync=st.sync||{mode:'batch',h:{},last:null,at:0};if(st.sample){const ids=new Set(['b1','b2','b3','b4']);st.beans.forEach(b=>{if(ids.has(b.id))b.demo=true});st.brews.forEach(r=>{if(ids.has(r.beanId))r.demo=true});st.sample=false}return st};
 const nrm=t=>String(t||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[\s'’·\-.()]/g,'');
 const IDX=C.flatMap(([c])=>[{c,r:'',lab:c,sub:'整个国家 · 产区不确定',keys:[c]}].concat((REG[c]||[]).map(r=>({c,r:r[0],lab:(r[5]?r[5]+' · ':'')+r[0],sub:c+' · '+r[3],keys:[r[0],r[3],...(r[6]||[])]})))).map(e=>({...e,nk:e.keys.map(nrm)}));
 function search(q){const n=nrm(q);if(!n)return[];const out=[];for(const e of IDX){let sc=0,hit='';e.nk.forEach((k,i)=>{const v=k===n?3:k.startsWith(n)?2:k.includes(n)?1:0;if(v>sc){sc=v;hit=e.keys[i]}});if(sc)out.push({...e,sc:sc+(e.r?0.5:0),hit})}return out.sort((a,b)=>b.sc-a.sc).slice(0,8)}
@@ -312,7 +318,7 @@ function vMap(){const seg=`<div class="seg" style="margin-bottom:14px">${[['orig
 const ZV={};
 const ckey=(city,ct)=>ct+'|'+String(city).replace(/（.*?）/g,'').trim();
 function zEnts(kind){const Z=GEO.wz;
-  if(kind==='roaster')return RO.map(r=>{const st=roState(r[0]);return{id:r[0],name:r[1],city:r[2],ct:r[3],p:Z.r[r[0]],lit:st.lit,want:st.want&&!st.lit}});
+  if(kind==='roaster')return RO.map(r=>{const st=roState(r[0]);return{id:r[0],name:r[1],city:r[2],ct:r[3],p:roPos(r[0]),lit:st.lit,want:st.want&&!st.lit}});
   return SHOPS.filter(x=>Z.s[x[0]]).map(x=>{const v=S.visits[x[0]]||{};return{id:x[0],name:x[1],city:x[2],ct:x[3],p:Z.s[x[0]],lit:!!v.been,want:!!v.want&&!v.been}})}
 function zClusters(kind){const m={};zEnts(kind).forEach(e=>{if(!e.p)return;const k=ckey(e.city,e.ct);(m[k]=m[k]||{k,city:String(e.city).replace(/（.*?）/g,'').trim(),ct:e.ct,items:[]}).items.push(e)});
   return Object.values(m).map(c=>({...c,x:c.items.reduce((s,e)=>s+e.p[0],0)/c.items.length,y:c.items.reduce((s,e)=>s+e.p[1],0)/c.items.length,lit:c.items.some(e=>e.lit),want:c.items.some(e=>e.want)}))}
@@ -321,9 +327,9 @@ function zmap(kind,curC){
   const countries=Object.entries(Z.c).filter(([n])=>has.has(n)).map(([n,o])=>`<path class="zc ${curC===n?'on':''}" d="${o.d}" data-act="zc" data-v="${esc(n)}" vector-effect="non-scaling-stroke"/>`).join('');
   const pins=cs.sort((a,b)=>(a.lit+a.want*.5+(selCity===a.k?3:0))-(b.lit+b.want*.5+(selCity===b.k?3:0))).map(c=>{const n=c.items.length;
     return`<g class="zp ${selCity===c.k?'sel':''} ${curC===c.ct?'ic':''}" data-x="${c.x}" data-y="${c.y}" data-act="zcity" data-v="${esc(c.k)}" transform="translate(${c.x} ${c.y}) scale(.3)"><circle r="16" fill="transparent"/><circle class="d ${c.lit?'l':c.want?'w':''}" r="${n>1?8:5.5}"/>${n>1?`<text class="cnt" y="3.2">${n}</text>`:''}<text class="cl" x="${n>1?12:9}" y="4">${esc(c.city)}${n>1?' · '+n:''}</text></g>`}).join('');
-  return `<div class="zwrap"><svg id="zmap" data-kind="${kind}" ${vb?`viewBox="${vb.x} ${vb.y} ${vb.w} ${vb.h}"`:''} preserveAspectRatio="xMidYMid meet" aria-label="可缩放世界地图"><path class="zl" d="${Z.land}"/>${countries}${pins}</svg>
+  return `<div class="zwrap"><svg id="zmap" class="${kind==='roaster'&&placing?'placing':''}" data-kind="${kind}" ${vb?`viewBox="${vb.x} ${vb.y} ${vb.w} ${vb.h}"`:''} preserveAspectRatio="xMidYMid meet" aria-label="可缩放世界地图"><path class="zl" d="${Z.land}"/>${countries}${pins}</svg>
   <div class="zbtn"><button data-act="zin" aria-label="放大">+</button><button data-act="zout" aria-label="缩小">−</button><button class="t" data-act="zhome">全球</button></div>
-  <div class="zhint">拖动平移 · 双指或滚轮缩放 · 点国家放大</div></div>`;
+  <div class="zhint">${kind==='roaster'&&placing?'先拖动缩放到位置，再点一下放标记':'拖动平移 · 双指或滚轮缩放 · 点国家放大'}</div></div>`;
 }
 function zbtns(hint,lab){return`<div class="zbtn"><button data-act="zin" aria-label="放大">+</button><button data-act="zout" aria-label="缩小">−</button><button class="t" data-act="zhome">${lab||'全球'}</button></div><div class="zhint">${hint}</div>`}
 function zOrigin(lit){const Z=GEO.wz,W=GEO.world,vb=ZV.origin;
@@ -360,6 +366,7 @@ function zinit(){
       const ux=g.st.x+m0[0]/cw*g.st.w,uy=g.st.y+m0[1]/ch*g.st.h,w=clampW(g.st.w*d0/Math.max(d1,1)),h=w*ch/cw;st={x:ux-m1[0]/cw*w,y:uy-m1[1]/ch*h,w,h};apply()}};
   const up=e=>{if(!P.has(e.pointerId))return;P.delete(e.pointerId);if(g&&g.moved)zDrag=Date.now();svg.classList.remove('drag');g=P.size?{st:{...st},P:new Map(P),moved:1}:null};
   window.addEventListener('pointermove',mv);window.addEventListener('pointerup',up);window.addEventListener('pointercancel',up);
+  svg.addEventListener('click',e=>{if(!placing||kind!=='roaster')return;e.stopPropagation();e.preventDefault();if(Date.now()-zDrag<350)return;const r=rect();placeAt(st.x+(e.clientX-r.left)/cw*st.w,st.y+(e.clientY-r.top)/ch*st.h)},true);
   svg.addEventListener('wheel',e=>{e.preventDefault();const r=rect();zoomAt(e.clientX-r.left,e.clientY-r.top,Math.exp(e.deltaY*.0018))},{passive:false});
   const obs=new MutationObserver(()=>{if(!document.body.contains(svg)){window.removeEventListener('pointermove',mv);window.removeEventListener('pointerup',up);window.removeEventListener('pointercancel',up);obs.disconnect()}});obs.observe(document.body,{childList:true,subtree:true});
 }
@@ -373,12 +380,12 @@ function spread(P,ids,cell,rad){const grp={},pos={};ids.forEach(id=>{const p=P[i
 function roRows(){const q=nrm(roQ);return RO.filter(([id,n,city,ct])=>{const st=roState(id);return(!roC||ct===roC)&&(roF==='all'||(roF==='lit'?st.lit:roF==='want'?st.want&&!st.lit:!st.lit))&&(!q||[n,city,ct].some(x=>nrm(x).includes(q)))})}
 function roList(){const rows=roRows();return rows.length?rows.map(([id,n,city,ct,,,src,note,rk])=>{const st=roState(id);return`<button class="card shop ${selRo===id?'sel':''}" data-act="ro" data-v="${esc(id)}">
   <span class="rk num" style="${rk>50?'font-size:12px':''}">${rk<=50?rk:rk===100?'100':'·'}</span><span class="si"><b>${esc(n)}</b><span class="meta">${esc(city)} · ${esc(ct)}${note?' · '+esc(note):''}</span></span>
-  <span class="st ${st.lit?'b':st.want?'w':''}">${st.n?'买过 '+st.n+' 包':st.visited?'去过':st.want?'想买':''}</span></button>`}).join(''):'<div class="card empty">没有符合的烘焙商</div>'}
+  <span class="st ${st.lit?'b':st.want?'w':''}">${st.n?'买过 '+st.n+' 包':st.visited?'去过':st.want?'想买':''}</span></button>`}).join(''):`<div class="card empty">没有符合的烘焙商<br><button class="go" style="margin-top:10px" data-act="myronew" data-v="q">把「${esc(roQ)}」标记到地图上</button></div>`}
 function vRoasters(){
   const lit=RO.filter(r=>roState(r[0]).lit),cn=new Set(lit.map(r=>r[3])).size;
   const map=GEO&&GEO.wz?zmap('roaster',roC)+(roC?`<div class="row" style="margin:6px 0"><span class="meta">当前：<b style="color:var(--ink)">${esc(roC)}</b> · ${RO.filter(r=>r[3]===roC).length} 家烘焙商</span><button class="sp" data-act="roback" style="color:var(--acc);font-size:13px;min-height:36px">回到全球</button></div>`:''):'<div class="loading">'+esc(geoMsg)+'</div>';
   const sel=selRo&&roById(selRo),st=sel?roState(selRo):null,bs=sel?roBeans(selRo):[];
-  return `<div class="row" style="margin-bottom:10px;gap:18px"><div class="mstat"><b class="num">${lit.length}</b><span class="meta">/ ${RO.length} 家已点亮</span></div><div class="meta">${cn} 个国家/地区 · 想买 ${RO.filter(r=>roState(r[0]).want).length}</div></div>
+  return `${placing?`<div class="place"><span>在地图上点一下「${esc(placing.name)}」${placing.city?'（'+esc(placing.city)+'）':''}的位置</span><button data-act="placecancel">取消</button></div>`:''}<div class="row" style="margin-bottom:10px;gap:18px"><div class="mstat"><b class="num">${lit.length}</b><span class="meta">/ ${RO.length} 家已点亮</span></div><div class="meta">${cn} 个国家/地区 · 想买 ${RO.filter(r=>roState(r[0]).want).length}</div></div>
   ${map}
   ${!sel?cityCard('roaster'):''}
   ${sel?`<div class="card" style="margin:12px 0">${sel[8]<=50?`<span class="pill p-best num">Roastful 2024 · No.${sel[8]}</span>`:sel[8]===100?'<span class="pill p-best">Roastful 2024 · Top 100</span>':''}<div class="bn" style="font-size:19px;margin-top:6px">${esc(sel[1])}</div><div class="meta">${esc(sel[2])} · ${esc(sel[3])}</div>
@@ -386,9 +393,11 @@ function vRoasters(){
     <div class="last">${bs.length?'你买过 '+bs.length+' 包：'+bs.map(b=>esc(b.name)).join('、'):'还没买过这家的豆子。入库时选这家，就会自动点亮。'}${st.visited?'<br>已于 '+fmtD(st.at)+' 到店打卡':''}</div>
     <div class="g2" style="margin-top:10px"><button class="go" style="margin:0" data-act="rowant" data-v="${esc(sel[0])}">${st.want?'取消想买':'想买'}</button>
     <button class="go" style="margin:0" data-act="rovisit" data-v="${esc(sel[0])}">${st.visited?(pend==='unro'+sel[0]?'再点一次取消':'取消到店打卡'):'到店打卡'}</button></div>
-    <button class="save" style="margin-top:8px;min-height:46px" data-act="newbeanro" data-v="${esc(sel[0])}">用这家新豆入库</button></div>`:''}
+    <button class="save" style="margin-top:8px;min-height:46px" data-act="newbeanro" data-v="${esc(sel[0])}">用这家新豆入库</button>
+    ${sel[6][0]==='mine'?`<div class="g2" style="margin-top:8px"><button class="sec" style="margin:0" data-act="myromove" data-v="${esc(sel[0])}">重新标位置</button><button class="sec danger" style="margin:0" data-act="myrodel" data-v="${esc(sel[0])}">${pend==='myro'+sel[0]?'再点一次删除':'删除这个标记'}</button></div>`:''}</div>`:''}
   <div class="seg" style="grid-template-columns:repeat(4,1fr);margin:14px 0 8px">${[['all','全部'],['want','想买'],['lit','已点亮'],['todo','未点亮']].map(([k,l])=>`<button data-act="rof" data-v="${k}" aria-pressed="${roF===k}">${l}</button>`).join('')}</div>
   <label class="fld"><span>搜索烘焙商、城市或国家</span><input id="ro-q" class="s" value="${esc(roQ)}" placeholder="如 Oslo、东京、La Cabra" autocomplete="off"></label>
+  <button class="go" style="margin-top:8px" data-act="myronew">＋ 名单里没有？自己标记一家</button>
   ${roC?`<div class="cont">${esc(roC)}的烘焙商 · <button data-act="roback" style="color:var(--acc);font-size:13px;min-height:32px">看全部 ${RO.length} 家</button></div>`:''}
   <div class="list" id="rolist" style="margin-top:10px">${roList()}</div>
   <p class="sample">左侧数字是 Roastful 2024 名次（32 位业内评审投票，1–50 有排名，「100」表示 Top 100 中未排名的部分，「·」为其他来源补充）。另外综合了社区评分（CoffeeRoast.com）、多烘焙商零售商的国际选品（Eight Ounce Coffee）、Reddit 讨论、媒体和城市指南、以及 Global Coffee Awards 与 Coffee Review 的结果，每家至少有一处来源，卡片上可以看到。中国大陆的烘焙商在这些公开来源里几乎没有，目前只收录了 1 家，正式版需要另外从国内社区整理。</p>`;
@@ -461,6 +470,29 @@ function vCountry(c){
 }
 
 
+
+/* ---------- your own roasters ---------- */
+let MR=null,placing=null;
+function ctNames(){return[...new Set(RO0.map(r=>r[3]).concat(SHOPS.map(x=>x[3]),C.map(c=>c[0].split('·')[0]),Object.keys((GEO&&GEO.wz.c)||{})))].filter(Boolean).sort((a,b)=>a.localeCompare(b,'zh'))}
+function cityPos(city,ct){const k=ckey(city,ct),es=GEO?zEnts('roaster').concat(zEnts('shop')).filter(e=>e.p):[];const hit=es.filter(e=>ckey(e.city,e.ct)===k);if(hit.length)return hit[0].p;const n=nrm(String(city).replace(/（.*?）/g,''));const h2=es.filter(e=>nrm(String(e.city).replace(/（.*?）/g,''))===n&&(!ct||nrm(e.ct)===nrm(ct)));return h2.length?h2[0].p:null}
+function sMyRo(){const m=MR,cp=m.city.trim()&&m.ct.trim()?cityPos(m.city.trim(),m.ct.trim()):null;
+  openSheet(`<div class="phead"><h3>标记一家烘焙商</h3><button class="x" data-act="myroclose" aria-label="关闭">×</button></div>
+  <div class="hint" style="margin-top:0">名单里没有的烘焙商，标在地图上，之后入库时也能直接选它。</div>
+  <div class="list" style="margin-top:10px"><label class="fld"><span>烘焙商名称 *</span><input id="m-name" class="s" data-m="name" value="${esc(m.name)}" placeholder="如：Coffee Collective" autocomplete="off"></label>
+  <label class="fld"><span>城市 *</span><input id="m-city" class="s" data-m="city" value="${esc(m.city)}" placeholder="如：哥本哈根" autocomplete="off"></label>
+  <label class="fld"><span>国家 / 地区 *</span><input id="m-ct" class="s" data-m="ct" value="${esc(m.ct)}" list="m-cts" placeholder="如：丹麦" autocomplete="off"></label>
+  <datalist id="m-cts">${ctNames().map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
+  <label class="fld"><span>备注（选填）</span><input id="m-note" class="s" data-m="note" value="${esc(m.note)}" placeholder="如：朋友推荐、去过的店"></label></div>
+  <div id="m-go">${myroBtns(cp)}</div>
+  ${m.back==='bean'?'<button class="sec" data-act="myroback">返回入库</button>':''}`)}
+function myroBtns(cp){const m=MR;return`${cp?`<button class="save" data-act="myrocity">直接用「${esc(m.city.trim())}」的位置保存</button>`:''}<button class="${cp?'sec':'save'}" data-act="myroplace">${cp?'自己在地图上点位置':'下一步：在地图上点位置'}</button>`}
+function myroOk(){const m=MR;if(!m.name.trim()||!m.city.trim()||!m.ct.trim()){toast('请填名称、城市和国家');return false}return true}
+function startPlace(o){const keepB=B;placing=o;closeSheet();o.B=keepB;tab='map';mapMode='roaster';selRo=null;selCity=null;roC=null;
+  const bb=GEO&&GEO.wz.c[o.ct]&&GEO.wz.c[o.ct].bb,cp=o.p||cityPos(o.city,o.ct);zPend=cp?{pt:cp,w:bb?Math.max(6,(bb[2]-bb[0])*1.4):12}:bb?{bb}:{home:1};render();$('#main').scrollTop=0}
+function placeAt(x,y){const o=placing;if(!o)return;const id=o.id||'my_'+uid(),old=(S.myro||{})[id]||{};
+  S.myro[id]={...old,name:o.name,city:o.city,ct:o.ct,note:o.note||'',p:[+x.toFixed(3),+y.toFixed(3)],at:old.at||Date.now()};placing=null;syncRO();store();
+  selRo=id;roC=o.ct;selCity=ckey(o.city,o.ct);render();toast((o.id?'位置已更新：':'已标记：')+o.name);if(o.back==='bean'&&o.B){B=o.B;B.roasterId=id;B.roaster=o.name;sNewBean()}}
+
 /* ---------- account & sync (Supabase, optional) ---------- */
 const CFG=window.CC_CONFIG||{},SBOK=!!(CFG.supabaseUrl&&CFG.supabaseAnonKey);
 let SB=null,AU=null,syncing=false,syncErr='',sT=0,authMsg='',authEmail='';
@@ -469,11 +501,11 @@ const hsh=x=>{const t=JSON.stringify(x);let h=5381;for(let i=0;i<t.length;i++)h=
 function recs(){const m={},db=new Set(S.beans.filter(b=>b.demo).map(b=>b.id));
   S.beans.forEach(b=>{if(!b.demo)m['bean:'+b.id]=b});
   S.brews.forEach(r=>{if(!r.demo&&!db.has(r.beanId)&&r.vis!=='private')m['brew:'+r.id]=r});
-  Object.entries(S.visits||{}).forEach(([k,v])=>m['visit:'+k]=v);Object.entries(S.rv||{}).forEach(([k,v])=>m['rv:'+k]=v);return m}
+  Object.entries(S.visits||{}).forEach(([k,v])=>m['visit:'+k]=v);Object.entries(S.rv||{}).forEach(([k,v])=>m['rv:'+k]=v);Object.entries(S.myro||{}).forEach(([k,v])=>m['myro:'+k]=v);return m}
 function pending(){const h=S.sync.h||{},m=recs(),up=[],del=[];for(const[k,v] of Object.entries(m))if(h[k]!==hsh(v))up.push(k);for(const k of Object.keys(h))if(!m[k])del.push(k);return{m,up,del,n:up.length+del.length}}
 function putRec(k,d){const i=k.indexOf(':'),t=k.slice(0,i),id=k.slice(i+1);
   if(t==='bean'||t==='brew'){const L=t==='bean'?S.beans:S.brews,j=L.findIndex(x=>x.id===id);if(d==null){if(j>=0)L.splice(j,1)}else if(j>=0)L[j]=d;else L.push(d)}
-  else if(t==='visit'||t==='rv'){const O=t==='visit'?S.visits:S.rv;if(d==null)delete O[id];else O[id]=d}}
+  else if(t==='visit'||t==='rv'||t==='myro'){const O=t==='visit'?S.visits:t==='rv'?S.rv:(S.myro=S.myro||{});if(d==null)delete O[id];else O[id]=d;if(t==='myro')syncRO()}}
 function loadSb(){return new Promise((ok,no)=>{if(window.supabase)return ok();const sc=document.createElement('script');sc.src='/vendor/supabase.js';sc.onload=ok;sc.onerror=()=>no(new Error('同步组件没加载出来'));document.head.appendChild(sc)})}
 async function sb(){if(!SBOK)return null;if(SB)return SB;await loadSb();if(SB)return SB;
   SB=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'cc-auth'}});
@@ -492,7 +524,7 @@ async function doSync(manual){
       const{data:rows,error}=await q.range(off,off+999);if(error)throw error;
       for(const r of rows){if(!dirty.has(r.key)){putRec(r.key,r.deleted?null:r.data);if(r.deleted)delete y.h[r.key];else y.h[r.key]=hsh(r.data)}if(!last||r.updated_at>last)last=r.updated_at}
       if(rows.length<1000)break;off+=1000}
-    y.last=last;
+    y.last=last;syncRO();
     // 2. 上传：实时模式自动传；攒着模式只在你点按钮时传
     if(y.mode==='live'||manual){const p=pending();
       const up=p.up.map(k=>({user_id:AU.id,key:k,data:p.m[k],deleted:false})).concat(p.del.map(k=>({user_id:AU.id,key:k,data:null,deleted:true})));
@@ -569,15 +601,16 @@ function sBean(id){
   <button class="sec danger" data-act="delbean" data-v="${b.id}">${pend==='del'+b.id?'再点一次，确认删除这包豆和它的记录':'删除这包豆'}</button>`);
 }
 
-function newBean(pre){B={name:'',roaster:'',roasterId:null,origins:[],q:'',bc:'埃塞俄比亚',farm:'',...(pre||{}),process:'水洗',roast:'浅',weight:200,roastDate:ymd(ago(3)),price:'',...(pre||{})};sNewBean()}
+function newBean(pre){B={name:'',roaster:'',roasterId:null,origins:[],q:'',bc:'',farm:'',...(pre||{}),process:'水洗',roast:'浅',weight:200,roastDate:ymd(ago(3)),price:'',...(pre||{})};sNewBean()}
 const oKey=(c,r)=>c+'|'+r,hasO=(c,r)=>B.origins.some(o=>o.c===c&&o.r===r);
 function oChips(){return B.origins.length?B.origins.map((o,i)=>`<button class="chip" aria-pressed="true" data-act="bodel" data-v="${i}">${esc(o.c)}${o.r?' · '+esc(o.r):''} ×</button>`).join(''):'<span class="meta">还没选产地</span>'}
 function resChips(){const q=B.q||'';if(!q.trim())return'';const rs=search(q);return rs.length?rs.map(e=>`<button class="chip" data-act="boadd" data-v="${esc(oKey(e.c,e.r))}" aria-pressed="${hasO(e.c,e.r)}" style="height:auto;min-height:44px;padding:4px 12px;text-align:left;white-space:normal"><b>${esc(e.lab)}</b> <span style="opacity:.7;font-size:12px">${esc(e.r?e.c:e.sub)}${e.hit&&nrm(e.hit)!==nrm(e.r||e.c)&&!e.lab.includes(e.hit)?' · 匹配「'+esc(e.hit)+'」':''}</span></button>`).join(''):'<span class="meta">没找到。可以按国家浏览，或先选整个国家。</span>'}
-function browseChips(){const R=REG[B.bc]||[],ch=(r,l,P)=>`<button class="chip" data-act="boadd" data-v="${esc(oKey(B.bc,r))}" aria-pressed="${hasO(B.bc,r)}" ${P?'style="font-weight:700"':''}>${esc(l)}</button>`;
+function autoBc(){const rs=search(B.q||'');if(!rs.length)return;const top=rs[0].sc,cs=new Set(rs.filter(e=>e.sc>=top-.01).map(e=>e.c));if(cs.size===1&&rs[0].c!==B.bc){B.bc=rs[0].c;const sel=$('#b-country');if(sel)sel.value=B.bc;const w=$('#b-brw');if(w)w.innerHTML=browseChips();const l=$('#b-bcl');if(l)l.textContent='国家（已按搜索自动匹配）'}}
+function browseChips(){if(!B.bc)return'<span class="meta">搜索产区后会自动匹配国家，也可以直接选</span>';const R=REG[B.bc]||[],ch=(r,l,P)=>`<button class="chip" data-act="boadd" data-v="${esc(oKey(B.bc,r))}" aria-pressed="${hasO(B.bc,r)}" ${P?'style="font-weight:700"':''}>${esc(l)}</button>`;
   const tops=R.filter(r=>!r[5]);return ch('','整个国家 / 不确定')+tops.map(t=>{const k=R.filter(r=>r[5]===t[0]);return k.length?ch(t[0],t[0],1)+k.map(r=>ch(r[0],'· '+r[0])).join(''):ch(t[0],t[0])}).join('')}
 function roChips(){if(B.roasterId){const r=roById(B.roasterId);return r?`<button class="chip" aria-pressed="true" data-act="brodel">已关联：${esc(r[1])} · ${esc(r[2])} ×</button>`:''}
   const q=nrm(B.roaster);if(!q)return'<span class="meta">选名单里的烘焙商，地图上会自动点亮</span>';const rs=RO.filter(r=>nrm(r[1]).includes(q)||nrm(r[2]).includes(q)).slice(0,6);
-  return rs.length?rs.map(r=>`<button class="chip" data-act="bro" data-v="${esc(r[0])}">${esc(r[1])} <span style="opacity:.6;font-size:12px">${esc(r[2])}</span></button>`).join(''):'<span class="meta">名单里没有，会按你填写的名字保存</span>'}
+  return rs.length?rs.map(r=>`<button class="chip" data-act="bro" data-v="${esc(r[0])}">${esc(r[1])} <span style="opacity:.6;font-size:12px">${esc(r[2])}</span></button>`).join(''):'<span class="meta">名单里没有。</span><button class="chip" data-act="myronew" data-v="bean">在地图上标记这家</button>'}
 function sNewBean(){
   openSheet(`<div class="phead"><h3>新豆入库</h3><button class="x" data-act="close" aria-label="关闭">×</button></div>
   <div class="hint" style="margin-top:0">正式版会支持拍豆袋自动识别，这里先手动填。</div>
@@ -590,8 +623,8 @@ function sNewBean(){
   <label class="fld" style="margin-top:8px"><span>搜索国家、产区或豆袋上的写法</span><input id="b-q" class="s" data-b="q" value="${esc(B.q)}" placeholder="如 Sidamo、Lempira、Usulután、耶加" autocomplete="off"></label>
   <div class="chips" id="b-res" style="margin-top:6px">${resChips()}</div>
   <div class="lbl">或按国家浏览</div>
-  <label class="fld"><span>国家</span><select id="b-country" data-b="bc">${C.map(c=>`<option ${c[0]===B.bc?'selected':''}>${esc(c[0])}</option>`).join('')}</select></label>
-  <div class="chips" style="margin-top:8px">${browseChips()}</div>
+  <label class="fld"><span id="b-bcl">国家</span><select id="b-country" data-b="bc"><option value="" ${B.bc?'':'selected'}>— 选择国家 —</option>${C.map(c=>`<option ${c[0]===B.bc?'selected':''}>${esc(c[0])}</option>`).join('')}</select></label>
+  <div class="chips" id="b-brw" style="margin-top:8px">${browseChips()}</div>
   <label class="fld" style="margin-top:8px"><span>庄园 / 处理站（选填）</span><input id="b-farm" class="s" data-b="farm" value="${esc(B.farm)}" placeholder="如：罕贝拉处理站"></label>
   <div class="lbl">处理法</div><div class="chips">${PROC.map(p=>`<button class="chip" data-act="bproc" data-v="${p}" aria-pressed="${B.process===p}">${p}</button>`).join('')}</div>
   <div class="lbl">烘焙度</div><div class="chips">${ROASTS.map(p=>`<button class="chip" data-act="broast" data-v="${p}" aria-pressed="${B.roast===p}">${p}</button>`).join('')}</div>
@@ -638,9 +671,9 @@ document.addEventListener('click',e=>{
   if(e.target.id==='sheet'){closeSheet();return}
   const el=e.target.closest('[data-act]');if(!el)return;
   const a=el.dataset.act,v=el.dataset.v;
-  if(a!=='delbean'&&a!=='reseed'&&a!=='wipe'&&a!=='undemo'&&a!=='publish'&&a!=='visit'&&a!=='rovisit')pend=null;
+  if(a!=='delbean'&&a!=='reseed'&&a!=='wipe'&&a!=='undemo'&&a!=='myrodel'&&a!=='publish'&&a!=='visit'&&a!=='rovisit')pend=null;
   switch(a){
-    case 'tab':tab=v;mapC=null;selR=null;selS=null;shopC=null;roC=null;selRo=null;selCity=null;render();$('#main').scrollTop=0;break;
+    case 'tab':placing=null;tab=v;mapC=null;selR=null;selS=null;shopC=null;roC=null;selRo=null;selCity=null;render();$('#main').scrollTop=0;break;
     case 'close':closeSheet();break;
     case 'brew':closeSheet();newBrew(v);break;
     case 'fbean':{const r=brewsOf(v)[0];F.beanId=v;if(r){Object.assign(F,{method:r.method,dose:r.dose,water:r.water,temp:r.temp,grind:r.grind})}sBrew();break}
@@ -660,21 +693,22 @@ document.addEventListener('click',e=>{
     case 'delbean':if(pend==='del'+v){S.beans=S.beans.filter(b=>b.id!==v);S.brews=S.brews.filter(r=>r.beanId!==v);store();closeSheet();render();toast('已删除')}else{pend='del'+v;sBean(v)}break;
     case 'newbean':closeSheet();newBean();break;
     case 'newbeanat':closeSheet();newBean({origins:[{c:mapC,r:v}],bc:mapC});break;
-    case 'boadd':{const i=v.indexOf('|'),c=v.slice(0,i),r=v.slice(i+1);if(hasO(c,r))B.origins=B.origins.filter(o=>!(o.c===c&&o.r===r));else B.origins.push({c,r});const sc=$('.panel').scrollTop;sNewBean();$('.panel').scrollTop=sc;break}
+    case 'boadd':{const i=v.indexOf('|'),c=v.slice(0,i),r=v.slice(i+1);if(hasO(c,r))B.origins=B.origins.filter(o=>!(o.c===c&&o.r===r));else{B.origins.push({c,r});B.bc=c}const sc=$('.panel').scrollTop;sNewBean();$('.panel').scrollTop=sc;break}
     case 'bodel':{B.origins.splice(+v,1);const sc=$('.panel').scrollTop;sNewBean();$('.panel').scrollTop=sc;break}
     case 'bproc':B.process=v;sNewBean();break;
     case 'broast':B.roast=v;sNewBean();break;
     case 'savebean':{
       if(!B.name.trim()||!(+B.weight>0)){toast('请填豆子名称和重量');break}
-      if(!B.origins.length){toast('请至少选一个产地');break}
+      if(!B.origins.length&&(B.q||'').trim()){const rs=search(B.q);if(rs.length&&(rs.length===1||rs[0].sc>rs[1].sc))B.origins.push({c:rs[0].c,r:rs[0].r})}
+      if(!B.origins.length){toast('请点选一个产地');break}
       const nc=B.origins.map(o=>o.c).filter(c=>!S.beans.some(b=>cset(b).includes(c))),nr=B.origins.filter(o=>o.r&&!S.beans.some(b=>ors(b).some(x=>x.c===o.c&&x.r===o.r))).map(o=>o.r);
       const newRo=B.roasterId&&!roBeans(B.roasterId).length?B.roaster:'';S.beans.push({id:uid(),name:B.name.trim(),roaster:B.roaster.trim()||'未填烘焙商',roasterId:B.roasterId||null,origins:B.origins.slice(),farm:(B.farm||'').trim(),process:B.process,roast:B.roast,weight:+B.weight,left:+B.weight,roastDate:B.roastDate||ymd(day0()),price:+B.price||0});
       const wasMap=tab==='map';store();closeSheet();tab=wasMap?'map':'beans';render();toast(newRo?'入库成功 · 点亮烘焙商：'+newRo:nc.length?'入库成功 · 点亮新国家：'+[...new Set(nc)].join('、'):nr.length?'入库成功 · 点亮新产区：'+nr.join('、'):'入库成功');break}
-    case 'mode':mapMode=v;mapC=null;selR=null;shopC=null;selS=null;roC=null;selRo=null;selCity=null;render();$('#main').scrollTop=0;break;
+    case 'mode':placing=null;mapMode=v;mapC=null;selR=null;shopC=null;selS=null;roC=null;selRo=null;selCity=null;render();$('#main').scrollTop=0;break;
     case 'shop':{const k=+v,sh=SHOPS.find(s=>s[0]===k),p=GEO&&GEO.wz.s[k];selS=k;if(sh&&sh[4]!=null){shopC=sh[3];selCity=ckey(sh[2],sh[3]);if(p)zPend={pt:p,w:4}}render();$('#main').scrollTop=0;break}
     case 'bro':{const r=roById(v);B.roasterId=v;B.roaster=r[1];const sc=$('.panel').scrollTop;sNewBean();$('.panel').scrollTop=sc;break}
     case 'brodel':{B.roasterId=null;const sc=$('.panel').scrollTop;sNewBean();$('.panel').scrollTop=sc;break}
-    case 'ro':{const r=roById(v),p=GEO&&GEO.wz.r[v];selRo=v;roC=r[3];selCity=ckey(r[2],r[3]);if(p)zPend={pt:p,w:4};render();$('#main').scrollTop=0;break}
+    case 'ro':{const r=roById(v),p=roPos(v);selRo=v;roC=r[3];selCity=ckey(r[2],r[3]);if(p)zPend={pt:p,w:4};render();$('#main').scrollTop=0;break}
     case 'roback':roC=null;selRo=null;selCity=null;zPend={home:1};render();break;
     case 'zc':{if(Date.now()-zDrag<350)break;const bb=GEO.wz.c[v]&&GEO.wz.c[v].bb;if(mapMode==='roaster'){roC=v;selRo=null}else{shopC=v;selS=null}selCity=null;if(bb)zPend={bb};render();break}
     case 'zcity':{if(Date.now()-zDrag<350)break;const c=zClusters(mapMode).find(x=>x.k===v);if(!c)break;selCity=v;if(mapMode==='roaster'){roC=c.ct;selRo=c.items.length===1?c.items[0].id:null}else{shopC=c.ct;selS=c.items.length===1?c.items[0].id:null}zPend={pt:[c.x,c.y],w:4};render();break}
@@ -682,6 +716,15 @@ document.addEventListener('click',e=>{
     case 'zout':$('#zmap')?._zoom(2);break;
     case 'zhome':if(mapMode==='origin'){$('#zmap')?._home();break}if(mapMode==='roaster'){roC=null;selRo=null}else{shopC=null;selS=null}selCity=null;zPend={home:1};render();break;
     case 'rof':roF=v;render();break;
+    case 'myronew':MR={name:v==='bean'?(B&&B.roaster||''):v==='q'?roQ:'',city:'',ct:roC||'',note:'',back:v==='bean'?'bean':''};sMyRo();break;
+    case 'myroclose':if(MR&&MR.back==='bean')sNewBean();else closeSheet();break;
+    case 'myroback':sNewBean();break;
+    case 'myroplace':if(myroOk())startPlace({name:MR.name.trim(),city:MR.city.trim(),ct:MR.ct.trim(),note:MR.note.trim(),back:MR.back});break;
+    case 'myrocity':if(myroOk()){const cp=cityPos(MR.city.trim(),MR.ct.trim());if(cp){placing={name:MR.name.trim(),city:MR.city.trim(),ct:MR.ct.trim(),note:MR.note.trim(),back:MR.back,B};closeSheet();tab='map';mapMode='roaster';placeAt(cp[0],cp[1])}}break;
+    case 'placecancel':{const o=placing;placing=null;render();if(o&&o.back==='bean'&&o.B){B=o.B;sNewBean()}break}
+    case 'myromove':{const m=S.myro[v];if(m)startPlace({id:v,name:m.name,city:m.city,ct:m.ct,note:m.note,p:m.p});break}
+    case 'myrodel':if(pend==='myro'+v){const n=S.myro[v]&&S.myro[v].name;delete S.myro[v];delete S.rv[v];syncRO();selRo=null;selCity=null;pend=null;store();render();toast('已删除标记：'+n)}else{pend='myro'+v;render()}break;
+
     case 'rowant':{const o=S.rv[v]||{};o.want=!o.want;S.rv[v]=o;store();render();toast(o.want?'已加入想买':'已移出想买');break}
     case 'rovisit':{const o=S.rv[v]||{};if(o.visited&&pend!=='unro'+v){pend='unro'+v;render();break}if(o.visited){o.visited=false;delete o.at;toast('已取消到店打卡')}else{o.visited=true;o.at=Date.now();toast('到店打卡成功')}pend=null;S.rv[v]=o;store();render();break}
     case 'newbeanro':{const r=roById(v);closeSheet();newBean({roaster:r[1],roasterId:v});break}
@@ -713,7 +756,7 @@ document.addEventListener('click',e=>{
     case 'reload':$('#upd').textContent='更新中…';location.reload();break;
     case 'chkupd':chkUpd(true);break;
     case 'reseed':if(pend==='seed'){const y=S.sync;S=mig(seed());S.sync=y;store();closeSheet();render();toast('已恢复示例数据')}else{pend='seed';sData()}break;
-    case 'wipe':if(pend==='wipe'){S={beans:[],brews:[],visits:{},rv:{},sample:false,sync:S.sync};store();closeSheet();render();toast('已清空，去录第一包豆吧')}else{pend='wipe';sData()}break;
+    case 'wipe':if(pend==='wipe'){S={beans:[],brews:[],visits:{},rv:{},myro:{},sample:false,sync:S.sync};syncRO();store();closeSheet();render();toast('已清空，去录第一包豆吧')}else{pend='wipe';sData()}break;
   }
 });
 document.addEventListener('input',e=>{
@@ -723,12 +766,13 @@ document.addEventListener('input',e=>{
   if(t.dataset.sn){const o=S.visits[+t.dataset.sn];if(o){o.note=t.value;store()}return}
   if(F&&t.dataset.f){const k=t.dataset.f;F[k]=(k==='grind'||k==='note')?t.value:(+t.value||0);
     if(k==='dose'||k==='water'){const r=$('#ratio');if(r)r.textContent=ratio(F.dose,F.water);const s=$('.save .num');if(s)s.textContent=(F.dose||0)+'g'}}
-  if(B&&t.dataset.b&&t.tagName!=='SELECT'){B[t.dataset.b]=t.value;if(t.id==='b-q'){const r=$('#b-res');if(r)r.innerHTML=resChips()}if(t.id==='b-roaster'){B.roasterId=null;const r=$('#b-rres');if(r)r.innerHTML=roChips()}}
+  if(MR&&t.dataset.m){MR[t.dataset.m]=t.value;if(t.dataset.m!=='note'){const g=$('#m-go');if(g)g.innerHTML=myroBtns(MR.city.trim()&&MR.ct.trim()?cityPos(MR.city.trim(),MR.ct.trim()):null)}return}
+  if(B&&t.dataset.b&&t.tagName!=='SELECT'){B[t.dataset.b]=t.value;if(t.id==='b-q'){const r=$('#b-res');if(r)r.innerHTML=resChips();autoBc()}if(t.id==='b-roaster'){B.roasterId=null;const r=$('#b-rres');if(r)r.innerHTML=roChips()}}
 });
 document.addEventListener('change',e=>{if(B&&e.target.dataset.b){B[e.target.dataset.b]=e.target.value;if(e.target.id==='b-country'){const sc=$('.panel').scrollTop;sNewBean();$('.panel').scrollTop=sc}}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet()});
 
-const APPV='0.2.3'; // 每次发布新版本：这里和 version.json 一起改
+const APPV='0.2.4'; // 每次发布新版本：这里和 version.json 一起改
 async function chkUpd(manual){try{const r=await fetch('/version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json(),nw=!!(j.v&&j.v!==APPV);$('#upd').hidden=!nw;if(manual&&!nw)toast('已经是最新版 '+APPV)}catch(e){if(manual)toast('检查失败：连不上服务器')}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)chkUpd()});
 const MAPV='2'; // map.json 改了就加 1，避免浏览器用旧缓存
@@ -746,6 +790,7 @@ function start(d){
   S=(d&&d.beans)?d:(saved&&saved.beans?saved:{beans:[],brews:[],visits:{},rv:{},sample:false});
   S.beans.forEach(b=>{if(b.farm===undefined){const r=(REG[b.country]||[]).find(r=>(b.region||'').includes(r[0]));b.farm=r?(b.region.replace(r[0],'').replace(/^[·\s]+|[·\s]+$/g,'')):(b.region||'');b.region=r?r[0]:''}});
   mig(S);
+  syncRO();
   loadGeo();
   chkUpd();
   if(SBOK)sb().catch(e=>{syncErr=errTxt(e)});
