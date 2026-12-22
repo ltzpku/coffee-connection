@@ -598,9 +598,12 @@ function sBean(id){
   <div class="row"><label class="fld" style="flex:1"><span>实际余量 g</span><input id="adj" class="num" type="number" inputmode="decimal" value="${b.left}"></label><button class="chip" style="min-height:52px" data-act="adj" data-v="${b.id}">更新</button></div>
   <div class="lbl">记录</div><div class="card" style="padding:2px 14px">${rs.map(r=>{const d=new Date(r.at);return`<div class="hist"><div class="dt"><b class="num">${d.getDate()}</b>${d.getMonth()+1}月</div><div><div class="meta">${esc(r.method)} · <span class="num">${r.dose}:${r.water} · ${r.temp}° · ${esc(r.grind)} · ${mmss(r.time)}</span></div><div class="meta">${r.tags.map(esc).join(' · ')}</div></div><div class="stars">${stars(r.rating)}</div></div>`}).join('')||'<div class="empty">还没冲过</div>'}</div>
   ${b.left>0?`<button class="save" data-act="brew" data-v="${b.id}">用这包豆记一杯</button>`:''}
+  <button class="sec" data-act="editbean" data-v="${b.id}">编辑信息（名称、产地、烘焙商、日期…）</button>
   <button class="sec danger" data-act="delbean" data-v="${b.id}">${pend==='del'+b.id?'再点一次，确认删除这包豆和它的记录':'删除这包豆'}</button>`);
 }
 
+function editBean(id){const b=bean(id);if(!b)return;const og=ors(b).filter(o=>o.c).map(o=>({c:o.c,r:o.r||''}));
+  B={name:b.name,roaster:b.roaster==='未填烘焙商'?'':b.roaster,roasterId:b.roasterId||null,origins:og,q:'',bc:(og[0]||{}).c||'',farm:b.farm||'',process:b.process,roast:b.roast,weight:b.weight,roastDate:b.roastDate,price:b.price||'',edit:id};sNewBean()}
 function newBean(pre){B={name:'',roaster:'',roasterId:null,origins:[],q:'',bc:'',farm:'',...(pre||{}),process:'水洗',roast:'浅',weight:200,roastDate:ymd(ago(3)),price:'',...(pre||{})};sNewBean()}
 const oKey=(c,r)=>c+'|'+r,hasO=(c,r)=>B.origins.some(o=>o.c===c&&o.r===r);
 function oChips(){return B.origins.length?B.origins.map((o,i)=>`<button class="chip" aria-pressed="true" data-act="bodel" data-v="${i}">${esc(o.c)}${o.r?' · '+esc(o.r):''} ×</button>`).join(''):'<span class="meta">还没选产地</span>'}
@@ -612,8 +615,8 @@ function roChips(){if(B.roasterId){const r=roById(B.roasterId);return r?`<button
   const q=nrm(B.roaster);if(!q)return'<span class="meta">选名单里的烘焙商，地图上会自动点亮</span>';const rs=RO.filter(r=>nrm(r[1]).includes(q)||nrm(r[2]).includes(q)).slice(0,6);
   return rs.length?rs.map(r=>`<button class="chip" data-act="bro" data-v="${esc(r[0])}">${esc(r[1])} <span style="opacity:.6;font-size:12px">${esc(r[2])}</span></button>`).join(''):'<span class="meta">名单里没有。</span><button class="chip" data-act="myronew" data-v="bean">在地图上标记这家</button>'}
 function sNewBean(){
-  openSheet(`<div class="phead"><h3>新豆入库</h3><button class="x" data-act="close" aria-label="关闭">×</button></div>
-  <div class="hint" style="margin-top:0">正式版会支持拍豆袋自动识别，这里先手动填。</div>
+  openSheet(`<div class="phead"><h3>${B.edit?'编辑豆子':'新豆入库'}</h3><button class="x" data-act="close" aria-label="关闭">×</button></div>
+  <div class="hint" style="margin-top:0">${B.edit?'改完点最下面的「保存修改」。冲煮记录会保留。':'正式版会支持拍豆袋自动识别，这里先手动填。'}</div>
   <div class="lbl">基本信息</div>
   <div class="list"><label class="fld"><span>豆子名称 *</span><input id="b-name" class="s" data-b="name" value="${esc(B.name)}" placeholder="如：瑰夏 水洗"></label>
   <label class="fld"><span>烘焙商</span><input id="b-roaster" class="s" data-b="roaster" value="${esc(B.roaster)}" placeholder="搜索烘焙商，或直接填写" autocomplete="off"></label></div>
@@ -632,7 +635,9 @@ function sNewBean(){
   <div class="g2"><label class="fld"><span>重量 g *</span><input id="b-weight" class="num" type="number" inputmode="decimal" data-b="weight" value="${esc(B.weight)}"></label>
   <label class="fld"><span>价格 ¥</span><input id="b-price" class="num" type="number" inputmode="decimal" data-b="price" value="${esc(B.price)}"></label>
   <label class="fld" style="grid-column:1/-1"><span>烘焙日期</span><input id="b-date" class="s" type="date" data-b="roastDate" value="${esc(B.roastDate)}"></label></div>
-  <button class="save" data-act="savebean">入库</button>`);
+  ${B.edit?'<div class="hint">改了重量的话，余量会按差值一起调整。</div>':''}
+  <button class="save" data-act="savebean">${B.edit?'保存修改':'入库'}</button>
+  ${B.edit?`<button class="sec" data-act="bean" data-v="${esc(B.edit)}">取消</button>`:''}`);
 }
 
 function sWeek(){
@@ -689,6 +694,7 @@ document.addEventListener('click',e=>{
       b.left=Math.max(0,Math.round((b.left-F.dose)*10)/10);store();closeSheet();tab='brew';render();
       toast(b.left>0?'已记录 · '+b.name+' 余 '+b.left+'g':'已记录 · '+b.name+' 喝完了，移到空袋墙');break}
     case 'bean':sBean(v);break;
+    case 'editbean':closeSheet();editBean(v);break;
     case 'adj':{const b=bean(v),n=+$('#adj').value;if(b&&n>=0){b.left=n;store();render();sBean(v);toast('余量已更新')}break}
     case 'delbean':if(pend==='del'+v){S.beans=S.beans.filter(b=>b.id!==v);S.brews=S.brews.filter(r=>r.beanId!==v);store();closeSheet();render();toast('已删除')}else{pend='del'+v;sBean(v)}break;
     case 'newbean':closeSheet();newBean();break;
@@ -701,6 +707,9 @@ document.addEventListener('click',e=>{
       if(!B.name.trim()||!(+B.weight>0)){toast('请填豆子名称和重量');break}
       if(!B.origins.length&&(B.q||'').trim()){const rs=search(B.q);if(rs.length&&(rs.length===1||rs[0].sc>rs[1].sc))B.origins.push({c:rs[0].c,r:rs[0].r})}
       if(!B.origins.length){toast('请点选一个产地');break}
+      if(B.edit){const b=bean(B.edit);if(!b){closeSheet();break}const w=+B.weight;
+        Object.assign(b,{name:B.name.trim(),roaster:B.roaster.trim()||'未填烘焙商',roasterId:B.roasterId||null,origins:B.origins.slice(),farm:(B.farm||'').trim(),process:B.process,roast:B.roast,roastDate:B.roastDate||b.roastDate,price:+B.price||0});
+        delete b.country;delete b.region;b.left=Math.max(0,Math.round((b.left+w-b.weight)*10)/10);b.weight=w;const id=b.id;store();closeSheet();render();sBean(id);toast('已保存修改');break}
       const nc=B.origins.map(o=>o.c).filter(c=>!S.beans.some(b=>cset(b).includes(c))),nr=B.origins.filter(o=>o.r&&!S.beans.some(b=>ors(b).some(x=>x.c===o.c&&x.r===o.r))).map(o=>o.r);
       const newRo=B.roasterId&&!roBeans(B.roasterId).length?B.roaster:'';S.beans.push({id:uid(),name:B.name.trim(),roaster:B.roaster.trim()||'未填烘焙商',roasterId:B.roasterId||null,origins:B.origins.slice(),farm:(B.farm||'').trim(),process:B.process,roast:B.roast,weight:+B.weight,left:+B.weight,roastDate:B.roastDate||ymd(day0()),price:+B.price||0});
       const wasMap=tab==='map';store();closeSheet();tab=wasMap?'map':'beans';render();toast(newRo?'入库成功 · 点亮烘焙商：'+newRo:nc.length?'入库成功 · 点亮新国家：'+[...new Set(nc)].join('、'):nr.length?'入库成功 · 点亮新产区：'+nr.join('、'):'入库成功');break}
@@ -772,7 +781,7 @@ document.addEventListener('input',e=>{
 document.addEventListener('change',e=>{if(B&&e.target.dataset.b){B[e.target.dataset.b]=e.target.value;if(e.target.id==='b-country'){const sc=$('.panel').scrollTop;sNewBean();$('.panel').scrollTop=sc}}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet()});
 
-const APPV='0.2.4'; // 每次发布新版本：这里和 version.json 一起改
+const APPV='0.2.5'; // 每次发布新版本：这里和 version.json 一起改
 async function chkUpd(manual){try{const r=await fetch('/version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json(),nw=!!(j.v&&j.v!==APPV);$('#upd').hidden=!nw;if(manual&&!nw)toast('已经是最新版 '+APPV)}catch(e){if(manual)toast('检查失败：连不上服务器')}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)chkUpd()});
 const MAPV='2'; // map.json 改了就加 1，避免浏览器用旧缓存
