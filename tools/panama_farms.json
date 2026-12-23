@@ -148,6 +148,31 @@
   ]
  },
  {
+  "name": "Tierra Blanca",
+  "en": "Tierra Blanca",
+  "region": "沃尔坎",
+  "tier": 1,
+  "owner": "Kyle Snider、Larry Kolek",
+  "alt": "1800-1900+",
+  "note": "旗下有 6 个农场，也有资料写在 Paso Ancho；豆袋上的产地有时写 Cordillera",
+  "aliases": [
+   "Tierra Blanca Coffee",
+   "Tierra Blanca Geisha",
+   "Finca Tierra Blanca",
+   "Tierra Blanca Cordillera"
+  ],
+  "lat": null,
+  "lon": null,
+  "zh_src": "",
+  "src": [
+   "https://www.tierrablancacoffee.com/ourstory",
+   "https://archerscoffee.com/collections/panama-tierra-blanca",
+   "https://archerscoffee.com/products/panama-tierra-blanca-geisha-washed",
+   "https://www.thewaytocoffee.com/beans/panama-tierra-blanca-c2-geisha-natural",
+   "https://gesharycoffee.com/en/lineup/tierrablanca/"
+  ]
+ },
+ {
   "name": "翡翠庄园 Jaramillo",
   "en": "Hacienda La Esmeralda – Jaramillo Farm",
   "region": "哈拉米约",
@@ -726,6 +751,49 @@
    "https://gesharycoffee.com/en/lineup/guarumo",
    "https://proudmarycoffee.com/products/limited-panama-finca-guarumo-geisha-mandarin-fermentation-washed",
    "https://proudmarycoffee.com/products/limited-panama-guarumo-coffee-farm-black-jaguar-best-of-panama-1-geisha-natural"
+  ]
+ },
+ {
+  "name": "Finca El Pergamino",
+  "en": "Finca El Pergamino",
+  "region": "班比托",
+  "tier": 1,
+  "owner": "Lucich family",
+  "alt": "",
+  "note": "",
+  "aliases": [
+   "El Pergamino",
+   "Pergamino"
+  ],
+  "lat": null,
+  "lon": null,
+  "zh_src": "",
+  "src": [
+   "https://boquetecoffeetraders.com/blogs/news/best-of-panama-coffee",
+   "https://archerscoffee.com/collections/panama-el-pergamino-2026"
+  ]
+ },
+ {
+  "name": "Finca Lorayne",
+  "en": "Finca Lorayne",
+  "region": "埃尔萨尔托",
+  "tier": 1,
+  "owner": "Marcus Durán",
+  "alt": "1650-1700",
+  "note": "品牌名是 Adaura Coffee",
+  "aliases": [
+   "Adaura",
+   "Adaura Coffee",
+   "Finca Loreyne",
+   "Lorayne"
+  ],
+  "lat": null,
+  "lon": null,
+  "zh_src": "",
+  "src": [
+   "https://gesharycoffee.com/en/lineup/adaura",
+   "https://archerscoffee.com/collections/panama-adaura-2026",
+   "https://pulpa.coffee/best-of-panama-2024/"
   ]
  },
  {
@@ -1873,6 +1941,97 @@
   "zh_src": "",
   "src": [
    "https://newsroompanama.com/?p=66417"
+  ]
+ },
+ {
+  "name": "Mil Cumbres",
+  "en": "Mil Cumbres",
+  "region": "沃尔坎",
+  "tier": 2,
+  "owner": "Mario Fonseca",
+  "alt": "1600-2000",
+  "note": "也有资料把产地写作 Cordillera",
+  "aliases": [
+   "Finca Mil Cumbres",
+   "Mil Cumbres Cordillera"
+  ],
+  "lat": null,
+  "lon": null,
+  "zh_src": "",
+  "src": [
+   "https://archerscoffee.com/products/panama-mil-cumbres-geisha-natural-lot-3"
+  ]
+ },
+ {
+  "name": "Finca Nahaliel",
+  "en": "Finca Nahaliel",
+  "region": "班比托",
+  "tier": 2,
+  "owner": "Guerra family",
+  "alt": "",
+  "note": "",
+  "aliases": [
+   "Nahaliel"
+  ],
+  "lat": null,
+  "lon": null,
+  "zh_src": "",
+  "src": [
+   "https://archerscoffee.com/collections/panama-finca-nahaliel-2025"
+  ]
+ },
+ {
+  "name": "Café Suárez",
+  "en": "Café Suárez",
+  "region": "阿尔托基尔",
+  "tier": 2,
+  "owner": "Suárez family",
+  "alt": "",
+  "note": "",
+  "aliases": [
+   "Cafe Suarez"
+  ],
+  "lat": null,
+  "lon": null,
+  "zh_src": "",
+  "src": [
+   "https://boquetecoffeetraders.com/blogs/news/best-panama-coffee-brands"
+  ]
+ },
+ {
+  "name": "Finca La Estrella",
+  "en": "Finca La Estrella",
+  "region": "阿尔托基尔",
+  "tier": 2,
+  "owner": "",
+  "alt": "1600",
+  "note": "",
+  "aliases": [
+   "La Estrella"
+  ],
+  "lat": null,
+  "lon": null,
+  "zh_src": "",
+  "src": [
+   "https://boquetecoffeetraders.com/blogs/news/best-panama-coffee-brands"
+  ]
+ },
+ {
+  "name": "Café Palo Alto",
+  "en": "Café Palo Alto",
+  "region": "博克特",
+  "tier": 2,
+  "owner": "Tedman family",
+  "alt": "",
+  "note": "",
+  "aliases": [
+   "Tedman Family Farm"
+  ],
+  "lat": null,
+  "lon": null,
+  "zh_src": "",
+  "src": [
+   "https://boquetecoffeetraders.com/blogs/news/best-panama-coffee-brands"
   ]
  }
 ]
