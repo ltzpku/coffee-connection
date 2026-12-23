@@ -219,7 +219,9 @@ textarea{width:100%;min-height:64px;border:1px solid var(--line);background:var(
 const KEY='douji-proto-v1';
 const METHODS=['V60','Kalita','Origami','聪明杯','爱乐压','意式'];
 const ROASTS=['浅','中浅','中','中深','深'];
-const PROC=['水洗','日晒','蜜处理','厌氧日晒','厌氧水洗','湿刨'];
+const PROC=['水洗','日晒','蜜处理','厌氧日晒','厌氧水洗','厌氧蜜处理','二氧化碳浸渍','双重发酵','半水洗','湿刨'];
+// 处理法选择：点选，或在下面自己写（如「酒桶发酵」）；入库和打卡共用
+const procBox=()=>`<div class="chips" id="b-procs">${PROC.map(p=>`<button class="chip" data-act="bproc" data-v="${p}" aria-pressed="${B.process===p}">${p}</button>`).join('')}</div><label class="fld" style="margin-top:8px"><span>其他处理法</span><input id="b-proc" class="s" data-b="process" value="${esc(PROC.includes(B.process)?'':B.process||'')}" placeholder="名单里没有的，自己写" autocomplete="off"></label>`;
 const TAGS=['花香','柑橘','莓果','核果','热带水果','茶感','焦糖','坚果','巧克力','发酵感','明亮酸','甜感干净'];
 const G=JSON.parse(document.getElementById('geo').textContent),C=G.c,REG=G.r,SHOP0=G.shops||[],RO0=G.ro||[],SRC=G.src||{},FARMS=G.f||{},roById=id=>RO.find(r=>r[0]===id);
 let RO=RO0,SHOPS=SHOP0;SRC.mine='你标记的';
@@ -323,7 +325,7 @@ function week(){
   return{wk,g,avg,nc,tags:Object.entries(tags).sort((a,b)=>b[1]-a[1]).slice(0,4).map(x=>x[0]),beans:new Set(wk.map(r=>r.beanId)).size};
 }
 let ckAll=false;
-const ckTags=k=>[...(k.origins||[]).map(o=>o.c+(o.r?' '+o.r:'')),k.farm,k.roaster].filter(Boolean);
+const ckTags=k=>[...(k.origins||[]).map(o=>o.c+(o.r?' '+o.r:'')),k.farm,k.process,k.roaster].filter(Boolean);
 function ckRow(k){const d=new Date(k.at);return`<button class="hist" style="width:100%;text-align:left" data-act="ck" data-v="${esc(k.id)}"><div class="dt"><b class="num">${d.getDate()}</b>${d.getMonth()+1}月</div>
   <div><div style="font-weight:500">${esc(shopName(k.shop))}</div><div class="meta">${[k.name,...ckTags(k)].filter(Boolean).map(esc).join(' · ')||esc((shopById(k.shop)||[])[2]||'')}</div></div><div class="stars">${k.rating?stars(k.rating):''}</div></button>`}
 function vBrew(){
@@ -643,8 +645,8 @@ const phGet=id=>phDo('readonly',o=>o.get(id)).catch(()=>null),phPut=(id,b)=>phDo
 const loadImg=b=>new Promise((ok,no)=>{const u=URL.createObjectURL(b),i=new Image();i.onload=()=>{URL.revokeObjectURL(u);ok(i)};i.onerror=()=>{URL.revokeObjectURL(u);no(new Error('img'))};i.src=u});
 async function shrink(file){const i=await loadImg(file),k=Math.min(1,1280/Math.max(i.naturalWidth,i.naturalHeight)),c=document.createElement('canvas');c.width=Math.round(i.naturalWidth*k);c.height=Math.round(i.naturalHeight*k);c.getContext('2d').drawImage(i,0,0,c.width,c.height);
   return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(new Error('blob')),'image/jpeg',.82))}
-function newCheck(shop){B={check:true,shop:shop||null,shopQ:'',name:'',origins:[],q:'',bc:'',roaster:'',roasterId:null,farm:'',rating:0,note:'',date:ymd(day0()),ph:null,phUrl:'',had:false};sCheck()}
-async function editCheck(id){const k=checks().find(x=>x.id===id);if(!k)return;const b=B={check:true,edit:id,from:k.shop,shop:k.shop,shopQ:'',name:k.name||'',origins:(k.origins||[]).map(o=>({...o})),q:'',bc:((k.origins||[])[0]||{}).c||'',roaster:k.roaster||'',roasterId:k.roasterId||null,farm:k.farm||'',rating:k.rating||0,note:k.note||'',date:ymd(new Date(k.at)),at:k.at,ph:null,phUrl:'',had:!!k.photo};sCheck();
+function newCheck(shop){B={check:true,shop:shop||null,shopQ:'',name:'',origins:[],q:'',bc:'',roaster:'',roasterId:null,farm:'',process:'',rating:0,note:'',date:ymd(day0()),ph:null,phUrl:'',had:false};sCheck()}
+async function editCheck(id){const k=checks().find(x=>x.id===id);if(!k)return;const b=B={check:true,edit:id,from:k.shop,shop:k.shop,shopQ:'',name:k.name||'',origins:(k.origins||[]).map(o=>({...o})),q:'',bc:((k.origins||[])[0]||{}).c||'',roaster:k.roaster||'',roasterId:k.roasterId||null,farm:k.farm||'',process:k.process||'',rating:k.rating||0,note:k.note||'',date:ymd(new Date(k.at)),at:k.at,ph:null,phUrl:'',had:!!k.photo};sCheck();
   if(k.photo){const f=await phGet(id);if(f&&B===b&&b.had){b.phUrl=URL.createObjectURL(f);const e=$('#b-ph');if(e)e.innerHTML=phBox()}}}
 function shopChips(){if(B.shop!=null){const x=shopById(B.shop);return x?`<button class="chip" aria-pressed="true" data-act="bsdel">${esc(x[1])}${x[2]?' · '+esc(x[2]):''} ×</button>`:''}
   const chip=x=>`<button class="chip" data-act="bshop" data-v="${esc(x[0])}">${esc(x[1])} <span style="opacity:.6;font-size:12px">${esc(x[2]||x[3])}</span></button>`,q=nrm(B.shopQ);
@@ -666,6 +668,7 @@ function sCheck(){
   ${B.origins.length?`<div class="chips" id="b-sel" style="margin-bottom:8px">${oChips()}</div>`:''}
   <label class="fld"><span>搜索国家、产区、庄园或豆袋上的写法</span><input id="b-q" class="s" data-b="q" value="${esc(B.q)}" placeholder="如 Sidamo、薇拉、耶加" autocomplete="off"></label>
   <div class="chips" id="b-res" style="margin-top:6px">${resChips()}</div>
+  <div class="lbl">处理法</div>${procBox()}
   <div class="lbl">豆子的烘焙商<span>填了会点亮烘焙商地图</span></div>
   <label class="fld"><span>烘焙商</span><input id="b-roaster" class="s" data-b="roaster" value="${esc(B.roaster)}" placeholder="搜索烘焙商，或直接填写" autocomplete="off"></label>
   <div class="chips" id="b-rres" style="margin-top:6px">${roChips()}</div>
@@ -681,7 +684,7 @@ function saveCheck(){
   const b=B,sh=b.shop,id=b.edit||'c'+uid(),now=new Date(),same=b.edit&&b.date===ymd(new Date(b.at));let at=same?b.at:Date.now();
   if(!same&&b.date&&b.date!==ymd(now)){const d=pday(b.date);d.setHours(12);at=Math.min(+d,Date.now())}
   const ro=litRo(b.roasterId),org=litDiff(litKeys(),b),old=S.visits[sh]||{},was=!!old.been;
-  const k={id,at,name:b.name.trim(),origins:b.origins.slice(),roaster:b.roaster.trim(),roasterId:b.roasterId||null,farm:b.farm||'',rating:b.rating,note:b.note.trim(),photo:!!(b.ph||b.had)};
+  const k={id,at,name:b.name.trim(),origins:b.origins.slice(),roaster:b.roaster.trim(),roasterId:b.roasterId||null,farm:b.farm||'',process:(b.process||'').trim(),rating:b.rating,note:b.note.trim(),photo:!!(b.ph||b.had)};
   if(b.edit){const f=S.visits[b.from];if(f){f.checks=(f.checks||[]).filter(x=>x.id!==id);if(b.from!==sh)fixVisit(b.from)}}
   const v=S.visits[sh]=S.visits[sh]||{};
   if(v.been&&!v.checks)v.base=1; // 旧版一键打卡过的，算作第 1 次
@@ -877,7 +880,7 @@ function sBean(id){
 }
 
 function editBean(id){const b=bean(id);if(!b)return;const og=ors(b).filter(o=>o.c).map(o=>({c:o.c,r:o.r||''}));
-  B={name:b.name,roaster:b.roaster==='未填烘焙商'?'':b.roaster,roasterId:b.roasterId||null,origins:og,q:'',bc:(og[0]||{}).c||'',farm:b.farm||'',process:b.process,roast:b.roast,weight:b.weight,roastDate:b.roastDate,price:b.price||'',edit:id};sNewBean()}
+  B={name:b.name,roaster:b.roaster==='未填烘焙商'?'':b.roaster,roasterId:b.roasterId||null,origins:og,q:'',bc:(og[0]||{}).c||'',farm:b.farm||'',process:b.process==='未注明'?'':b.process,roast:b.roast,weight:b.weight,roastDate:b.roastDate,price:b.price||'',edit:id};sNewBean()}
 function newBean(pre){B={name:'',roaster:'',roasterId:null,origins:[],q:'',bc:'',farm:'',...(pre||{}),process:'水洗',roast:'浅',weight:200,roastDate:ymd(ago(3)),price:'',...(pre||{})};sNewBean()}
 const addHit=e=>{B.origins.push({c:e.c,r:e.r});if(e.f)B.farm=e.f};
 const farmBy=n=>{for(const[c,l] of Object.entries(FARMS)){const f=l.find(x=>x[0]===n);if(f)return[c,f]}return null};
@@ -907,7 +910,7 @@ function sNewBean(){
   <label class="fld"><span id="b-bcl">国家</span><select id="b-country" data-b="bc"><option value="" ${B.bc?'':'selected'}>— 选择国家 —</option>${C.map(c=>`<option ${c[0]===B.bc?'selected':''}>${esc(c[0])}</option>`).join('')}</select></label>
   <div class="chips" id="b-brw" style="margin-top:8px">${browseChips()}</div>
   <label class="fld" style="margin-top:8px"><span>庄园 / 处理站（选填）</span><input id="b-farm" class="s" data-b="farm" value="${esc(B.farm)}" placeholder="如：罕贝拉处理站"></label>
-  <div class="lbl">处理法</div><div class="chips">${PROC.map(p=>`<button class="chip" data-act="bproc" data-v="${p}" aria-pressed="${B.process===p}">${p}</button>`).join('')}</div>
+  <div class="lbl">处理法</div>${procBox()}
   <div class="lbl">烘焙度</div><div class="chips">${ROASTS.map(p=>`<button class="chip" data-act="broast" data-v="${p}" aria-pressed="${B.roast===p}">${p}</button>`).join('')}</div>
   <div class="lbl">规格</div>
   <div class="g2"><label class="fld"><span>重量 g *</span><input id="b-weight" class="num" type="number" inputmode="decimal" data-b="weight" value="${esc(B.weight)}"></label>
@@ -986,17 +989,17 @@ document.addEventListener('click',e=>{
     case 'mapl':mapL=v;selF=null;selR=null;render();break;
     case 'farmall':farmAll=!farmAll;render();break;
     case 'bodel':{B.origins.splice(+v,1);const sc=$('.panel').scrollTop;sNewBean();$('.panel').scrollTop=sc;break}
-    case 'bproc':B.process=v;sNewBean();break;
+    case 'bproc':{B.process=B.check&&B.process===v?'':v;const sc=$('.panel').scrollTop;sNewBean();$('.panel').scrollTop=sc;break}
     case 'broast':B.roast=v;sNewBean();break;
     case 'savebean':{
       if(!B.name.trim()||!(+B.weight>0)){toast('请填豆子名称和重量');break}
       if(!B.origins.length&&(B.q||'').trim()){const rs=search(B.q);if(rs.length&&(rs.length===1||rs[0].sc>rs[1].sc))addHit(rs[0])}
       if(!B.origins.length){toast('请点选一个产地');break}
       if(B.edit){const b=bean(B.edit);if(!b){closeSheet();break}const w=+B.weight,steps=[...litRo(B.roasterId),...litDiff(litKeys(),B)];
-        Object.assign(b,{name:B.name.trim(),roaster:B.roaster.trim()||'未填烘焙商',roasterId:B.roasterId||null,origins:B.origins.slice(),farm:(B.farm||'').trim(),process:B.process,roast:B.roast,roastDate:B.roastDate||b.roastDate,price:+B.price||0});
+        Object.assign(b,{name:B.name.trim(),roaster:B.roaster.trim()||'未填烘焙商',roasterId:B.roasterId||null,origins:B.origins.slice(),farm:(B.farm||'').trim(),process:(B.process||'').trim()||'未注明',roast:B.roast,roastDate:B.roastDate||b.roastDate,price:+B.price||0});
         delete b.country;delete b.region;b.left=Math.max(0,Math.round((b.left+w-b.weight)*10)/10);b.weight=w;const id=b.id;store();closeSheet();if(!litGo(steps)){render();sBean(id)}toast('已保存修改');break}
       const src=lits(),nc=B.origins.map(o=>o.c).filter(c=>!src.some(b=>cset(b).includes(c))),nr=B.origins.filter(o=>o.r&&!src.some(b=>ors(b).some(x=>x.c===o.c&&x.r===o.r))).map(o=>o.r);
-      const steps=[...litRo(B.roasterId),...litDiff(litKeys(),B)],newRo=B.roasterId&&!roState(B.roasterId).lit?B.roaster:'';S.beans.push({id:uid(),at:Date.now(),name:B.name.trim(),roaster:B.roaster.trim()||'未填烘焙商',roasterId:B.roasterId||null,origins:B.origins.slice(),farm:(B.farm||'').trim(),process:B.process,roast:B.roast,weight:+B.weight,left:+B.weight,roastDate:B.roastDate||ymd(day0()),price:+B.price||0});
+      const steps=[...litRo(B.roasterId),...litDiff(litKeys(),B)],newRo=B.roasterId&&!roState(B.roasterId).lit?B.roaster:'';S.beans.push({id:uid(),at:Date.now(),name:B.name.trim(),roaster:B.roaster.trim()||'未填烘焙商',roasterId:B.roasterId||null,origins:B.origins.slice(),farm:(B.farm||'').trim(),process:(B.process||'').trim()||'未注明',roast:B.roast,weight:+B.weight,left:+B.weight,roastDate:B.roastDate||ymd(day0()),price:+B.price||0});
       const wasMap=tab==='map';store();closeSheet();if(!litGo(steps)){tab=wasMap?'map':'beans';render()}toast(newRo?'入库成功 · 点亮烘焙商：'+newRo:nc.length?'入库成功 · 点亮新国家：'+[...new Set(nc)].join('、'):nr.length?'入库成功 · 点亮新产区：'+nr.join('、'):'入库成功');break}
     case 'mode':placing=null;mapMode=v;mapC=null;selR=selF=null;shopC=null;selS=null;roC=null;selRo=null;selCity=null;render();$('#main').scrollTop=0;break;
     case 'shop':{const k=sid(v),sh=shopById(k),p=shPos(k);selS=k;if(sh&&sh[4]!=null){shopC=sh[3];selCity=ckey(sh[2],sh[3]);if(p)zPend={pt:p,w:4}}render();$('#main').scrollTop=0;break}
@@ -1073,13 +1076,13 @@ document.addEventListener('input',e=>{
   if(F&&t.dataset.f){const k=t.dataset.f;F[k]=(k==='grind'||k==='note')?t.value:(+t.value||0);
     if(k==='dose'||k==='water'){const r=$('#ratio');if(r)r.textContent=ratio(F.dose,F.water);const s=$('.save .num');if(s)s.textContent=(F.dose||0)+'g'}}
   if(MR&&t.dataset.m){MR[t.dataset.m]=t.value;if(t.dataset.m!=='note'){const g=$('#m-go');if(g)g.innerHTML=myroBtns(MR.city.trim()&&MR.ct.trim()?cityPos(MR.city.trim(),MR.ct.trim()):null)}return}
-  if(B&&t.dataset.b&&t.tagName!=='SELECT'){B[t.dataset.b]=t.value;if(t.id==='b-shop'){const r=$('#b-sres');if(r)r.innerHTML=shopChips()}if(t.id==='b-q'){const r=$('#b-res');if(r)r.innerHTML=resChips();autoBc()}if(t.id==='b-roaster'){B.roasterId=null;const r=$('#b-rres');if(r)r.innerHTML=roChips()}}
+  if(B&&t.dataset.b&&t.tagName!=='SELECT'){B[t.dataset.b]=t.value;if(t.id==='b-proc')document.querySelectorAll('#b-procs .chip').forEach(e=>e.setAttribute('aria-pressed',e.dataset.v===t.value.trim()));if(t.id==='b-shop'){const r=$('#b-sres');if(r)r.innerHTML=shopChips()}if(t.id==='b-q'){const r=$('#b-res');if(r)r.innerHTML=resChips();autoBc()}if(t.id==='b-roaster'){B.roasterId=null;const r=$('#b-rres');if(r)r.innerHTML=roChips()}}
 });
 document.addEventListener('change',async e=>{if(e.target.id==='b-photo'){const f=e.target.files[0],b=B;if(!f||!b)return;try{const x=await shrink(f);if(B!==b)return;b.ph=x;b.phUrl=URL.createObjectURL(x);b.had=false;const w=$('#b-ph');if(w)w.innerHTML=phBox()}catch(er){toast('这张图片打不开，换一张试试')}return}
   if(B&&e.target.dataset.b){B[e.target.dataset.b]=e.target.value;if(e.target.id==='b-country'){const sc=$('.panel').scrollTop;sNewBean();$('.panel').scrollTop=sc}}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet()});
 
-const APPV='0.3.2'; // 每次发布新版本：这里和 version.json 一起改
+const APPV='0.3.3'; // 每次发布新版本：这里和 version.json 一起改
 async function chkUpd(manual){try{const r=await fetch('/version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json(),nw=!!(j.v&&j.v!==APPV);$('#upd').hidden=!nw;if(manual&&!nw)toast('已经是最新版 '+APPV)}catch(e){if(manual)toast('检查失败：连不上服务器')}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)chkUpd()});
 const MAPV='3'; // map.json 改了就加 1，避免浏览器用旧缓存
