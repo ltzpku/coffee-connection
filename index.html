@@ -87,7 +87,8 @@ nav button[aria-current=page]{color:var(--acc);font-weight:700}
 .stamp{border:1.5px dashed var(--line);border-radius:12px;padding:10px;text-align:left;min-height:64px}
 .stamp.on{border:1.5px solid var(--acc);background:var(--acc2)}
 .stamp.on.sip{border-color:var(--sip);background:none}
-.lg{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--acc);vertical-align:-1px;margin-right:4px}.lg.s{background:var(--sip)}
+.lg{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--acc);vertical-align:-1px;margin-right:4px}.lg.s{background:var(--sip)}.lg.n{background:#8a6750}.lg.o{background:none;border:2.5px solid var(--acc)}.lg.d{border-radius:50%;background:#ffd98a;box-shadow:inset 0 0 0 1px #2e1c13}.lg.d.l{background:var(--acc);box-shadow:inset 0 0 0 2px #fff,0 0 0 1px #2e1c1366}
+.leg{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 2px 4px;font-size:12px;color:var(--mut)}
 .ckph{display:block;width:100%;max-height:340px;object-fit:cover;border-radius:14px;margin-top:10px}
 .phpick{display:grid;place-items:center;cursor:pointer;margin-top:0}.phpick input{position:absolute;opacity:0;width:1px;height:1px}
 .stamp.sel{box-shadow:0 0 0 3px var(--acc)}
@@ -132,7 +133,7 @@ nav button[aria-current=page]{color:var(--acc);font-weight:700}
 .zc.o.l.s{fill:var(--sip)}.zp .d.l.s{fill:var(--sip);stroke:#fff}.zp .d.l.s+.cnt{fill:#2e1c13}
 #zmap .zp.pre .cnt{fill:#2e1c13}
 #zmap .zc.o.pre{fill:#7d5a45;stroke:#2e1c13}
-#zmap .zreg.pre{fill:#a07a5f;fill-opacity:.38}
+#zmap .zreg.pre{fill:#a07a5f;fill-opacity:.38}#zmap .zout.pre{display:none}
 #zmap .zp.pre .d{fill:#f6eee6;stroke:#2e1c13}#zmap .zr.pre circle{stroke:none}#zmap .zf.pre .fd{fill:#ffd98a}
 #zmap.litting .zp:not(.tgt) text{display:none}
 .litfx{pointer-events:none}
@@ -390,7 +391,7 @@ function zmap(kind,curC){
   <div class="zbtn"><button data-act="zin" aria-label="放大">+</button><button data-act="zout" aria-label="缩小">−</button><button class="t" data-act="zhome">全球</button></div>
   <div class="zhint">${isPlacing(kind)?'先拖动缩放到位置，再点一下放标记':'拖动平移 · 双指或滚轮缩放 · 点国家放大'}</div></div>`;
 }
-function zbtns(hint,lab){return`<div class="zbtn"><button data-act="zin" aria-label="放大">+</button><button data-act="zout" aria-label="缩小">−</button><button class="t" data-act="zhome">${lab||'全球'}</button></div><div class="zhint">${hint}</div>`}
+function zbtns(hint,lab){return`<div class="zbtn"><button data-act="zin" aria-label="放大">+</button><button data-act="zout" aria-label="缩小">−</button><button class="t" data-act="zhome">${lab||'全球'}</button></div>${hint?`<div class="zhint">${hint}</div>`:''}`}
 function zOrigin(lit){const Z=GEO.wz,W=GEO.world,vb=ZV.origin;
   const cs=C.map(([nm])=>{const o=Z.o[nm];return o&&o.d?`<path class="zc o${lit[nm]?onlyCup(lit[nm])?' l s':' l':''}" d="${o.d}" data-act="zo" data-v="${esc(nm)}" vector-effect="non-scaling-stroke"/>`:''}).join('');
   const tl=[W.tN,W.eq,W.tS].map(y=>`<line class="ztl" x1="0" x2="${W.w}" y1="${y}" y2="${y}" vector-effect="non-scaling-stroke"/>`).join('');
@@ -403,17 +404,23 @@ function zHome(kind,cw,ch){
 const cs=zClusters(kind);let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;cs.forEach(c=>{x0=Math.min(x0,c.x);y0=Math.min(y0,c.y);x1=Math.max(x1,c.x);y1=Math.max(y1,c.y)});return zFit([x0,y0,x1,y1],cw,ch,.06)}
 function zFit(bb,cw,ch,pad=.12,minW=0){const a=ch/cw;let w=(bb[2]-bb[0])*(1+2*pad),h=(bb[3]-bb[1])*(1+2*pad);w=Math.max(w,h/a,minW,.25);h=w*a;return{x:(bb[0]+bb[2])/2-w/2,y:(bb[1]+bb[3])/2-h/2,w,h}}
 // 有庄园的国家：进来时直接对准经典庄园集中的地方
-const farmBB=c=>{const l=(FARMS[c]||[]).filter(f=>f[3]<2&&f.length>7);if(!l.length)return null;const x=l.map(f=>f[7]),y=l.map(f=>f[8]);return{bb:[Math.min(...x),Math.min(...y),Math.max(...x),Math.max(...y)]}};
+const farmBB=c=>{const l=(FARMS[c]||[]).filter(f=>f[3]<2&&f.length>7);if(!l.length)return null;const x=l.map(f=>f[7]),y=l.map(f=>f[8]);const a=Math.min(...x),b=Math.max(...x);return{bb:[a,Math.min(...y),b+(b-a)*.16,Math.max(...y)]}};
 const czoom=c=>(GEO.d[c]&&GEO.d[c].z)||14; // 国家地图最多放大几倍；产区很小很密的国家（如巴拿马）在 map.json 里单独给
 // 小产区很密的地图：放大后按屏幕位置重新排，叠在一起的名字只留最重要的（选中 > 点亮 > 小产区 > 大区），再放大就都会出来
-function declutter(pins,at,on,sv){const used=[],has=c=>sv.contains(c);pins.filter(p=>{const l=p.classList;return!((l.contains('deep')||l.contains('hid'))&&!has('lab')||l.contains('deep2')&&!has('lab2'))}).map(p=>({p,t:p.querySelector('text'),r:+p.dataset.pr||0})).filter(o=>o.t).sort((a,b)=>b.r-a.r).forEach(({p,t})=>{if(!on){p.classList.remove('nt');return}
-  const[x,y]=at(p),fs=+t.getAttribute('font-size'),w=[...t.textContent].length*(fs+(t.hasAttribute('letter-spacing')?2:0)),an=t.getAttribute('text-anchor'),tx=x+ +t.getAttribute('x')-(an==='end'?w:an==='middle'?w/2:0),ty=y+ +t.getAttribute('y'),b=[tx-2,ty-fs,tx+w+2,ty+4],hit=used.some(u=>b[0]<u[2]&&b[2]>u[0]&&b[1]<u[3]&&b[3]>u[1]);
+function declutter(pins,at,on,sv,cw){const has=c=>sv.contains(c),vis=pins.filter(p=>{const l=p.classList;return!((l.contains('deep')||l.contains('hid'))&&!has('lab')||l.contains('deep2')&&!has('lab2'))}),used=[[cw-62,0,cw,168],...(on?vis.filter(p=>p.dataset.lit).map(p=>{const[x,y]=at(p);return[x-6,y-6,x+6,y+6]}):[])],dots=on?vis.filter(p=>p.dataset.act==='farm').map(at):[];
+  const hits=(l,b)=>l.some(u=>b[0]<u[2]&&b[2]>u[0]&&b[1]<u[3]&&b[3]>u[1]);
+  vis.map(p=>({p,t:p.querySelector('text'),r:+p.dataset.pr||0})).filter(o=>o.t).sort((a,b)=>b.r-a.r).forEach(({p,t})=>{if(!on){p.classList.remove('nt');return}
+  const[x,y]=at(p),fs=+t.getAttribute('font-size'),w=[...t.textContent].reduce((n,c)=>n+(c.charCodeAt(0)<0x2000?fs*.6:fs)+(t.hasAttribute('letter-spacing')?2:0),0),ft=t.classList.contains('ft');
+  const box=([lx,ly,an])=>{const tx=x+lx-(an==='end'?w:an==='middle'?w/2:0);return[tx-2,y+ly-fs,tx+w+2,y+ly+4]};
+  let c=[+t.getAttribute('x'),+t.getAttribute('y'),t.getAttribute('text-anchor')],b=box(c),hit=hits(used,b);
+  if(ft){let best=null;for(const q of [[9,4,'start'],[-9,4,'end'],[0,-10,'middle'],[0,19,'middle']]){const z=box(q);if(hits(used,z))continue;const n=dots.filter(d=>d[0]>z[0]-3&&d[0]<z[2]+3&&d[1]>z[1]-3&&d[1]<z[3]+3).length+(x>0&&x<cw&&(z[0]<0||z[2]>cw)?3:0);if(!best||n<best.n)best={n,q,z}}
+    hit=!best;if(best){b=best.z;[['x',best.q[0]],['y',best.q[1]],['text-anchor',best.q[2]]].forEach(([k,v])=>{if(t.getAttribute(k)!==String(v))t.setAttribute(k,v)})}}
   p.classList.toggle('nt',hit);if(!hit)used.push(b)})}
 function zinit(){
   const svg=$('#zmap');if(!svg||!GEO)return;const kind=svg.dataset.kind,r0=svg.getBoundingClientRect(),cw=r0.width,ch=r0.height;if(!cw)return;
   const home=zHome(kind,cw,ch);let st=ZV[kind]&&Math.abs(ZV[kind].h/ZV[kind].w-ch/cw)<.01?ZV[kind]:(ZV[kind]?{...ZV[kind],h:ZV[kind].w*ch/cw}:{...home});
   const maxW=home.w*1.4,minW=kind.startsWith('cty:')?home.w/czoom(kind.slice(4)):.25,lab=+svg.dataset.lab||5,pins=[...svg.querySelectorAll('.zp')];
-  const apply=()=>{ZV[kind]=st;svg.setAttribute('viewBox',`${st.x} ${st.y} ${st.w} ${st.h}`);const s=st.w/cw;pins.forEach(p=>p.setAttribute('transform',`translate(${p.dataset.x} ${p.dataset.y}) scale(${s})`));svg.classList.toggle('lab',home.w/st.w>=lab);svg.classList.toggle('lab2',home.w/st.w>=lab*4);if(svg.dataset.dc)declutter(pins,p=>[(p.dataset.x-st.x)/s,(p.dataset.y-st.y)/s],home.w/st.w>=lab||svg.dataset.dc==='2',svg.classList)};
+  const apply=()=>{ZV[kind]=st;svg.setAttribute('viewBox',`${st.x} ${st.y} ${st.w} ${st.h}`);const s=st.w/cw;pins.forEach(p=>p.setAttribute('transform',`translate(${p.dataset.x} ${p.dataset.y}) scale(${s})`));svg.classList.toggle('lab',home.w/st.w>=lab);svg.classList.toggle('lab2',home.w/st.w>=lab*4);if(svg.dataset.dc)declutter(pins,p=>[(p.dataset.x-st.x)/s,(p.dataset.y-st.y)/s],home.w/st.w>=lab||svg.dataset.dc==='2',svg.classList,cw)};
   const clampW=w=>Math.min(maxW,Math.max(minW,w));
   const zoomAt=(px,py,f)=>{const ux=st.x+px/cw*st.w,uy=st.y+py/ch*st.h,w=clampW(st.w*f),h=w*ch/cw;st={x:ux-px/cw*w,y:uy-py/ch*h,w,h};apply()};
   let anim=0;const go=(t,done,ms=320)=>{cancelAnimationFrame(anim);const a={...st},rm=matchMedia('(prefers-reduced-motion: reduce)').matches,t0=performance.now(),D=rm?0:ms;
@@ -525,12 +532,17 @@ function vCountry(c){
   let map='<div class="loading">'+esc(geoMsg)+'</div>';
   if(D){const its=place(R.map(([r])=>({t:r,x:D.p[r][0],y:D.p[r][1],on:onAll(r).length>0,s:selR===r,P:isP(r)})).filter(i=>!deep(R.find(r=>r[0]===i.t))).sort((a,b)=>(b.s-a.s)||(b.on-a.on)||(b.P-a.P)),400,D.h).concat(R.filter(deep).map(([r])=>({t:r,x:D.p[r][0],y:D.p[r][1],on:onAll(r).length>0,s:selR===r,P:false,lx:null,deep:1})));
     const k='cty:'+c,vb=ZV[k];
-    const regs=Object.entries(D.s||{}).map(([r,d])=>{const o=on(r).length>0,v=!o&&onAll(r).length>0,s=selR===r;return`<path class="zreg${o&&onlyCup(on(r))?' s':''}" d="${d}" data-act="region" data-v="${esc(r)}" fill="${o||v?onlyCup(o?on(r):onAll(r))?'var(--sip)':'var(--acc)':'#a07a5f'}" fill-opacity="${o?(s?.95:.75):v?(s?.55:.3):(s?.75:.38)}" stroke="${s?'#fff':'#f3dccb'}" stroke-opacity="${s?1:.55}" stroke-width="${s?2:.8}" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`}).join('');
-    const fp=lay?FL.filter(f=>f.length>7).map(f=>{const l=fon(f[0]),o=l.length>0,s=selF===f[0],t=f[0].replace(/ ?庄园$/,'').replace(/^Finca /,'');
-      return`<g class="zp zr zf${o||s?'':f[3]>1?' deep2':' deep'}" data-pr="${s?4:o?3:f[3]>1?1:2}" data-x="${f[7]}" data-y="${f[8]}" data-act="farm" data-v="${esc(f[0])}" transform="translate(${f[7]} ${f[8]})"><circle r="14" fill="transparent"/><circle class="fd" r="${o||s?5:f[3]>1?3:4}" fill="${o?onlyCup(l)?'var(--sip)':'var(--acc)':'#ffd98a'}" stroke="${o||s?'#fff':'#2e1c13'}" stroke-width="${o||s?2:1}"/><text x="9" y="4" text-anchor="start" fill="${o||s?'#fff':'#ffe9bf'}" font-size="${o||s?13:12}" font-weight="${o||s||f[3]<2?700:400}">${esc(t)}</text></g>`}).join(''):'';
+    const DS=D.s||{},big=r=>kids(r).some(k=>DS[k]),col=r=>onlyCup(on(r))?'var(--sip)':'var(--acc)';
+    const regs=Object.entries(DS).map(([r,d])=>{const o=on(r).length>0,s=selR===r,f=o&&!big(r);return`<path class="zreg${o&&onlyCup(on(r))?' s':''}" d="${d}" data-act="region" data-v="${esc(r)}" fill="${f?col(r):'#a07a5f'}" fill-opacity="${f?.92:s?.75:.38}" stroke="#f3dccb" stroke-opacity=".55" stroke-width=".8" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`}).join('');
+    const line=(r,c,w,x)=>`<path class="zout" d="${DS[r]}" data-v="${esc(r)}" fill="none" pointer-events="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" vector-effect="non-scaling-stroke"${x||''}/>`;
+    const outs=Object.keys(DS).filter(r=>big(r)&&on(r).length).map(r=>line(r,col(r),3.5)).join('')+(selR&&DS[selR]?line(selR,'#fff',1.8):'');
+    const fv=lay?FL.filter(f=>f.length>7).map(f=>{const l=fon(f[0]),o=l.length>0,s=selF===f[0];return{f,l,o,s,pr:s?4:o?3:f[3]>1?1:2,a:`class="zp zr zf${o||s?'':f[3]>1?' deep2':' deep'}" data-x="${f[7]}" data-y="${f[8]}" data-v="${esc(f[0])}" transform="translate(${f[7]} ${f[8]})"`}}).sort((a,b)=>a.pr-b.pr):[];
+    const fdots=fv.map(({f,l,o,s,a})=>`<g ${a} data-act="farm"${o||s?' data-lit="1"':''}><circle r="14" fill="transparent"/><circle class="fd" r="${o||s?5:f[3]>1?3:4}" fill="${o?onlyCup(l)?'var(--sip)':'var(--acc)':'#ffd98a'}" stroke="${o||s?'#fff':'#2e1c13'}" stroke-width="${o||s?2:1}"/></g>`).join('');
+    const ftx=fv.map(({f,o,s,pr,a})=>`<g ${a} data-pr="${pr}"><text class="ft" x="9" y="4" text-anchor="start" fill="${o||s?'#fff':'#ffe9bf'}" font-size="${o||s?13:12}" font-weight="${o||s||f[3]<2?700:400}">${esc(f[0].replace(/ ?庄园$/,'').replace(/^Finca /,''))}</text></g>`).join('');
     const labs=its.filter(i=>!lay||!i.deep).map(i=>{const s=selR===i.t,hid=i.lx===null,lx=hid?8:i.lx-i.x,ly=hid?4:i.ly-i.y,an=hid?'start':i.a;
       return`<g class="zp zr${hid?' hid':''}${i.deep&&!i.on&&!s?' deep':''}" data-pr="${lay?2.5:s?3:i.P?0:i.on?2:1}" data-x="${i.x}" data-y="${i.y}" data-act="region" data-v="${esc(i.t)}" transform="translate(${i.x} ${i.y})">${i.P?'':`<circle r="16" fill="transparent"/><circle r="${i.on?4:3}" fill="${i.on?'#fff':'#f6eee6'}" stroke="${i.on?'var(--acc)':'none'}" stroke-width="2"/>`}<text x="${lx}" y="${ly}" text-anchor="${an}" fill="${i.on||s?'#fff':'#f6eee6cc'}" font-size="${i.P?14:i.on||s?13:12}" font-weight="${i.on||s||i.P?700:400}" ${i.P?'letter-spacing="2"':''}>${esc(i.t)}</text></g>`}).join('');
-    map=`<div class="zwrap" style="height:auto;aspect-ratio:400/${Math.max(D.h,260)};max-height:66vh"><svg id="zmap" data-kind="${esc(k)}" data-lab="${D.z?4:1.7}"${D.z?` data-dc="${lay?2:1}"`:''} viewBox="${vb?`${vb.x} ${vb.y} ${vb.w} ${vb.h}`:`0 0 400 ${D.h}`}" preserveAspectRatio="xMidYMid meet" aria-label="${esc(c)}产区地图（可缩放）"><path d="${D.land}" fill="#4a3226"/>${D.d?`<path d="${D.d}" fill="#6e4d3a" stroke="#c9a58c" stroke-width=".8" stroke-opacity=".5" vector-effect="non-scaling-stroke"/>`:''}${regs}${labs}${fp}</svg>${zbtns('拖动平移 · 双指或滚轮缩放 · 点'+(lay?'庄园':'产区')+'看详情','全国')}</div>`}
+    map=`<div class="zwrap" style="height:auto;aspect-ratio:400/${Math.max(D.h,260)};max-height:66vh"><svg id="zmap" data-kind="${esc(k)}" data-lab="${D.z?4:1.7}"${D.z?` data-dc="${lay?2:1}"`:''} viewBox="${vb?`${vb.x} ${vb.y} ${vb.w} ${vb.h}`:`0 0 400 ${D.h}`}" preserveAspectRatio="xMidYMid meet" aria-label="${esc(c)}产区地图（可缩放）"><path d="${D.land}" fill="#4a3226"/>${D.d?`<path d="${D.d}" fill="#6e4d3a" stroke="#c9a58c" stroke-width=".8" stroke-opacity=".5" vector-effect="non-scaling-stroke"/>`:''}${regs}${outs}${fdots}${labs}${ftx}</svg>${zbtns('','全国')}</div>
+    <div class="leg"><span><i class="lg"></i>买过豆子</span><span><i class="lg s"></i>只在店里喝过</span><span><i class="lg n"></i>还没喝过</span>${Object.keys(DS).some(big)?'<span><i class="lg o"></i>红框、粉框：只记到大区</span>':''}${lay?'<span><i class="lg d l"></i>点亮的庄园</span><span><i class="lg d"></i>没喝过的庄园</span>':''}</div><p class="sample" style="margin-top:0">拖动平移，双指或滚轮缩放，点${lay?'庄园':'产区'}看详情。</p>`}
   const other=lit.filter(b=>ors(b).some(o=>o.c===c&&(!o.r||!R.some(r=>r[0]===o.r)))&&!(FL.length&&farmOf(b,c)));
   const sb=selR?onAll(selR):[],sr=R.find(r=>r[0]===selR)||[];
   return `<div class="row" style="margin-bottom:10px"><button class="back" data-act="back">‹ 世界地图</button><div class="sp meta"><b class="num" style="font-size:20px;color:var(--ink)">${nl}</b> / ${R.length} 个产区已点亮${FL.length?`<br><b class="num" style="color:var(--ink)">${FL.filter(f=>fon(f[0]).length).length}</b> / ${FL.length} 家庄园已点亮`:''}</div></div>
@@ -554,7 +566,7 @@ function vCountry(c){
     return grp.map(g=>`<div class="cont">${esc(g[0])} · 大区，含 ${kids(g[0]).length} 个下属产区</div><div class="stamps">${[g,...R.filter(r=>r[5]===g[0])].map(st).join('')}</div>`).join('')
       +(rest.length?`<div class="cont">${grp.length?'其他产区':'全部 '+rest.length+' 个产区'} · 点地图或卡片查看</div><div class="stamps">${rest.map(st).join('')}</div>`:'')})()}
   ${other.length?`<div class="cont">未标注产区的豆子</div>${other.map(b=>`<div class="meta">${srcLine(b)}</div>`).join('')}`:''}
-  <p class="sample">${LEG}</p><p class="sample">产区范围按对应的省、州、县等行政区绘制；没有现成行政区的产区，用周边县市拼出近似范围。${c==='巴拿马'?'巴拿马的小产区按官方居民点位置划分，边界是近似的。庄园点只表示在哪个产区，不是精确位置；位置没查到的庄园不标点。':''}点产区即可显示名字。</p>`;
+  <p class="sample">产区范围按对应的省、州、县等行政区绘制；没有现成行政区的产区，用周边县市拼出近似范围。${c==='巴拿马'?'巴拿马的小产区按官方居民点位置划分，边界是近似的。庄园点只表示在哪个产区，不是精确位置；位置没查到的庄园不标点。':''}点产区即可显示名字。</p>`;
 }
 
 
@@ -567,21 +579,21 @@ const litKeys=()=>new Set(lits().flatMap(b=>[...orx(b).flatMap(o=>o.r?[o.c,o.c+'
 function litDiff(before,b){const m=new Map();orx(b).forEach(({c,r})=>{if(!C.some(x=>x[0]===c))return;const nc=!before.has(c),nr=r&&!before.has(c+'|'+r)&&(REG[c]||[]).some(x=>x[0]===r);if(!nc&&!nr)return;
   const e=m.get(c)||{c,nc,rs:[],fs:[]};if(nr&&!e.rs.includes(r))e.rs.push(r);m.set(c,e)});
   farmsIn(b).forEach(([c,n])=>{if(before.has('庄园|'+c+'|'+n))return;const e=m.get(c)||{c,nc:false,rs:[],fs:[]};e.fs.push(n);m.set(c,e)});return[...m.values()]}
-const litMark=(cls,v)=>[...document.querySelectorAll('#zmap .zc.o,#zmap .zreg,#zmap .zp')].filter(e=>e.dataset.v===v).forEach(e=>e.classList.add(cls));
+const litMark=(cls,v)=>[...document.querySelectorAll('#zmap .zc.o,#zmap .zreg,#zmap .zout,#zmap .zp')].filter(e=>e.dataset.v===v).forEach(e=>e.classList.add(cls));
 function litCap(kind,name){const w=$('.zwrap');if(!w)return;w.querySelector('.litcap')?.remove();const d=document.createElement('div');d.className='litcap';d.setAttribute('role','status');d.innerHTML=`<span>${kind}</span><b>${esc(name)}</b>`;w.appendChild(d)}
 function litEnd(){const me=LA;if(!me)return;LA=null;cancelAnimationFrame(me.raf);clearTimeout(me.t);
   document.querySelectorAll('#zmap .pre').forEach(e=>e.classList.remove('pre'));document.querySelectorAll('.litfx').forEach(e=>e.remove());$('#zmap')?.classList.remove('litting');
   const cap=$('.litcap');if(cap)setTimeout(()=>cap.remove(),1200);if(me.stale)setTimeout(()=>{if(!LA)render()},1300)}
 function litIgnite(me,v,p,ms=950,rings=3){const svg=$('#zmap'),NS='http://www.w3.org/2000/svg',mk=(t,a)=>{const e=document.createElementNS(NS,t);Object.entries(a).forEach(([k,x])=>e.setAttribute(k,x));return e};
-  const path=[...svg.querySelectorAll('path.zc.o,path.zreg')].find(e=>e.dataset.v===v),pin=[...svg.querySelectorAll('.zp')].find(e=>e.dataset.v===v);
-  svg.querySelectorAll('.tgt').forEach(e=>e.classList.remove('tgt'));if(pin){pin.classList.remove('pre');pin.classList.add('tgt');Array.from({length:rings},(_,i)=>i).forEach(i=>{const c=mk('circle',{r:9,class:'litfx litring'});c.style.animationDelay=i*.22+'s';pin.insertBefore(c,pin.firstChild)})}
+  const path=[...svg.querySelectorAll('path.zc.o,path.zreg')].find(e=>e.dataset.v===v),pins=[...svg.querySelectorAll('.zp')].filter(e=>e.dataset.v===v),pin=pins[0];
+  svg.querySelectorAll('.tgt').forEach(e=>e.classList.remove('tgt'));if(pin){pins.forEach(e=>{e.classList.remove('pre');e.classList.add('tgt')});Array.from({length:rings},(_,i)=>i).forEach(i=>{const c=mk('circle',{r:9,class:'litfx litring'});c.style.animationDelay=i*.22+'s';pin.insertBefore(c,pin.firstChild)})}
   let circ=null,cl=null,rad=0;
   if(path){svg.style.setProperty('--lf',path.classList.contains('s')?'var(--sip)':'var(--acc)');const b=path.getBBox();rad=Math.max(...[[b.x,b.y],[b.x+b.width,b.y],[b.x,b.y+b.height],[b.x+b.width,b.y+b.height]].map(q=>Math.hypot(q[0]-p[0],q[1]-p[1])))*1.02;
     const cp=mk('clipPath',{id:'litclip',class:'litfx'});circ=mk('circle',{cx:p[0],cy:p[1],r:0});cp.appendChild(circ);svg.appendChild(cp);
     cl=mk('path',{d:path.getAttribute('d'),class:'litfx litfill','clip-path':'url(#litclip)','vector-effect':'non-scaling-stroke'});path.after(cl)}
   return new Promise(ok=>{const t0=performance.now(),step=now=>{const k=Math.max(0,Math.min(1,(now-t0)/ms));if(circ)circ.setAttribute('r',rad*(1-Math.pow(1-k,2.2)));
     if(k<1){me.raf=requestAnimationFrame(step);return}
-    if(path)path.classList.remove('pre');if(cl)cl.classList.add('out');ok()};me.raf=requestAnimationFrame(step)})}
+    if(path)path.classList.remove('pre');svg.querySelectorAll('.zout.pre').forEach(e=>e.dataset.v===v&&e.classList.remove('pre'));if(cl)cl.classList.add('out');ok()};me.raf=requestAnimationFrame(step)})}
 // 步骤有两种：{pin:'shop'|'roaster',id,cap,name,small} 点亮一个标记；{c,nc,rs} 点亮国家和产区
 const pinCity=s=>{const x=s.pin==='shop'?shopById(s.id):roById(s.id);return x?{k:ckey(x[2],x[3]),ct:x[3]}:null};
 function litView(mode,c,pin){tab='map';mapMode=mode;mapC=c||null;placing=null;selR=selF=shopC=selS=roC=selRo=selCity=zPend=null;
@@ -1103,7 +1115,7 @@ document.addEventListener('change',async e=>{if(e.target.id==='b-photo'){const f
   if(B&&e.target.dataset.b){B[e.target.dataset.b]=e.target.value;if(e.target.id==='b-country'){const sc=$('.panel').scrollTop;sNewBean();$('.panel').scrollTop=sc}}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet()});
 
-const APPV='0.4.0'; // 每次发布新版本：这里和 version.json 一起改
+const APPV='0.4.1'; // 每次发布新版本：这里和 version.json 一起改
 async function chkUpd(manual){try{const r=await fetch('/version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json(),nw=!!(j.v&&j.v!==APPV);$('#upd').hidden=!nw;if(manual&&!nw)toast('已经是最新版 '+APPV)}catch(e){if(manual)toast('检查失败：连不上服务器')}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)chkUpd()});
 const MAPV='3'; // map.json 改了就加 1，避免浏览器用旧缓存
