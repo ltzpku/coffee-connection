@@ -14,7 +14,6 @@
   - **攒着再传**（默认）：点「上传 N 条」时一起传
   - **不上传**：只存在这台设备
   - 私密的冲煮记录、示例数据永远不上传
-- **好友和动态**（登录后可用）：用邀请码或链接加好友，对方同意才算；打卡、冲煮、入库时可选「发给好友」，默认仅自己；好友的动态按时间排列，可以点赞，自己的可以随时撤回。价格和照片不会发出去
 
 纯静态网站，不需要构建。`config.js` 留空时是「本地模式」，不需要任何账号。
 
@@ -50,14 +49,13 @@ python3 -m http.server 8000
 
 1. 登录 https://supabase.com ，点 **New project**（建议单独建一个，别和球星卡共用：以后同学注册的账号不会混进去）。区域选 **Frankfurt（eu-central）**；以后主要给国内用，可考虑新加坡或东京。
 2. 左侧 **SQL Editor → New query**，把 `supabase/schema.sql` 全部粘进去，点 **Run**，看到 *Success* 即可（可重复运行）。
-   - 要用好友和动态：再新开一个查询，把 `supabase/friends.sql` 全部粘进去运行一次。没运行时，「动态」页会显示还没开通，其他功能不受影响。
 3. 左侧 **Authentication → Sign In / Providers**：确认 Email 开启。
    - 自己和几个同学试用：可以关掉 **Confirm email**，注册后直接登录。
    - 开着的话：到 **Authentication → URL Configuration**，把 **Site URL** 改成 Vercel 网址，确认邮件里的链接才会跳回 App。
 4. **Project Settings → API**（或 **Data API**），复制 **Project URL** 和 **anon public** key。
 5. 把这两样填进仓库里的 `config.js`（在 GitHub 网页上点文件 → 铅笔图标编辑 → Commit），或者发给 Claude 帮你填。Vercel 会自动重新部署。
 
-> anon key 本来就是给网页公开用的；数据安全靠 `schema.sql` 里的行级权限，每个账号只能读写自己的记录；好友只能看到 `friends.sql` 里那张动态表，看不到记录表。**不要**把 service_role key 放进 `config.js`。
+> anon key 本来就是给网页公开用的；数据安全靠 `schema.sql` 里的行级权限，每个账号只能读写自己的记录。**不要**把 service_role key 放进 `config.js`。
 
 ### 4. 装到手机主屏幕
 
@@ -96,7 +94,6 @@ git add -A && git commit -m "说明" && git push
 index.html            整个 App（HTML + CSS + JS）
 config.js             Supabase 地址和 anon key（留空 = 本地模式）
 supabase/schema.sql   同步表结构 + 行级权限
-supabase/friends.sql  好友、动态、点赞的表和权限（只新建表，不改同步表）
 vendor/supabase.js    Supabase 官方浏览器版（2.120.1），只在配置了服务器时加载
 map.json              地图数据（世界、各产国产区边界、可缩放世界地图）
 sw.js                 Service Worker：离线缓存

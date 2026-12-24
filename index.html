@@ -70,7 +70,7 @@ h2 span{font-size:12px;font-weight:400;color:var(--mut)}
 .stars{color:var(--acc);font-size:13px;letter-spacing:1px}
 .vis{font-size:11px;color:var(--mut);text-align:right}
 .empty{text-align:center;padding:28px 12px;color:var(--mut);font-size:14px}
-nav{flex:none;display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:var(--card);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
+nav{flex:none;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);background:var(--card);padding-bottom:env(safe-area-inset-bottom,0px);padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px)}
 nav button{min-height:58px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;color:var(--mut)}
 nav button svg{width:22px;height:22px}
 nav button[aria-current=page]{color:var(--acc);font-weight:700}
@@ -162,12 +162,6 @@ nav button[aria-current=page]{color:var(--acc);font-weight:700}
 .shop .rk{font-size:17px;font-weight:700;color:var(--mut);text-align:center}
 .shop .si b{display:block;font-size:15px;line-height:1.3}
 .shop .st{font-size:12px;font-weight:700}.shop .st.b{color:var(--acc)}.shop .st.w{color:var(--amb)}
-.ava{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:var(--top);color:var(--topink);font-weight:700}
-.pact{margin-top:10px;border-top:1px solid var(--line);padding-top:4px;flex-wrap:nowrap}.pact button{min-height:40px;padding:0 6px;font-size:14px;color:var(--mut);white-space:nowrap}.pact button[aria-pressed=true]{color:var(--acc);font-weight:700}
-.frow{flex-wrap:nowrap;padding:6px 0}.chip.pri{background:var(--acc);color:#fff;font-weight:700}
-.frcode{font-size:30px;font-weight:700;letter-spacing:4px;text-align:center;user-select:all;-webkit-user-select:all}
-.frreq{display:flex;align-items:center;width:100%;margin-bottom:10px;border-color:var(--acc);color:var(--acc)}
-nav button{position:relative}nav button i{position:absolute;top:6px;left:calc(50% + 6px);min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--acc);color:#fff;font:700 11px/18px Outfit,sans-serif}
 /* sheet */
 [hidden]{display:none!important}
 #sheet{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center;background:#0008}
@@ -225,7 +219,6 @@ textarea{width:100%;min-height:64px;border:1px solid var(--line);background:var(
 <button data-act="tab" data-v="brew"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z"/><path d="M17 11h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M8 3c0 1.5 1.5 1.5 1.5 3M12 3c0 1.5 1.5 1.5 1.5 3"/></svg>冲煮</button>
 <button data-act="tab" data-v="beans"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 4h12l1 4v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V8z"/><path d="M5 8h14"/><ellipse cx="12" cy="14.5" rx="2.6" ry="3.6"/><path d="M12 11c-.8 1.2-.8 5.8 0 7"/></svg>豆仓</button>
 <button data-act="tab" data-v="map"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg>地图</button>
-<button data-act="tab" data-v="feed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.5a6.5 6.5 0 0 1 3 5.5"/></svg>动态</button>
 </nav>
 </div>
 <div id="sheet" hidden></div>
@@ -274,7 +267,7 @@ const lits=()=>S.beans.filter(b=>ors(b).some(o=>o.c)).concat(cups().filter(k=>k.
 const onlyCup=l=>l.length>0&&l.every(b=>b.cup),cntL=l=>{const c=l.filter(b=>b.cup).length,n=l.length-c;return[n?n+' 包':'',c?'店里 '+c+' 杯':''].filter(Boolean).join(' · ')};
 const srcLine=b=>b.cup?`在 ${esc(b.cafe)} 喝过${b.name?'「'+esc(b.name)+'」':''}${b.roaster?' · '+esc(b.roaster):''}${b.farm?' · '+esc(b.farm):''}`:`${esc(b.name)} · ${esc(b.roaster)}${b.farm?' · '+esc(b.farm):''}`;
 const roPos=id=>roFix(id)||(GEO&&GEO.wz.r[id])||fromP(S.myro&&S.myro[id]&&S.myro[id].p);
-const VIS={private:['私密','只存在这台手机上，不上传'],friends:['好友','好友会在动态里看到这一杯的豆子、参数、评分和笔记'],stats:['匿名统计','只贡献杯数等统计，用于评价加权，内容不公开'],public:['公开','可以出现在你的主页和社区']};
+const VIS={private:['私密','只存在这台手机上，不上传'],stats:['匿名统计','只贡献杯数等统计，用于评价加权，内容不公开'],public:['公开','可以出现在你的主页和社区']};
 
 let S,tab='brew',F=null,B=null,mapMode='origin',selS=null,shopC=null,roC=null,selRo=null,selCity=null,selP=null,zPend=null,zDrag=0,roF='all',roQ='',shopF='all',shopQ='',mapC=null,selR=null,selF=null,mapL='farm',farmAll=false,GEO=null,geoMsg='地图加载中…',geoBad=false,pend=null,tm={on:false,t0:0,acc:0,id:0};
 const $=s=>document.querySelector(s);
@@ -291,7 +284,7 @@ const pt=v=>{v=String(v).trim();if(!v)return 0;if(v.includes(':')){const[m,s]=v.
 const ratio=(d,w)=>d>0&&w>0?'1:'+(w/d).toFixed(1):'—';
 const stars=n=>'★'.repeat(n)+'<span style="opacity:.25">'+'★'.repeat(5-n)+'</span>';
 const save0=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
-const store=()=>{save0();syncSoon();fdPush()};
+const store=()=>{save0();syncSoon()};
 const bean=id=>S.beans.find(b=>b.id===id);
 const ors=b=>b.origins&&b.origins.length?b.origins:[{c:b.country||'',r:b.region||''}];
 const nrm=t=>String(t||'').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replace(/[\s'’·\-.()]/g,'');
@@ -339,10 +332,10 @@ function seed(){
 function header(){
   const act=S.beans.filter(b=>b.left>0).length;
   const src=lits(),lit=new Set(src.flatMap(cset)).size,lr=new Set(src.flatMap(b=>orx(b).filter(o=>o.r).map(o=>o.c+o.r))).size;
-  const T={brew:['今天喝哪包？',act+' 包在架 · 已点亮 '+lit+' 个产区'],beans:['豆仓',act+' 包在架 · 共 '+S.beans.reduce((s,b)=>s+Math.max(0,b.left),0)+' g'],map:mapMode==='roaster'?['烘焙商地图',RO.length+' 家值得买的烘焙商 · 已点亮 '+RO.filter(r=>roState(r[0]).lit).length+' 家']:mapMode==='shop'?['咖啡馆地图','世界百佳咖啡馆 2026 · 已打卡 '+Object.values(S.visits||{}).filter(v=>v.been).length+' 家']:[mapC||'产区地图',mapC?'选一个产区，看看你喝过的豆子':'已点亮 '+lit+' 个国家 · '+lr+' 个产区'],feed:['动态',FR.st==='ok'?FR.fr.length+' 位好友 · 只有好友能互相看到':'和好友分享在喝什么']};
+  const T={brew:['今天喝哪包？',act+' 包在架 · 已点亮 '+lit+' 个产区'],beans:['豆仓',act+' 包在架 · 共 '+S.beans.reduce((s,b)=>s+Math.max(0,b.left),0)+' g'],map:mapMode==='roaster'?['烘焙商地图',RO.length+' 家值得买的烘焙商 · 已点亮 '+RO.filter(r=>roState(r[0]).lit).length+' 家']:mapMode==='shop'?['咖啡馆地图','世界百佳咖啡馆 2026 · 已打卡 '+Object.values(S.visits||{}).filter(v=>v.been).length+' 家']:[mapC||'产区地图',mapC?'选一个产区，看看你喝过的豆子':'已点亮 '+lit+' 个国家 · '+lr+' 个产区']};
   $('#hd').innerHTML=`<div class="hrow"><div class="logo"><svg class="logo-s" viewBox="0.1 32.4 641.8 106.3" role="img" aria-label="Coffee Connection"><path d="M0.2 87.7L0.1 85.8Q0.2 76.5 6.7 66.7Q13.1 56.8 22.7 49.3Q32.3 41.9 44 37.1Q55.7 32.4 66 32.4L66 32.4Q71.9 32.4 77.0 34.8Q82 37.3 82 42.3Q82 47.2 76.4 52.9Q70.7 58.7 62.9 62.8Q55 66.8 49.1 66.8L49.1 66.8Q46.4 66.8 43.5 65.3Q40.6 63.8 40.6 61.1L40.6 61.1Q40.6 59.6 43 58.5L43 58.5Q51.5 55.1 55.8 51.9L55.8 51.9Q56.7 50.9 57.2 50.9Q57.6 50.9 57.6 51.7L57.6 51.7Q57.6 53.1 54.2 55L54.2 55Q51.8 56.8 51.8 57Q51.8 57.2 51.9 57.2L51.9 57.2Q53.9 57.2 64.1 49.5Q74.3 41.8 74.3 39.6L74.3 39.6Q74.3 38.2 71.6 38.2L71.6 38.2Q62 38.2 52.1 42.8Q42.2 47.3 34.6 54.1Q26.9 61 20.7 68.7Q14.5 76.3 11.2 82.8Q7.9 89.4 7.9 93L7.9 93Q7.9 95.2 10 95.2L10 95.2Q11.8 95.2 17.2 93.6Q22.6 92 32.9 87.2Q43.1 82.4 52.6 75.7L52.6 75.7Q53.3 75.1 53.6 75.1Q53.8 75.1 53.8 75.5Q53.8 75.9 52.1 78.9Q50.3 81.9 46.8 86.2Q43.2 90.5 38.7 94.5Q34.2 98.6 27.9 101.5Q21.5 104.4 16.2 104.4Q10.8 104.4 7.8 102.5Q4.7 100.6 3.3 97.8L3.3 97.8Q0.4 92.2 0.2 87.7L0.2 87.7ZM56.8 95.6L56.8 95.6Q60 95.6 64.7 91.4Q69.4 87.2 69.6 85.6L69.6 85.6Q68.4 84.6 67.0 82.0Q65.7 79.3 65.6 79.3L65.6 79.3Q62.5 82.2 60.1 86L60.1 86Q56.3 92.4 56.3 94.8L56.3 94.8Q56.3 95.6 56.8 95.6ZM78.4 71.1L78.4 71.1Q77.4 71.1 74.3 74.2Q71.1 77.3 71.1 78.5L71.1 78.5Q71.1 78.8 71.7 79.7Q72.3 80.6 72.6 80.6L72.6 80.6Q74.3 80.6 76.5 76.5Q78.6 72.4 78.6 71.8Q78.6 71.1 78.4 71.1ZM78.6 84L78.6 84Q81.4 84 87.3 80.6Q93.3 77.2 97.8 73.8L97.8 73.8L102.3 70.3Q103.2 71 103.2 72Q103.2 73 102.3 73.8L102.3 73.8Q85.8 89.1 77.3 89.1L77.3 89.1Q76.7 89.1 75.5 88.9L75.5 88.9Q64.2 102 56.1 102L56.1 102Q50.7 101.2 49.3 98.2L49.3 98.2Q48.5 96.7 48.5 94.4L48.5 94.4Q48.5 87.8 56.1 78.7Q63.7 69.5 75.2 65.2L75.2 65.2Q76.2 65.2 76.7 65.7Q77.2 66.1 77.6 66.2Q78 66.2 78.7 65.8Q79.3 65.3 80.4 65.3Q81.5 65.2 82.7 66.5L82.7 66.5Q84.3 67.8 84.3 69.7L84.3 69.7Q84.3 75.3 78.6 84ZM88.3 100.9L88.3 100.9Q88.3 101.1 88.8 101.9L88.8 101.9Q90.2 104.1 90.2 108.7Q90.2 113.3 85.5 120.7Q80.7 128 74.5 133.3Q68.2 138.7 64.2 138.7L64.2 138.7Q59.2 138.7 57.9 129.7L57.9 129.7Q57.9 117.3 76 96.9L76 96.9L130.5 35.2Q131.1 33.2 133.5 33.2L133.5 33.2Q137.2 33.2 138.4 34.1Q139.6 35 139.6 36.3Q139.6 37.5 137.5 39.9L137.5 39.9L88.7 93.2Q88.8 93.3 89.4 93.3Q89.9 93.3 90.5 93L90.5 93Q109 83.1 126.9 69.8L126.9 69.8Q127.8 70.5 127.8 71.5Q127.8 72.5 126.9 73.4Q125.9 74.3 124.2 76.0Q122.5 77.6 117.6 82.0Q112.7 86.3 108.2 89.8Q103.6 93.4 98 96.7Q92.4 100 88.3 100.9ZM64.8 129.9L64.8 129.9Q67.4 129.9 72.6 124.8Q77.8 119.7 82 113.3Q86.2 106.9 86.2 103.5Q86.2 100.2 84.1 100.2L84.1 100.2Q83.2 100.2 82 101.2L82 101.2Q77.2 105.8 72.8 112.6Q68.4 119.4 66.3 123.9Q64.2 128.4 64.2 129.2Q64.2 129.9 64.8 129.9ZM115.2 100.9L115.2 100.9Q115.2 101.1 115.7 101.9L115.7 101.9Q117.1 104.1 117.1 108.7Q117.1 113.3 112.3 120.7Q107.6 128 101.3 133.3Q95.1 138.7 91.1 138.7L91.1 138.7Q86.1 138.7 84.8 129.7L84.8 129.7Q84.8 117.3 102.9 96.9L102.9 96.9L157.4 35.2Q158 33.2 160.4 33.2L160.4 33.2Q164.1 33.2 165.3 34.1Q166.5 35 166.5 36.3Q166.5 37.5 164.4 39.9L164.4 39.9L115.6 93.2Q115.7 93.3 116.3 93.3Q116.8 93.3 117.4 93L117.4 93Q135.9 83.1 153.8 69.8L153.8 69.8Q154.7 70.5 154.7 71.5Q154.7 72.5 153.8 73.4Q152.8 74.3 151.1 76.0Q149.4 77.6 144.5 82.0Q139.6 86.3 135.1 89.8Q130.5 93.4 124.9 96.7Q119.3 100 115.2 100.9ZM91.7 129.9L91.7 129.9Q94.3 129.9 99.5 124.8Q104.7 119.7 108.9 113.3Q113.1 106.9 113.1 103.5Q113.1 100.2 111 100.2L111 100.2Q110.1 100.2 108.9 101.2L108.9 101.2Q104.1 105.8 99.7 112.6Q95.3 119.4 93.2 123.9Q91.1 128.4 91.1 129.2Q91.1 129.9 91.7 129.9ZM165.6 69.8L165.6 69.8Q163 69.8 156.8 75.2Q150.6 80.5 150.6 81.7L150.6 81.7Q150.6 81.9 150.9 81.9L150.9 81.9Q153.1 81.9 159.7 77Q166.2 72.1 166.2 70.3L166.2 70.3Q166.2 69.8 165.6 69.8ZM144.3 101.8L144.3 101.8Q136.6 101.8 136.6 92.4L136.6 92.4Q136.6 86.5 141.8 79.8Q146.9 73.2 153.9 69.0Q160.9 64.7 166.3 64.7L166.3 64.7Q168.7 64.7 170.8 66.6Q172.8 68.5 172.8 70.3L172.8 70.3Q172.8 73.6 168.1 77.8Q163.4 81.9 158.3 84.5Q153.1 87 151.4 87Q149.8 87 149 85.5L149 85.5Q148.6 85.2 147.9 85.2Q147.2 85.2 145.6 87.8Q144 90.5 144 92.2Q144 93.8 145.2 94.2L145.2 94.2Q152.8 94.2 161.7 89.8Q170.6 85.3 186.3 74.1L186.3 74.1Q187.4 73.3 189.7 71.7Q191.9 70.1 192.3 69.8L192.3 69.8Q193.2 70.5 193.2 71.5Q193.2 72.5 192.3 73.3L192.3 73.3Q187.3 78.3 179.3 84.5Q171.4 90.7 161.1 96.3Q150.8 101.8 144.3 101.8ZM202 69.8L202 69.8Q199.4 69.8 193.2 75.2Q187 80.5 187 81.7L187 81.7Q187 81.9 187.3 81.9L187.3 81.9Q189.5 81.9 196.1 77Q202.6 72.1 202.6 70.3L202.6 70.3Q202.6 69.8 202 69.8ZM180.7 101.8L180.7 101.8Q173 101.8 173 92.4L173 92.4Q173 86.5 178.2 79.8Q183.3 73.2 190.3 69.0Q197.3 64.7 202.7 64.7L202.7 64.7Q205.1 64.7 207.2 66.6Q209.2 68.5 209.2 70.3L209.2 70.3Q209.2 73.6 204.5 77.8Q199.8 81.9 194.7 84.5Q189.5 87 187.8 87Q186.2 87 185.4 85.5L185.4 85.5Q185 85.2 184.3 85.2Q183.6 85.2 182 87.8Q180.4 90.5 180.4 92.2Q180.4 93.8 181.6 94.2L181.6 94.2Q189.2 94.2 198.1 89.8Q207 85.3 222.7 74.1L222.7 74.1Q223.8 73.3 226.1 71.7Q228.3 70.1 228.7 69.8L228.7 69.8Q229.6 70.5 229.6 71.5Q229.6 72.5 228.7 73.3L228.7 73.3Q223.7 78.3 215.8 84.5Q207.8 90.7 197.5 96.3Q187.2 101.8 180.7 101.8ZM232.6 87.7L232.5 85.8Q232.6 76.5 239.1 66.7Q245.5 56.8 255.1 49.3Q264.7 41.9 276.4 37.1Q288.1 32.4 298.4 32.4L298.4 32.4Q304.3 32.4 309.4 34.8Q314.4 37.3 314.4 42.3Q314.4 47.2 308.8 52.9Q303.1 58.7 295.3 62.8Q287.4 66.8 281.5 66.8L281.5 66.8Q278.8 66.8 275.9 65.3Q273 63.8 273 61.1L273 61.1Q273 59.6 275.4 58.5L275.4 58.5Q283.9 55.1 288.2 51.9L288.2 51.9Q289.1 50.9 289.6 50.9Q290 50.9 290 51.7L290 51.7Q290 53.1 286.6 55L286.6 55Q284.2 56.8 284.2 57Q284.2 57.2 284.3 57.2L284.3 57.2Q286.3 57.2 296.5 49.5Q306.7 41.8 306.7 39.6L306.7 39.6Q306.7 38.2 304 38.2L304 38.2Q294.4 38.2 284.5 42.8Q274.6 47.3 266.9 54.1Q259.3 61 253.1 68.7Q246.9 76.3 243.6 82.8Q240.3 89.4 240.3 93L240.3 93Q240.3 95.2 242.4 95.2L242.4 95.2Q244.2 95.2 249.6 93.6Q255 92 265.3 87.2Q275.5 82.4 285 75.7L285 75.7Q285.7 75.1 285.9 75.1Q286.2 75.1 286.2 75.5Q286.2 75.9 284.4 78.9Q282.7 81.9 279.1 86.2Q275.6 90.5 271.1 94.5Q266.6 98.6 260.3 101.5Q253.9 104.4 248.6 104.4Q243.2 104.4 240.2 102.5Q237.1 100.6 235.7 97.8L235.7 97.8Q232.8 92.2 232.6 87.7L232.6 87.7ZM289.2 95.6L289.2 95.6Q292.4 95.6 297.1 91.4Q301.8 87.2 302 85.6L302 85.6Q300.8 84.6 299.4 82.0Q298.1 79.3 298 79.3L298 79.3Q294.9 82.2 292.5 86L292.5 86Q288.7 92.4 288.7 94.8L288.7 94.8Q288.7 95.6 289.2 95.6ZM310.8 71.1L310.8 71.1Q309.8 71.1 306.6 74.2Q303.5 77.3 303.5 78.5L303.5 78.5Q303.5 78.8 304.1 79.7Q304.7 80.6 305 80.6L305 80.6Q306.7 80.6 308.9 76.5Q311 72.4 311 71.8Q311 71.1 310.8 71.1ZM311 84L311 84Q313.8 84 319.8 80.6Q325.7 77.2 330.2 73.8L330.2 73.8L334.7 70.3Q335.6 71 335.6 72Q335.6 73 334.7 73.8L334.7 73.8Q318.2 89.1 309.7 89.1L309.7 89.1Q309.1 89.1 307.9 88.9L307.9 88.9Q296.6 102 288.5 102L288.5 102Q283.1 101.2 281.7 98.2L281.7 98.2Q280.9 96.7 280.9 94.4L280.9 94.4Q280.9 87.8 288.5 78.7Q296.1 69.5 307.6 65.2L307.6 65.2Q308.6 65.2 309.1 65.7Q309.6 66.1 310 66.2Q310.4 66.2 311.1 65.8Q311.7 65.3 312.8 65.3Q313.9 65.2 315.1 66.5L315.1 66.5Q316.7 67.8 316.7 69.7L316.7 69.7Q316.7 75.3 311 84ZM338.2 66.9L338.2 66.9Q339 66.9 340.9 67.7Q342.7 68.5 342.7 69.5L342.7 69.5Q342.7 70.2 342.2 70.9L342.2 70.9L334.7 81.3Q333.4 82.9 333.4 83.1Q333.4 83.3 333.5 83.3L333.5 83.3L334 83Q345.6 74.9 353.1 68.8L353.1 68.8Q354.5 67.8 355.5 67.8Q356.4 67.8 356.7 68L356.7 68L359.5 68.8Q360.5 69.3 360.5 70.1Q360.5 70.9 360.1 71.4L360.1 71.4Q358.2 73.5 355.8 76.2Q353.3 78.8 352.1 80.2Q350.9 81.5 349.4 83.2Q347.9 84.9 347.3 85.8Q346.6 86.7 345.8 87.8Q345 89 344.7 89.8L344.7 89.8Q344.1 92.1 344.1 93.8L344.1 93.8Q344.1 94.7 345.3 94.7Q346.4 94.7 349.4 93.3Q352.5 91.9 356.8 89Q361 86.1 368.1 80.8Q375.1 75.4 380.4 71.7L380.4 71.7Q381.3 72.4 381.3 73.4Q381.3 74.4 380.4 75.2L380.4 75.2Q377.2 78.3 372.3 83.0Q367.4 87.6 357.4 95.4Q347.3 103.2 343.3 103.2L343.3 103.2Q335.6 103.2 335.6 95L335.6 95Q335.6 91.9 338 88.5L338 88.5L342.3 82.6Q342.9 81.7 342.9 81.5Q342.9 81.4 342.3 81.9L342.3 81.9Q324.9 96.4 320.1 98.9L320.1 98.9Q319.3 99.4 318.1 99.4L318.1 99.4Q314.8 99.4 314.8 96.4L314.8 96.4Q314.8 95.4 315.3 94.6L315.3 94.6Q322.7 87.8 325.7 83.5L325.7 83.5Q328.1 81.1 330.8 76.8Q333.4 72.5 335.3 69.7Q337.1 66.9 338.2 66.9ZM384.2 66.9L384.2 66.9Q385 66.9 386.9 67.7Q388.7 68.5 388.7 69.5L388.7 69.5Q388.7 70.2 388.2 70.9L388.2 70.9L380.7 81.3Q379.4 82.9 379.4 83.1Q379.4 83.3 379.5 83.3L379.5 83.3L380 83Q391.6 74.9 399.1 68.8L399.1 68.8Q400.5 67.8 401.5 67.8Q402.4 67.8 402.7 68L402.7 68L405.5 68.8Q406.5 69.3 406.5 70.1Q406.5 70.9 406.1 71.4L406.1 71.4Q404.2 73.5 401.8 76.2Q399.3 78.8 398.1 80.2Q396.9 81.5 395.4 83.2Q393.9 84.9 393.3 85.8Q392.6 86.7 391.8 87.8Q391 89 390.7 89.8L390.7 89.8Q390.1 92.1 390.1 93.8L390.1 93.8Q390.1 94.7 391.3 94.7Q392.4 94.7 395.4 93.3Q398.5 91.9 402.8 89Q407 86.1 414.1 80.8Q421.1 75.4 426.4 71.7L426.4 71.7Q427.3 72.4 427.3 73.4Q427.3 74.4 426.4 75.2L426.4 75.2Q423.2 78.3 418.3 83.0Q413.4 87.6 403.4 95.4Q393.3 103.2 389.3 103.2L389.3 103.2Q381.6 103.2 381.6 95L381.6 95Q381.6 91.9 384 88.5L384 88.5L388.3 82.6Q388.9 81.7 388.9 81.5Q388.9 81.4 388.3 81.9L388.3 81.9Q370.9 96.4 366.1 98.9L366.1 98.9Q365.3 99.4 364.1 99.4L364.1 99.4Q360.8 99.4 360.8 96.4L360.8 96.4Q360.8 95.4 361.3 94.6L361.3 94.6Q368.7 87.8 371.7 83.5L371.7 83.5Q374.1 81.1 376.8 76.8Q379.4 72.5 381.3 69.7Q383.1 66.9 384.2 66.9ZM439.3 69.8L439.3 69.8Q436.7 69.8 430.5 75.2Q424.3 80.5 424.3 81.7L424.3 81.7Q424.3 81.9 424.6 81.9L424.6 81.9Q426.8 81.9 433.4 77Q439.9 72.1 439.9 70.3L439.9 70.3Q439.9 69.8 439.3 69.8ZM418 101.8L418 101.8Q410.3 101.8 410.3 92.4L410.3 92.4Q410.3 86.5 415.4 79.8Q420.6 73.2 427.6 69.0Q434.6 64.7 440 64.7L440 64.7Q442.4 64.7 444.4 66.6Q446.5 68.5 446.5 70.3L446.5 70.3Q446.5 73.6 441.8 77.8Q437.1 81.9 431.9 84.5Q426.8 87 425.2 87Q423.5 87 422.7 85.5L422.7 85.5Q422.3 85.2 421.6 85.2Q420.9 85.2 419.3 87.8Q417.7 90.5 417.7 92.2Q417.7 93.8 418.9 94.2L418.9 94.2Q426.5 94.2 435.4 89.8Q444.3 85.3 460 74.1L460 74.1Q461.1 73.3 463.4 71.7Q465.6 70.1 466 69.8L466 69.8Q466.9 70.5 466.9 71.5Q466.9 72.5 466 73.3L466 73.3Q461 78.3 453.1 84.5Q445.1 90.7 434.8 96.3Q424.5 101.8 418 101.8ZM486.5 68.1L486.7 69.1Q486.6 72.7 482.3 76.2Q477.9 79.7 471.7 79.7L471.7 79.7Q469.1 79.7 469.1 78.2L469.1 78.2Q469.1 77.6 470 77.3L470 77.3Q476 73.8 477.6 71.6L477.6 71.6Q477.8 71.2 477.8 70.7Q477.8 70.2 477.3 70.2L477.3 70.2Q468.8 71.4 461.1 79.5Q453.4 87.6 453.4 92.1L453.4 92.1Q453.4 94.2 455 94.2L455 94.2Q462.4 94.2 470.6 89.9Q478.8 85.6 495 74.1L495 74.1Q496.1 73.3 498.4 71.7Q500.6 70.1 501 69.8L501 69.8Q501.9 70.5 501.9 71.5Q501.9 72.5 501 73.3L501 73.3Q496 78.3 488.1 84.5Q480.1 90.7 469.8 96.3Q459.5 101.8 453 101.8L453 101.8Q445.3 101.8 445.3 93.6L445.3 93.6Q445.3 87.9 449.1 82.5Q452.9 77 458.4 73.3Q463.9 69.6 469.9 67.3Q475.9 65.1 479.6 65.1Q483.2 65.1 484.8 66.1Q486.4 67.1 486.5 68.1L486.5 68.1ZM528.7 53.8L528.7 53.8L533.8 53.7Q543.7 53.7 548.2 56.5L548.2 56.5Q550.4 57.2 550.4 58.3L550.4 58.3Q550.4 59.1 548.5 59.4Q546.5 59.7 535.0 60.9Q523.4 62.2 519.1 62.4L519.1 62.4Q517.2 62.5 510.4 69Q503.5 75.5 497.3 83.3Q491.1 91.1 491.1 94.2L491.1 94.2Q491.1 94.7 491.6 95.0Q492.1 95.4 492.9 95.4Q493.6 95.4 495.2 94.8L495.2 94.8Q514.2 83.6 532.1 70.3L532.1 70.3Q533 71 533 72Q533 73 532 74.0Q531 74.9 529.0 76.7Q527.1 78.5 521.8 83.2Q516.5 87.9 511.8 91.6L511.8 91.6Q499.2 101.8 494.2 103.4L494.2 103.4Q492.4 103.9 489.9 103.9Q487.5 103.9 485.4 101.4Q483.4 98.9 483.4 94.6Q483.4 90.3 488.9 82.2Q494.5 74.1 504.1 65.6L504.1 65.6Q505 64.9 505 64.3Q505 63.7 502.9 63.7L502.9 63.7L496.6 63.9Q483.3 63.9 482.9 60.9L482.9 60.9Q479.8 60.3 479.8 59.1L479.8 59.1Q479.8 58.7 480.2 58.6Q480.6 58.6 480.9 58.5Q481.2 58.5 481.9 58.4Q482.6 58.3 492.9 56.8Q503.3 55.3 516.5 54.3L516.5 54.3L523.4 45.1Q524 43.9 527.6 43.9Q531.2 43.9 531.2 45.4L531.2 45.4Q531.2 45.9 530.4 47.2L530.4 47.2L527.9 50.7Q527.4 52.3 527.3 53.1L527.3 53.1Q527.3 53.8 528.7 53.8ZM549.2 50.5L549.2 50.5Q550.2 50.5 550.5 50.9L550.5 50.9Q551.9 52.6 551.9 53.6Q551.9 54.7 551.3 55.4Q550.7 56.2 549.9 57.1Q549 58.1 546.5 59.8Q543.9 61.4 541.5 61.4L541.5 61.4Q539.7 61.1 539.7 59.2L539.7 59.2Q539.7 56.2 543.3 53.3Q546.9 50.5 549.2 50.5ZM525.2 89.9L525.2 89.9Q524.4 91.3 524.4 92.4Q524.4 93.5 525.6 93.5L525.6 93.5Q526.3 93.5 528 92.9L528 92.9Q546.7 83.1 564.6 69.8L564.6 69.8Q565.5 70.5 565.5 71.5Q565.5 72.5 564.5 73.4Q563.5 74.3 561.6 76Q559.8 77.7 554.6 82.1Q549.4 86.5 544.9 90.1L544.9 90.1Q533.1 99.6 527.5 101.3L527.5 101.3Q525.7 101.8 523.6 101.8L523.6 101.8Q515.9 101.8 515.9 93.6L515.9 93.6Q515.9 90.4 519.4 84.5Q522.9 78.5 526.6 74.0Q530.3 69.4 531.5 68.9L531.5 68.9Q533.3 67.8 535.4 67.8Q537.5 67.8 539.4 68.6L539.4 68.6Q540 68.9 540 69.4Q540 69.9 539.1 70.9Q538.1 71.9 536.1 74Q534.2 76.1 530.4 81.3Q526.5 86.4 525.2 89.9ZM549.8 95.6L549.8 95.6Q553 95.6 557.7 91.4Q562.4 87.2 562.6 85.6L562.6 85.6Q561.4 84.6 560.1 82.0Q558.7 79.3 558.6 79.3L558.6 79.3Q555.5 82.2 553.1 86L553.1 86Q549.3 92.4 549.3 94.8L549.3 94.8Q549.3 95.6 549.8 95.6ZM571.4 71.1L571.4 71.1Q570.4 71.1 567.3 74.2Q564.1 77.3 564.1 78.5L564.1 78.5Q564.1 78.8 564.7 79.7Q565.3 80.6 565.6 80.6L565.6 80.6Q567.3 80.6 569.5 76.5Q571.6 72.4 571.6 71.8Q571.6 71.1 571.4 71.1ZM571.6 84L571.6 84Q574.4 84 580.4 80.6Q586.3 77.2 590.8 73.8L590.8 73.8L595.3 70.3Q596.2 71 596.2 72Q596.2 73 595.3 73.8L595.3 73.8Q578.8 89.1 570.3 89.1L570.3 89.1Q569.7 89.1 568.5 88.9L568.5 88.9Q557.2 102 549.1 102L549.1 102Q543.7 101.2 542.3 98.2L542.3 98.2Q541.5 96.7 541.5 94.4L541.5 94.4Q541.5 87.8 549.1 78.7Q556.7 69.5 568.2 65.2L568.2 65.2Q569.2 65.2 569.7 65.7Q570.2 66.1 570.6 66.2Q571 66.2 571.6 65.8Q572.3 65.3 573.4 65.3Q574.5 65.2 575.7 66.5L575.7 66.5Q577.3 67.8 577.3 69.7L577.3 69.7Q577.3 75.3 571.6 84ZM598.8 66.9L598.8 66.9Q599.6 66.9 601.4 67.7Q603.3 68.5 603.3 69.5L603.3 69.5Q603.3 70.2 602.8 70.9L602.8 70.9L595.3 81.3Q594 82.9 594 83.1Q594 83.3 594.1 83.3L594.1 83.3L594.6 83Q606.2 74.9 613.7 68.8L613.7 68.8Q615.1 67.8 616.0 67.8Q617 67.8 617.3 68L617.3 68L620.1 68.8Q621.1 69.3 621.1 70.1Q621.1 70.9 620.7 71.4L620.7 71.4Q618.8 73.5 616.4 76.2Q613.9 78.8 612.7 80.2Q611.5 81.5 610 83.2Q608.5 84.9 607.9 85.8Q607.2 86.7 606.4 87.8Q605.6 89 605.3 89.8L605.3 89.8Q604.7 92.1 604.7 93.8L604.7 93.8Q604.7 94.7 605.9 94.7Q607 94.7 610.0 93.3Q613.1 91.9 617.4 89Q621.6 86.1 628.6 80.8Q635.7 75.4 641 71.7L641 71.7Q641.9 72.4 641.9 73.4Q641.9 74.4 641 75.2L641 75.2Q637.8 78.3 632.9 83.0Q628 87.6 617.9 95.4Q607.9 103.2 603.9 103.2L603.9 103.2Q596.2 103.2 596.2 95L596.2 95Q596.2 91.9 598.6 88.5L598.6 88.5L602.9 82.6Q603.5 81.7 603.5 81.5Q603.5 81.4 602.9 81.9L602.9 81.9Q585.5 96.4 580.7 98.9L580.7 98.9Q579.9 99.4 578.7 99.4L578.7 99.4Q575.4 99.4 575.4 96.4L575.4 96.4Q575.4 95.4 575.9 94.6L575.9 94.6Q583.3 87.8 586.3 83.5L586.3 83.5Q588.7 81.1 591.4 76.8Q594 72.5 595.9 69.7Q597.7 66.9 598.8 66.9Z" fill="currentColor"/></svg><small>原型</small></div><button class="hbtn" data-act="data">${AU?'云同步':'数据'}${(()=>{const n=AU&&S.sync.mode==='batch'?pending().n:0;return n?`<b>${n}</b>`:''})()}</button></div>
   <div class="htitle">${T[tab][0]}</div><div class="hsub">${T[tab][1]}</div>
-  ${tab==='beans'?'<button class="cta" data-act="newbean">＋ 新豆入库</button>':tab==='brew'?'<button class="cta" data-act="brew">＋ 记一杯</button><button class="cta alt" data-act="check">打卡咖啡馆</button>':tab==='feed'&&FR.st==='ok'?'<button class="cta alt" data-act="friends">好友和邀请码</button>':''}`;
+  ${tab==='beans'?'<button class="cta" data-act="newbean">＋ 新豆入库</button>':tab==='brew'?'<button class="cta" data-act="brew">＋ 记一杯</button><button class="cta alt" data-act="check">打卡咖啡馆</button>':''}`;
 }
 
 /* ---------- brew tab ---------- */
@@ -781,7 +774,7 @@ const CURC={中国:'CNY','中国·香港':'HKD',中国香港:'HKD',香港:'HKD',
 const curOf=()=>B.cur!=null?B.cur:(x=>x&&x[3] in CURC?CURC[x[3]]:x?'':'CNY')(B.shop!=null&&shopById(B.shop));
 const priceT=k=>k.price?((CUR.find(c=>c[0]===(k.cur||''))||['','',''])[2]+k.price):'';
 function newCheck(shop){B={check:true,shop:shop||null,shopQ:'',name:'',origins:[],q:'',bc:'',roaster:'',roasterId:null,farm:'',process:'',price:'',cur:null,rating:0,note:'',date:ymd(day0()),ph:null,phUrl:'',had:false};sCheck()}
-async function editCheck(id){const k=checks().find(x=>x.id===id);if(!k)return;const b=B={check:true,edit:id,from:k.shop,shop:k.shop,shopQ:'',name:k.name||'',origins:(k.origins||[]).map(o=>({...o})),q:'',bc:((k.origins||[])[0]||{}).c||'',roaster:k.roaster||'',roasterId:k.roasterId||null,farm:k.farm||'',process:k.process||'',price:k.price||'',cur:k.price?k.cur||'':null,rating:k.rating||0,note:k.note||'',date:ymd(new Date(k.at)),at:k.at,ph:null,phUrl:'',had:!!k.photo,fr:k.fr,fr0:k.fr};sCheck();
+async function editCheck(id){const k=checks().find(x=>x.id===id);if(!k)return;const b=B={check:true,edit:id,from:k.shop,shop:k.shop,shopQ:'',name:k.name||'',origins:(k.origins||[]).map(o=>({...o})),q:'',bc:((k.origins||[])[0]||{}).c||'',roaster:k.roaster||'',roasterId:k.roasterId||null,farm:k.farm||'',process:k.process||'',price:k.price||'',cur:k.price?k.cur||'':null,rating:k.rating||0,note:k.note||'',date:ymd(new Date(k.at)),at:k.at,ph:null,phUrl:'',had:!!k.photo};sCheck();
   if(k.photo){const f=await phGet(id);if(f&&B===b&&b.had){b.phUrl=URL.createObjectURL(f);const e=$('#b-ph');if(e)e.innerHTML=phBox()}}}
 function shopChips(){if(B.shop!=null){const x=shopById(B.shop);return x?`<button class="chip" aria-pressed="true" data-act="bsdel">${esc(x[1])}${x[2]?' · '+esc(x[2]):''} ×</button>`:''}
   const chip=x=>`<button class="chip" data-act="bshop" data-v="${esc(x[0])}">${esc(x[1])} <span style="opacity:.6;font-size:12px">${esc(x[2]||x[3])}</span></button>`,q=nrm(B.shopQ);
@@ -795,7 +788,6 @@ function sCheck(){
   <div class="lbl">咖啡馆 *</div>
   ${B.shop==null?`<label class="fld"><span>搜索店名或城市</span><input id="b-shop" class="s" data-b="shopQ" value="${esc(B.shopQ)}" placeholder="如 Tim Wendelboe、东京" autocomplete="off"></label>`:''}
   <div class="chips" id="b-sres" style="margin-top:6px">${shopChips()}</div>
-  ${frSeg(B.fr)}
   <button class="save" data-act="savecheck">${B.edit?'保存修改':'打卡'}</button>
   <div class="lbl">评分</div><div class="starsel">${[1,2,3,4,5].map(i=>`<button data-act="star" data-v="${i}" class="${i<=B.rating?'on':''}" aria-label="${i}星">★</button>`).join('')}</div>
   <div class="list" style="margin-top:8px"><label class="fld"><span>喝了什么</span><input id="b-name" class="s" data-b="name" value="${esc(B.name)}" placeholder="如：瑰夏手冲" autocomplete="off"></label>
@@ -822,14 +814,14 @@ function saveCheck(){
   const b=B,sh=b.shop,id=b.edit||'c'+uid(),now=new Date(),same=b.edit&&b.date===ymd(new Date(b.at));let at=same?b.at:Date.now();
   if(!same&&b.date&&b.date!==ymd(now)){const d=pday(b.date);d.setHours(12);at=Math.min(+d,Date.now())}
   const ro=litRo(b.roasterId),org=litDiff(litKeys(),b),old=S.visits[sh]||{},was=!!old.been;
-  const k={id,at,name:b.name.trim(),origins:b.origins.slice(),roaster:b.roaster.trim(),roasterId:b.roasterId||null,farm:b.farm||'',process:(b.process||'').trim(),...(+b.price>0?{price:+b.price,cur:curOf()}:{}),rating:b.rating,note:b.note.trim(),photo:!!(b.ph||b.had),...(b.fr?{fr:1}:{})};
+  const k={id,at,name:b.name.trim(),origins:b.origins.slice(),roaster:b.roaster.trim(),roasterId:b.roasterId||null,farm:b.farm||'',process:(b.process||'').trim(),...(+b.price>0?{price:+b.price,cur:curOf()}:{}),rating:b.rating,note:b.note.trim(),photo:!!(b.ph||b.had)};
   if(b.edit){const f=S.visits[b.from];if(f){f.checks=(f.checks||[]).filter(x=>x.id!==id);if(b.from!==sh)fixVisit(b.from)}}
   const v=S.visits[sh]=S.visits[sh]||{};
   if(v.been&&!v.checks)v.base=1; // 旧版一键打卡过的，算作第 1 次
   if(!v.been){v.been=true;delete v.at;delete v.base}
   v.checks=(v.checks||[]).concat(k);fixVisit(sh);
   if(b.ph)phPut(id,b.ph).catch(()=>toast('打卡已保存，但照片没存下来'));else if(b.edit&&!b.had)phDel([id]);
-  if(b.fr||b.fr0)touch('check:'+id);const n=timesOf(sh),nm=shopName(sh),moved=b.edit&&b.from===sh;store();closeSheet();
+  const n=timesOf(sh),nm=shopName(sh),moved=b.edit&&b.from===sh;store();closeSheet();
   const pin=moved?[]:[was?{pin:'shop',id:sh,cap:'第 '+n+' 次打卡',name:nm,small:true}:{pin:'shop',id:sh,cap:'点亮咖啡馆',name:nm}];
   if(!litGo([...pin,...ro,...org])){render();if(b.edit)sCk(id)}
   toast(b.edit?'已保存修改':was?nm+' · 第 '+n+' 次打卡':'打卡成功 · 第 '+Object.values(S.visits).filter(x=>x.been).length+' 家咖啡馆');
@@ -925,7 +917,7 @@ function loadSb(){return new Promise((ok,no)=>{if(window.supabase)return ok();co
 async function sb(){if(!SBOK)return null;if(SB)return SB;await loadSb();if(SB)return SB;
   SB=window.supabase.createClient(CFG.supabaseUrl,CFG.supabaseAnonKey,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'cc-auth'}});
   SB.auth.onAuthStateChange((ev,ses)=>{const u=ses&&ses.user||null;if((u&&u.id)===(AU&&AU.id))return;AU=u;setTimeout(onUser,0)});return SB}
-function onUser(){if(AU){if(S.sync.uid&&S.sync.uid!==AU.id){S.sync.h={};S.sync.last=null}S.sync.uid=AU.id;const db=new Set(S.beans.filter(b=>b.demo).map(b=>b.id));if(db.size||S.brews.some(r=>r.demo)){S.beans=S.beans.filter(b=>!b.demo);S.brews=S.brews.filter(r=>!r.demo&&!db.has(r.beanId));render()}save0();doSync()}if(FR.me!==(AU&&AU.id)){frReset();if(AU)frLoad()}header();if(tab==='feed')render();if(!$('#sheet').hidden&&$('.acct'))sData()}
+function onUser(){if(AU){if(S.sync.uid&&S.sync.uid!==AU.id){S.sync.h={};S.sync.last=null}S.sync.uid=AU.id;const db=new Set(S.beans.filter(b=>b.demo).map(b=>b.id));if(db.size||S.brews.some(r=>r.demo)){S.beans=S.beans.filter(b=>!b.demo);S.brews=S.brews.filter(r=>!r.demo&&!db.has(r.beanId));render()}save0();doSync()}header();if(!$('#sheet').hidden&&$('.acct'))sData()}
 function syncSoon(){if(!AU||S.sync.mode!=='live')return;clearTimeout(sT);sT=setTimeout(()=>doSync(),1500)}
 const fmtT=t=>{const d=new Date(t);return(d.toDateString()===new Date().toDateString()?'今天 ':(d.getMonth()+1)+'月'+d.getDate()+'日 ')+p2(d.getHours())+':'+p2(d.getMinutes())};
 const errTxt=e=>{const m=String(e&&e.message||e||'');return/invalid login/i.test(m)?'邮箱或密码不对':/not confirmed/i.test(m)?'邮箱还没确认，去邮箱点确认链接':/already registered|already been registered/i.test(m)?'这个邮箱已经注册过，直接登录':/fetch|network|load/i.test(m)?'连不上服务器（网络问题）':/rate limit/i.test(m)?'操作太频繁，稍后再试':m.slice(0,80)};
@@ -950,7 +942,6 @@ async function doSync(manual){
   syncing=false;save0();if(LA)LA.stale=true;else render();if(!$('#sheet').hidden&&$('.acct'))sData();if(manual)toast(syncErr?'同步失败：'+syncErr:'已同步');
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&AU&&S.sync.mode!=='off')doSync()});
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&AU&&FR.st!=='none'&&FR.st!=='name')frLoad()});addEventListener('online',()=>{if(AU)frLoad()});
 if(location.hostname==='localhost')window.__cc={get S(){return S},get AU(){return AU},get authMsg(){return authMsg},pending,doSync,store,render,sData};
 function acctBox(){const y=S.sync;
   if(!SBOK)return`<div class="acct"><b>账号同步</b><div class="hint">还没接上服务器，现在是本地模式：数据只存在这个浏览器里。</div></div>`;
@@ -966,120 +957,6 @@ function acctBox(){const y=S.sync;
     <div class="hint">${SYNCM[y.mode][1]}。私密的冲煮记录、示例数据永远不上传。</div>
     <div class="hint">${syncing?'同步中…':syncErr?'<span style="color:var(--acc)">上次同步失败：'+esc(syncErr)+'</span>':y.at?'上次同步 '+fmtT(y.at):'还没同步过'}${y.mode!=='off'?' · 待上传 <b class="num">'+pd.n+'</b> 条':''}</div>
     ${y.mode!=='off'?`<button class="go" data-act="syncnow" ${syncing?'disabled':''}>${syncing?'同步中…':pd.n?'上传 '+pd.n+' 条，并下载云端更新':'立即同步'}</button>`:''}</div>`}
-
-/* ---------- 好友和动态（Supabase，supabase/friends.sql） ---------- */
-// FR.st：idle 没登录 / load 读取中 / none 数据库脚本还没运行 / name 还没起昵称 / ok 可用 / err 连不上
-const FR0=()=>({st:'idle',me:null,code:'',nm:{},fr:[],inq:[],outq:[],posts:[],likes:{},more:false,busy:false});
-let FR=FR0(),frQ='',frName='',frRun=null,fdBusy=false,frHi='';
-const FDN=20,frMsg=e=>String(e&&e.message||e||'');
-const frNone=e=>!!e&&(/^(PGRST202|PGRST205|42P01|42883)$/.test(e.code||'')||/schema cache/i.test(frMsg(e)));
-// 邀请码：可以只填码，也可以把整段邀请或链接粘进来
-const frCode=t=>{const s=String(t||''),m=/[?&]add=([a-z2-9]{8})(?![a-z0-9])/i.exec(s)||/邀请码[\s:：]*([a-z2-9]{8})(?![a-z0-9])/i.exec(s);return m?m[1].toUpperCase():/^[a-z2-9]{8}$/i.test(s.replace(/[\s-]/g,''))?s.replace(/[\s-]/g,'').toUpperCase():''};
-// 本机记住每个账号还没发出去 / 还没撤回的动态（soc[uid].q），连上网再处理
-const soc=()=>{const o=S.soc=S.soc||{};return AU&&o[AU.id]||!AU&&o.uid&&o[o.uid]||null};
-const canFr=()=>!!(AU&&soc());
-function touch(src){const s=soc();if(s){s.q[src]=uid()}}
-const frSeg=on=>canFr()?`<div class="lbl">谁能看到</div><div class="seg" style="grid-template-columns:1fr 1fr">${[['','仅自己'],['1','发给好友']].map(([k,l])=>`<button data-act="bfr" data-v="${k}" aria-pressed="${!!on===!!k}">${l}</button>`).join('')}</div><div class="hint" id="b-frh">${frHint(on)}</div>`:'';
-const frHint=on=>on?'好友会在动态里看到这条的内容和感想。价格和照片不会发出去，之后可以随时撤回。':'只有你自己看得到。';
-// 发出去的内容在这里挑：没列出来的（价格、照片、余量、位置坐标）都不会发
-function postOf(src){const i=src.indexOf(':'),t=src.slice(0,i),id=src.slice(i+1),s=(v,n=60)=>String(v||'').trim().slice(0,n),og=b=>ors(b).filter(o=>o.c).slice(0,8).map(o=>({c:s(o.c),r:s(o.r)})),clean=o=>Object.fromEntries(Object.entries(o).filter(([,v])=>v&&(!Array.isArray(v)||v.length)));
-  const bd=b=>({ro:b.roaster==='未填烘焙商'?'':s(b.roaster),og:og(b),farm:s(b.farm),proc:b.process==='未注明'?'':s(b.process)});
-  if(t==='check'){const k=checks().find(x=>x.id===id);if(!k||!k.fr)return null;const sh=shopById(k.shop)||[];return{kind:'check',at:k.at,data:clean({shop:s(shopName(k.shop)),city:s(sh[2]),name:s(k.name),...bd(k),rating:k.rating,note:s(k.note,300)})}}
-  if(t==='brew'){const r=S.brews.find(x=>x.id===id),b=r&&bean(r.beanId);if(!r||r.vis!=='friends'||!b)return null;return{kind:'brew',at:r.at,data:clean({name:s(b.name),...bd(b),m:s(r.method),dose:r.dose,water:r.water,temp:r.temp,grind:s(r.grind,20),time:r.time,tags:(r.tags||[]).slice(0,12).map(x=>s(x,12)),rating:r.rating,note:s(r.note,300)})}}
-  if(t==='bean'){const b=bean(id);if(!b||!b.fr)return null;return{kind:'bean',at:b.at||Date.now(),data:clean({name:s(b.name),...bd(b),roast:s(b.roast,6),past:b.past?1:0,rating:b.past?b.rating:0,note:b.past?s(b.note,300):''})}}
-  return null}
-async function fdPush(){const me=AU&&AU.id,q=(soc()||{}).q;if(!me||!q||FR.st!=='ok'||fdBusy||!Object.keys(q).length)return;fdBusy=true;let n=0;
-  try{const c=await sb();for(const src of Object.keys(q)){const tk=q[src],p=postOf(src);
-      const{error}=p?await c.from('cc_posts').upsert({user_id:me,src,kind:p.kind,data:p.data,at:new Date(p.at).toISOString()},{onConflict:'user_id,src'}):await c.from('cc_posts').delete().eq('user_id',me).eq('src',src);
-      if(!AU||AU.id!==me)break;if(error){if(/fetch|network|load/i.test(frMsg(error)))break;continue}
-      n++;if(q[src]===tk)delete q[src]}}catch(e){}
-  fdBusy=false;save0();if(n&&AU&&AU.id===me)frLoad()}
-const frReset=()=>{FR=FR0();frRun=null;frHi='';navDot()};
-function navDot(){const b=document.querySelector('nav [data-v=feed]');if(b){b.querySelector('i')?.remove();if(FR.inq.length){const i=document.createElement('i');i.textContent=FR.inq.length;b.appendChild(i)}}}
-function frShow(){navDot();if(LA)LA.stale=true;else if(tab==='feed')render();if($('#fr-box'))sFriends(true)}
-// 读好友、申请和最新动态。同一时间只跑一个，结果只给当前账号用
-function frLoad(){if(!AU){return}const me=AU.id;if(frRun&&frRun.me===me){frRun.again=true;return frRun.p}
-  const run=frRun={me,again:false},ok=()=>AU&&AU.id===me&&frRun===run;if(FR.st==='idle'||FR.st==='err')FR.st='load';
-  run.p=(async()=>{try{const c=await sb();do{run.again=false;const get=async q=>{const{data,error}=await q;if(error)throw error;return data};
-      const[pf,iv,fs]=await Promise.all([get(c.from('cc_profiles').select('user_id,name')),get(c.from('cc_invites').select('code')),get(c.from('cc_friends').select('requester,addressee,status,created_at').order('created_at'))]);if(!ok())return;
-      const nm=Object.fromEntries(pf.map(p=>[p.user_id,p.name]));if(!nm[me]){FR={...FR0(),st:'name'};break}
-      const ps=await get(c.from('cc_posts').select('id,user_id,src,kind,data,at,created_at').order('created_at',{ascending:false}).limit(FDN)),lk=await fdLikes(c,ps);if(!ok())return;
-      const o=S.soc=S.soc||{};o[me]=o[me]||{q:{}};o.uid=me;save0();
-      const ot=f=>f.requester===me?f.addressee:f.requester;
-      FR={...FR0(),st:'ok',me,nm,code:(iv[0]||{}).code||'',fr:fs.filter(f=>f.status==='accepted').map(ot),inq:fs.filter(f=>f.status!=='accepted'&&f.addressee===me).map(ot),outq:fs.filter(f=>f.status!=='accepted'&&f.requester===me).map(ot),posts:ps,likes:lk,more:ps.length===FDN}}while(run.again)}
-    catch(e){if(!ok())return;if(frNone(e))FR={...FR0(),st:'none'};else if(FR.st!=='ok')FR={...FR0(),st:'err',msg:errTxt(e)}}
-    finally{if(frRun===run)frRun=null}
-    if(AU&&AU.id===me){frShow();if(FR.st==='ok')fdPush()}})();return run.p}
-async function fdLikes(c,ps){const m={};if(!ps.length)return m;const{data,error}=await c.from('cc_likes').select('post_id,user_id').in('post_id',ps.map(p=>p.id)).order('created_at');if(error)throw error;data.forEach(l=>(m[l.post_id]=m[l.post_id]||[]).push(l.user_id));return m}
-async function fdMore(){const l=FR.posts[FR.posts.length-1],me=FR;if(!l||FR.busy)return;FR.busy=true;render();
-  try{const c=await sb(),{data,error}=await c.from('cc_posts').select('id,user_id,src,kind,data,at,created_at').order('created_at',{ascending:false}).lt('created_at',l.created_at).limit(FDN);if(error)throw error;const lk=await fdLikes(c,data);if(FR!==me)return;
-    FR.posts=FR.posts.concat(data);Object.assign(FR.likes,lk);FR.more=data.length===FDN}catch(e){toast('没读到更早的动态：'+errTxt(e))}
-  me.busy=false;if(tab==='feed')render()}
-// 需要联网的好友操作都走这里：失败时提示，成功后重新读取
-async function frDo(fn,el){if(el)el.disabled=true;try{const c=await sb(),{data,error}=await fn(c);if(error)throw error;return{data}}catch(e){toast(frNone(e)?'好友功能还没开通':/cc_profiles_name_check/.test(frMsg(e))?'昵称要 1 到 20 个字':'没成功：'+errTxt(e));return null}finally{if(el)el.disabled=false}}
-
-const agoT=t=>{const m=Math.floor((Date.now()-new Date(t))/6e4);return m<1?'刚刚':m<60?m+' 分钟前':m<1440?Math.floor(m/60)+' 小时前':m<10080?Math.floor(m/1440)+' 天前':fmtD(t)};
-const ava=n=>`<span class="ava" aria-hidden="true">${esc([...String(n||'?')][0])}</span>`;
-// 动态内容来自别人的账号：类型不对的字段一律当作没有
-function postCard(p){const d=p.data&&typeof p.data==='object'?p.data:{},t=v=>typeof v==='string'?v:'',num=v=>typeof v==='number'&&isFinite(v)?v:0,arr=v=>Array.isArray(v)?v:[],mine=p.user_id===FR.me,who=FR.nm[p.user_id]||'好友',L=FR.likes[p.id]||[],on=L.includes(FR.me),rt=Math.max(0,Math.min(5,Math.round(num(d.rating))));
-  const og=arr(d.og).filter(o=>o&&typeof o==='object').map(o=>[t(o.c),t(o.r)].filter(Boolean).join(' ')).filter(Boolean),info=[...og,t(d.farm),t(d.proc),t(d.ro),p.kind==='bean'&&t(d.roast)?t(d.roast)+'烘':''].filter(Boolean);
-  const act=p.kind==='check'?'打卡了咖啡馆':p.kind==='brew'?'冲了一杯':d.past?'补录了一包喝过的豆子':'入手了新豆',head=p.kind==='check'?[t(d.shop),t(d.city)]:[t(d.name),''];
-  const par=p.kind==='brew'?[t(d.m),num(d.dose)&&num(d.water)?num(d.dose)+'g : '+num(d.water)+'g（'+ratio(num(d.dose),num(d.water))+'）':'',num(d.temp)?num(d.temp)+'°':'',t(d.grind),num(d.time)?mmss(num(d.time)):''].filter(Boolean).join(' · '):'';
-  const late=new Date(p.created_at)-new Date(p.at)>864e5&&!d.past?fmtD(p.at):'';
-  return`<div class="card post"><div class="row" style="flex-wrap:nowrap">${ava(who)}<div style="flex:1"><b>${esc(who)}${mine?'（我）':''}</b><div class="meta">${act} · ${agoT(p.created_at)}</div></div>${rt?`<span class="stars">${stars(rt)}</span>`:''}</div>
-  <div class="bn" style="margin-top:10px">${esc(head[0])}${head[1]?` <span class="meta" style="font-weight:400">${esc(head[1])}</span>`:''}</div>
-  ${p.kind==='check'&&t(d.name)?`<div>${esc(t(d.name))}</div>`:''}${par?`<div class="meta num">${esc(par)}</div>`:''}${late?`<div class="meta">${late}喝的</div>`:''}
-  ${info.length||arr(d.tags).length?`<div class="chips" style="margin-top:8px">${info.map(x=>`<span class="pill p-best">${esc(x)}</span>`).join('')}${arr(d.tags).filter(t).map(x=>`<span class="pill p-old">${esc(x)}</span>`).join('')}</div>`:''}
-  ${t(d.note)?`<div class="last" style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(t(d.note))}</div>`:''}
-  <div class="row pact"><button data-act="fdlike" data-v="${esc(p.id)}" aria-pressed="${on}" aria-label="${on?'取消赞':'点赞'}">${on?'♥':'♡'} ${L.length||'赞'}</button><span class="meta" style="flex:1">${L.map(u=>esc(u===FR.me?'我':FR.nm[u]||'好友')).join('、')}</span>${mine?`<button data-act="fddel" data-v="${esc(p.id)}">${pend==='fd'+p.id?'再点一次，撤回':'撤回'}</button>`:''}</div></div>`}
-function vFeed(){const say=(t,b='')=>`<div class="card empty">${t}${b}</div>`,btn=(a,l)=>`<button class="go" data-act="${a}">${l}</button>`;
-  if(!SBOK)return say('动态需要连接服务器，现在是本地模式。');
-  if(!AU)return say(frInv()?'有人邀请你加好友。<br>先登录或注册，邀请码会自动填好。':'登录后可以加好友，看看大家在喝什么。',btn('data','登录 / 注册'))+(frInv()?`<p class="hint">已经把 App 装到主屏幕的话，在那边的「动态 → 好友」里填邀请码 <b class="num">${esc(frInv())}</b> 就行，不用在这里登录。</p>`:'');
-  if(FR.st==='none')return say('好友功能还没开通，过几天再来看看。其他功能都照常用。',btn('fdre','再试一次'));
-  if(FR.st==='err')return say('没连上服务器：'+esc(FR.msg||''),btn('fdre','再试一次'));
-  if(FR.st==='name')return`<div class="card"><b>先起一个昵称</b><div class="hint">好友看到的是昵称，看不到你的邮箱。</div><label class="fld" style="margin-top:10px"><span>昵称（最多 20 个字）</span><input id="fr-name" class="s" maxlength="20" value="${esc(frName)}" autocomplete="nickname"></label><button class="save" data-act="frjoin">开通好友和动态</button><div class="hint">开通后，以前的记录不会自动发出去。每次打卡、冲煮或入库时，你自己选要不要发给好友。</div></div>`;
-  if(FR.st!=='ok')return say('读取中…');
-  const n=Object.keys((soc()||{q:{}}).q).length;
-  return`${FR.inq.length?`<button class="card frreq" data-act="friends"><b>${FR.inq.length} 个好友申请</b><span class="sp">去看看</span></button>`:''}
-  ${n?`<p class="hint" style="margin:0 0 10px">有 ${n} 条改动还没传上去，联网后会自动处理。</p>`:''}
-  ${FR.posts.length?`<div class="list">${FR.posts.map(postCard).join('')}</div>${FR.more?`<button class="sec" data-act="fdmore" ${FR.busy?'disabled':''}>${FR.busy?'读取中…':'看更早的'}</button>`:''}`:say(FR.fr.length?'还没有动态。打卡、冲煮或入库时选「发给好友」，就会出现在这里。':'还没有好友。把邀请码发给同学，对方同意后就能互相看到动态。',FR.fr.length?'':btn('friends','加好友'))}`}
-const frInv=()=>{try{return frCode(localStorage.getItem('cc-add'))}catch(e){return''}};
-const frText=()=>`来 Coffee Connection 加我好友，看看我在喝什么咖啡。\n邀请码 ${FR.code}\n${location.origin}/?add=${FR.code}`;
-function sFriends(keep){if(FR.st!=='ok'){closeSheet();return}const sc=keep&&$('.panel')?$('.panel').scrollTop:0,fo=keep&&document.activeElement&&document.activeElement.id==='fr-q',nm=u=>esc(FR.nm[u]||'好友');
-  const row=(u,b)=>`<div class="row frow">${ava(FR.nm[u])}<b style="flex:1;overflow-wrap:anywhere">${nm(u)}</b>${b}</div>`,bt=(a,u,l,c='')=>`<button class="chip ${c}" data-act="${a}" data-v="${esc(u)}">${l}</button>`;
-  openSheet(`<div id="fr-box"></div><div class="phead"><h3>好友</h3><button class="x" data-act="close" aria-label="关闭">×</button></div>
-  ${FR.inq.length?`<div class="lbl" style="margin-top:0">想加你为好友</div><div class="card">${FR.inq.map(u=>row(u,bt('frno',u,'拒绝')+bt('fryes',u,'同意','pri'))).join('')}</div>`:''}
-  <div class="lbl">我的邀请码</div><div class="card"><div class="num frcode">${esc(FR.code)}</div>
-  <div class="g2" style="margin-top:10px"><button class="go" style="margin:0" data-act="frshare">发给朋友</button><button class="go" style="margin:0" data-act="frcopy">复制邀请</button></div>
-  <div class="hint">拿到邀请码的人可以向你申请，你同意后才能互相看到动态。</div>
-  <button class="hint" style="text-decoration:underline;min-height:36px" data-act="frnew">${pend==='frnew'?'再点一次，换新码（旧码会失效）':'换一个邀请码'}</button></div>
-  <div class="lbl">加好友</div><label class="fld"><span>对方的邀请码，或整段邀请</span><input id="fr-q" class="s" value="${esc(frQ)}" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="8 位邀请码"></label><button class="save" style="margin-top:10px" data-act="fradd">申请加好友</button>
-  ${FR.outq.length?`<div class="lbl">等对方同意</div><div class="card">${FR.outq.map(u=>row(u,bt('frdel',u,'撤回申请'))).join('')}</div>`:''}
-  <div class="lbl">好友${FR.fr.length?' '+FR.fr.length+' 位':''}</div><div class="card">${FR.fr.map(u=>row(u,bt('frdel',u,pend==='fr'+u?'再点一次，删除':'删除'))).join('')||'<div class="empty" style="padding:12px">还没有好友</div>'}</div>
-  <div class="hint">删除后，双方都看不到对方的动态。对方还留着你的旧邀请码的话，可以再申请；不想收到就换一个邀请码。</div>
-  <div class="lbl">我的昵称</div><div class="row" style="flex-wrap:nowrap"><label class="fld" style="flex:1"><span>好友看到的名字</span><input id="fr-name" class="s" maxlength="20" value="${esc(frName||FR.nm[FR.me])}" autocomplete="nickname"></label><button class="chip" style="min-height:52px" data-act="frjoin">保存</button></div>`);
-  if(sc)$('.panel').scrollTop=sc;if(fo){const i=$('#fr-q');i.focus();i.setSelectionRange(frQ.length,frQ.length)}}
-async function frAct(a,v,el){switch(a){
-  case 'fdre':FR.st='load';render();frLoad();break;
-  case 'friends':frName='';if(!frQ)frQ=frInv();sFriends();break;
-  case 'frjoin':{const n=($('#fr-name')||{}).value?.trim()||'';if(!n){toast('请填昵称');break}const had=FR.st==='ok';if(await frDo(c=>c.rpc('cc_join',{p_name:n}),el)){frName='';toast(had?'昵称已保存':'开通好了');await frLoad();if(!had&&frInv()&&FR.st==='ok'){frQ=frInv();sFriends()}}break}
-  case 'fradd':{const code=frCode(frQ);if(!code){toast('邀请码是 8 位字母和数字，检查一下');break}const r=await frDo(c=>c.rpc('cc_friend_request',{p_code:code}),el);if(!r)break;const{status:s,name:n}=r.data||{};
-    if(s==='bad_code'){toast('没找到这个邀请码，可能已经换过了');break}try{localStorage.removeItem('cc-add')}catch(e){}frQ='';toast(s==='self'?'这是你自己的邀请码':s==='accepted'?'你和 '+n+' 是好友了':'已向 '+n+' 发出申请，等对方同意');await frLoad();if($('#fr-box'))sFriends(true);break}
-  case 'fryes':{const r=await frDo(c=>c.rpc('cc_friend_accept',{p_user:v}),el);if(r){toast(r.data?'你和 '+(FR.nm[v]||'对方')+' 是好友了':'对方已经撤回申请');frLoad()}break}
-  case 'frdel':if(FR.fr.includes(v)&&pend!=='fr'+v){pend='fr'+v;sFriends(true);break}
-  case 'frno':{pend=null;const me=FR.me;if(await frDo(c=>c.from('cc_friends').delete().or(`and(requester.eq.${me},addressee.eq.${v}),and(requester.eq.${v},addressee.eq.${me})`),el)){toast(a==='frno'?'已拒绝':FR.fr.includes(v)?'已删除好友':'已撤回申请');frLoad()}break}
-  case 'frnew':{if(pend!=='frnew'){pend='frnew';sFriends(true);break}pend=null;const r=await frDo(c=>c.rpc('cc_new_code'),el);if(r){FR.code=r.data;toast('换好了，旧邀请码已失效')}if($('#fr-box'))sFriends(true);break}
-  case 'frshare':if(navigator.share){navigator.share({text:frText()}).catch(e=>{if(e&&e.name!=='AbortError')toast('没能打开分享，可以点「复制邀请」')});break}
-  case 'frcopy':try{await navigator.clipboard.writeText(frText());toast('已复制，粘贴发给朋友就行')}catch(e){toast('没能复制，手动把邀请码发给对方吧')}break;
-  case 'fdmore':fdMore();break;
-  case 'fdlike':{const L=FR.likes[v]=FR.likes[v]||[],me=FR.me,on=L.includes(me);if(frHi===v)break;frHi=v;FR.likes[v]=on?L.filter(u=>u!==me):L.concat(me);render();
-    const r=await frDo(async c=>{const x=on?await c.from('cc_likes').delete().eq('post_id',v).eq('user_id',me):await c.from('cc_likes').insert({post_id:v,user_id:me});return x.error&&x.error.code==='23505'?{}:x});frHi='';if(!r&&FR.me===me){FR.likes[v]=L;if(tab==='feed')render()}break}
-  case 'fddel':{if(pend!=='fd'+v){pend='fd'+v;render();break}pend=null;const p=FR.posts.find(x=>x.id===v);if(!p)break;
-    if(await frDo(c=>c.from('cc_posts').delete().eq('id',v),el)){unFr(p.src);FR.posts=FR.posts.filter(x=>x!==p);toast('已撤回，记录还在你这里')}render();break}
-}}
-// 撤回后把本机记录也改回「仅自己」，免得之后编辑时又发出去
-function unFr(src){const i=src.indexOf(':'),t=src.slice(0,i),id=src.slice(i+1),s=soc();if(s)delete s.q[src];
-  if(t==='check')Object.values(S.visits||{}).forEach(v=>(v.checks||[]).forEach(k=>{if(k.id===id)delete k.fr}));else if(t==='bean'){const b=bean(id);if(b)delete b.fr}else{const r=S.brews.find(x=>x.id===id);if(r&&r.vis==='friends')r.vis='stats'}store()}
 
 /* ---------- sheets ---------- */
 function openSheet(h){const s=$('#sheet');s.innerHTML=`<div class="panel" role="dialog" aria-modal="true"><div class="grab"></div>${h}</div>`;s.hidden=false}
@@ -1109,7 +986,7 @@ function sBrew(){
   <div class="lbl">评分</div><div class="starsel">${[1,2,3,4,5].map(i=>`<button data-act="star" data-v="${i}" class="${i<=F.rating?'on':''}" aria-label="${i}星">★</button>`).join('')}</div>
   <div class="lbl">风味</div><div class="chips">${TAGS.map(t=>`<button class="chip" data-act="ftag" data-v="${t}" aria-pressed="${F.tags.has(t)}">${t}</button>`).join('')}</div>
   <div class="lbl">笔记</div><textarea id="f-note" data-f="note" placeholder="比如：降了一格，酸更圆了">${esc(F.note)}</textarea>
-  <div class="lbl">这一杯谁能看到</div><div class="seg" style="grid-template-columns:repeat(${canFr()?4:3},1fr)">${Object.entries(VIS).filter(([k])=>k!=='friends'||canFr()).map(([k,v])=>`<button data-act="fvis" data-v="${k}" aria-pressed="${F.vis===k}">${v[0]}</button>`).join('')}</div>
+  <div class="lbl">这一杯谁能看到</div><div class="seg">${Object.entries(VIS).map(([k,v])=>`<button data-act="fvis" data-v="${k}" aria-pressed="${F.vis===k}">${v[0]}</button>`).join('')}</div>
   <div class="hint">${VIS[F.vis][1]}</div>
   <button class="save" data-act="savebrew" ${F.beanId?'':'disabled'}>保存 · 扣除 <span class="num">${F.dose||0}g</span></button>`);
 }
@@ -1133,7 +1010,7 @@ function sBean(id){
 }
 
 function editBean(id){const b=bean(id);if(!b)return;const og=ors(b).filter(o=>o.c).map(o=>({c:o.c,r:o.r||''}));
-  B={name:b.name,roaster:b.roaster==='未填烘焙商'?'':b.roaster,roasterId:b.roasterId||null,origins:og,q:'',bc:(og[0]||{}).c||'',farm:b.farm||'',process:b.process==='未注明'?'':b.process,roast:b.roast,weight:b.weight,roastDate:b.roastDate,price:b.price||'',past:!!b.past,wy:(b.when||'').slice(0,4),wm:(b.when||'').slice(5),rating:b.rating||0,note:b.note||'',fr:b.fr,fr0:b.fr,edit:id};if(b.past&&!b.weight)B.weight='';sNewBean()}
+  B={name:b.name,roaster:b.roaster==='未填烘焙商'?'':b.roaster,roasterId:b.roasterId||null,origins:og,q:'',bc:(og[0]||{}).c||'',farm:b.farm||'',process:b.process==='未注明'?'':b.process,roast:b.roast,weight:b.weight,roastDate:b.roastDate,price:b.price||'',past:!!b.past,wy:(b.when||'').slice(0,4),wm:(b.when||'').slice(5),rating:b.rating||0,note:b.note||'',edit:id};if(b.past&&!b.weight)B.weight='';sNewBean()}
 function newBean(pre){B={name:'',roaster:'',roasterId:null,origins:[],q:'',bc:'',farm:'',...(pre||{}),process:'水洗',roast:'浅',weight:200,roastDate:ymd(ago(3)),price:'',...(pre||{})};sNewBean()}
 const addHit=e=>{B.origins.push({c:e.c,r:e.r});if(e.f)B.farm=e.f};
 const farmBy=n=>{for(const[c,l] of Object.entries(FARMS)){const f=l.find(x=>x[0]===n);if(f)return[c,f]}return null};
@@ -1176,7 +1053,6 @@ function sNewBean(){
   <label class="fld"><span>价格 ¥</span><input id="b-price" class="num" type="number" inputmode="decimal" data-b="price" value="${esc(B.price)}"></label>
   ${B.past?'':`<label class="fld" style="grid-column:1/-1"><span>烘焙日期</span><input id="b-date" class="s" type="date" data-b="roastDate" value="${esc(B.roastDate)}"></label>`}</div>
   ${B.edit&&!B.past?'<div class="hint">改了重量的话，余量会按差值一起调整。</div>':''}
-  ${frSeg(B.fr)}
   <button class="save" data-act="savebean">${B.edit?'保存修改':B.past?'补录':'入库'}</button>
   ${B.edit?`<button class="sec" data-act="bean" data-v="${esc(B.edit)}">取消</button>`:''}`);
 }
@@ -1205,8 +1081,8 @@ function sData(){const demo=S.beans.some(b=>b.demo),cloud=AU&&S.sync.mode!=='off
 /* ---------- render ---------- */
 function render(){
   header();
-  $('#main').innerHTML=tab==='brew'?vBrew():tab==='beans'?vBeans():tab==='feed'?vFeed():vMap();
-  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===tab?'page':'false'));navDot();
+  $('#main').innerHTML=tab==='brew'?vBrew():tab==='beans'?vBeans():vMap();
+  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===tab?'page':'false'));
   if(tab==='map'&&!mapC&&!shopC&&!roC){const m=$('#mapw');if(m)m.scrollLeft=(m.scrollWidth-m.clientWidth)*.5}
   zinit();
 }
@@ -1217,11 +1093,10 @@ document.addEventListener('click',e=>{
   if(e.target.id==='sheet'){closeSheet();return}
   const el=e.target.closest('[data-act]');if(!el)return;
   const a=el.dataset.act,v=el.dataset.v;
-  if(a!=='delbean'&&a!=='reseed'&&a!=='wipe'&&a!=='undemo'&&a!=='myrodel'&&a!=='publish'&&a!=='unvisit'&&a!=='rovisit'&&a!=='delck'&&!/^(frdel|frnew|fddel)$/.test(a))pend=null;
-  if(/^f(r|d)[a-z]{2,}$/.test(a)){frAct(a,v,el);return}
+  if(a!=='delbean'&&a!=='reseed'&&a!=='wipe'&&a!=='undemo'&&a!=='myrodel'&&a!=='publish'&&a!=='unvisit'&&a!=='rovisit'&&a!=='delck')pend=null;
   if(a==='tab'||a==='check'||a==='newbean')$('#mkcard').hidden=true;
   switch(a){
-    case 'tab':placing=null;selP=null;tab=v;mapC=null;selR=selF=null;selS=null;shopC=null;roC=null;selRo=null;selCity=null;render();$('#main').scrollTop=0;if(v==='feed'&&AU)frLoad();break;
+    case 'tab':placing=null;selP=null;tab=v;mapC=null;selR=selF=null;selS=null;shopC=null;roC=null;selRo=null;selCity=null;render();$('#main').scrollTop=0;break;
     case 'close':closeSheet();break;
     case 'brew':closeSheet();newBrew(v);break;
     case 'fbean':{const r=brewsOf(v)[0];F.beanId=v;if(r){Object.assign(F,{method:r.method,dose:r.dose,water:r.water,temp:r.temp,grind:r.grind})}sBrew();break}
@@ -1233,13 +1108,13 @@ document.addEventListener('click',e=>{
     case 'treset':F.time=0;sBrew();break;
     case 'savebrew':{
       stopTimer();const b=bean(F.beanId);if(!b||!(F.dose>0)){toast('请先选豆子并填粉量');break}
-      const rid=uid();S.brews.push({id:rid,beanId:b.id,method:F.method,dose:+F.dose,water:+F.water||0,temp:+F.temp||0,grind:F.grind,time:Math.round(F.time),rating:F.rating||3,tags:[...F.tags],note:F.note,vis:F.vis,at:Date.now()});if(F.vis==='friends')touch('brew:'+rid);
+      S.brews.push({id:uid(),beanId:b.id,method:F.method,dose:+F.dose,water:+F.water||0,temp:+F.temp||0,grind:F.grind,time:Math.round(F.time),rating:F.rating||3,tags:[...F.tags],note:F.note,vis:F.vis,at:Date.now()});
       b.left=Math.max(0,Math.round((b.left-F.dose)*10)/10);store();closeSheet();tab='brew';render();
       toast(b.left>0?'已记录 · '+b.name+' 余 '+b.left+'g':'已记录 · '+b.name+' 喝完了，移到空袋墙');break}
     case 'bean':sBean(v);break;
     case 'editbean':closeSheet();editBean(v);break;
     case 'adj':{const b=bean(v),n=+$('#adj').value;if(b&&n>=0){b.left=n;store();render();sBean(v);toast('余量已更新')}break}
-    case 'delbean':if(pend==='del'+v){touch('bean:'+v);brewsOf(v).forEach(r=>touch('brew:'+r.id));S.beans=S.beans.filter(b=>b.id!==v);S.brews=S.brews.filter(r=>r.beanId!==v);store();closeSheet();render();toast('已删除')}else{pend='del'+v;sBean(v)}break;
+    case 'delbean':if(pend==='del'+v){S.beans=S.beans.filter(b=>b.id!==v);S.brews=S.brews.filter(r=>r.beanId!==v);store();closeSheet();render();toast('已删除')}else{pend='del'+v;sBean(v)}break;
     case 'newbean':closeSheet();newBean();break;
     case 'newbeanat':closeSheet();newBean({origins:[{c:mapC,r:v}],bc:mapC});break;
     case 'boadd':{const i=v.indexOf('|'),c=v.slice(0,i),r=v.slice(i+1);if(hasO(c,r))B.origins=B.origins.filter(o=>!(o.c===c&&o.r===r));else{B.origins.push({c,r});B.bc=c}const sc=$('.panel').scrollTop;sNewBean();$('.panel').scrollTop=sc;break}
@@ -1250,7 +1125,6 @@ document.addEventListener('click',e=>{
     case 'mapl':mapL=v;selF=null;selR=null;render();break;
     case 'farmall':farmAll=!farmAll;render();break;
     case 'bodel':{B.origins.splice(+v,1);const sc=$('.panel').scrollTop;sNewBean();$('.panel').scrollTop=sc;break}
-    case 'bfr':B.fr=v?1:0;el.parentNode.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===el));$('#b-frh').textContent=frHint(B.fr);break;
     case 'bproc':{B.process=(B.check||B.past)&&B.process===v?'':v;const sc=$('.panel').scrollTop;sNewBean();$('.panel').scrollTop=sc;break}
     case 'broast':{B.roast=B.past&&B.roast===v?'':v;const sc=$('.panel').scrollTop;sNewBean();$('.panel').scrollTop=sc;break}
     case 'bpast':if(!!B.past!==!!v){setPast(!!v);sNewBean()}break;
@@ -1262,9 +1136,9 @@ document.addEventListener('click',e=>{
       const pf=B.past?{past:true,left:0,roastDate:'',when:B.wy?B.wy+(B.wm?'-'+B.wm:''):'',rating:B.rating||0,note:(B.note||'').trim()}:{};
       if(B.edit){const b=bean(B.edit);if(!b){closeSheet();break}const w=+B.weight,steps=[...litRo(B.roasterId),...litDiff(litKeys(),B)];
         Object.assign(b,{name:B.name.trim(),roaster:B.roaster.trim()||'未填烘焙商',roasterId:B.roasterId||null,origins:B.origins.slice(),farm:(B.farm||'').trim(),process:(B.process||'').trim()||'未注明',roast:B.roast,roastDate:B.roastDate||b.roastDate,price:+B.price||0});
-        delete b.country;delete b.region;b.left=Math.max(0,Math.round((b.left+w-b.weight)*10)/10);b.weight=w;Object.assign(b,pf);if(B.fr)b.fr=1;else delete b.fr;const id=b.id;if(B.fr||B.fr0)touch('bean:'+id);store();closeSheet();if(!litGo(steps)){render();sBean(id)}toast('已保存修改');break}
+        delete b.country;delete b.region;b.left=Math.max(0,Math.round((b.left+w-b.weight)*10)/10);b.weight=w;Object.assign(b,pf);const id=b.id;store();closeSheet();if(!litGo(steps)){render();sBean(id)}toast('已保存修改');break}
       const src=lits(),nc=B.origins.map(o=>o.c).filter(c=>!src.some(b=>cset(b).includes(c))),nr=B.origins.filter(o=>o.r&&!src.some(b=>ors(b).some(x=>x.c===o.c&&x.r===o.r))).map(o=>o.r);
-      const steps=[...litRo(B.roasterId),...litDiff(litKeys(),B)],newRo=B.roasterId&&!roState(B.roasterId).lit?B.roaster:'';const nid=uid();if(B.fr)touch('bean:'+nid);S.beans.push({id:nid,...(B.fr?{fr:1}:{}),at:Date.now(),name:B.name.trim(),roaster:B.roaster.trim()||'未填烘焙商',roasterId:B.roasterId||null,origins:B.origins.slice(),farm:(B.farm||'').trim(),process:(B.process||'').trim()||'未注明',roast:B.roast,weight:+B.weight,left:+B.weight,roastDate:B.roastDate||ymd(day0()),price:+B.price||0,...pf});
+      const steps=[...litRo(B.roasterId),...litDiff(litKeys(),B)],newRo=B.roasterId&&!roState(B.roasterId).lit?B.roaster:'';S.beans.push({id:uid(),at:Date.now(),name:B.name.trim(),roaster:B.roaster.trim()||'未填烘焙商',roasterId:B.roasterId||null,origins:B.origins.slice(),farm:(B.farm||'').trim(),process:(B.process||'').trim()||'未注明',roast:B.roast,weight:+B.weight,left:+B.weight,roastDate:B.roastDate||ymd(day0()),price:+B.price||0,...pf});
       const wasMap=tab==='map';store();closeSheet();if(!litGo(steps)){tab=wasMap?'map':'beans';render()}const okT=pf.past?'补录成功':'入库成功';toast(newRo?okT+' · 点亮烘焙商：'+newRo:nc.length?okT+' · 点亮新国家：'+[...new Set(nc)].join('、'):nr.length?okT+' · 点亮新产区：'+nr.join('、'):okT);break}
     case 'mode':placing=null;selP=null;mapMode=v;mapC=null;selR=selF=null;shopC=null;selS=null;roC=null;selRo=null;selCity=null;render();$('#main').scrollTop=0;break;
     case 'shop':{const k=sid(v),sh=shopById(k),p=shPos(k);selS=k;selP=null;if(sh&&p){shopC=sh[3];selCity=ckey(sh[2],sh[3]);provView('shop',k,p)}render();$('#main').scrollTop=0;break}
@@ -1291,7 +1165,7 @@ document.addEventListener('click',e=>{
     case 'posreset':{const sp=el.dataset.k==='shop',k=sp?sid(v):v,r=sp?shopById(k):roById(k);if(r){setFix(sp,k,null);showPlace(sp,k,r[3],r[2],sp?shPos(k):roPos(k),'已恢复原来的位置：'+r[1])}break}
     case 'placecancel':{const o=placing;placing=null;render();if(o&&o.back==='bean'&&o.B){B=o.B;sNewBean()}break}
     case 'myromove':{const sp=el.dataset.k==='shop',m=sp?S.visits[v]&&S.visits[v].shop:S.myro[v];if(m)startPlace({kind:sp?'shop':'roaster',id:v,name:m.name,city:m.city,ct:m.ct,note:m.note,pv:m.pv,p:fromP(m.p)});break}
-    case 'myrodel':if(pend==='myro'+v&&el.dataset.k==='shop'){const n=shopName(v);checksOf(v).forEach(k=>touch('check:'+k.id));phDel(checksOf(v).map(k=>k.id));delete S.visits[v];syncRO();selS=null;selCity=null;pend=null;store();render();toast('已删除：'+n)}else if(pend==='myro'+v){const n=S.myro[v]&&S.myro[v].name;delete S.myro[v];delete S.rv[v];syncRO();selRo=null;selCity=null;pend=null;store();render();toast('已删除标记：'+n)}else{pend='myro'+v;render()}break;
+    case 'myrodel':if(pend==='myro'+v&&el.dataset.k==='shop'){const n=shopName(v);phDel(checksOf(v).map(k=>k.id));delete S.visits[v];syncRO();selS=null;selCity=null;pend=null;store();render();toast('已删除：'+n)}else if(pend==='myro'+v){const n=S.myro[v]&&S.myro[v].name;delete S.myro[v];delete S.rv[v];syncRO();selRo=null;selCity=null;pend=null;store();render();toast('已删除标记：'+n)}else{pend='myro'+v;render()}break;
 
     case 'rowant':{const o=S.rv[v]||{};o.want=!o.want;S.rv[v]=o;store();render();toast(o.want?'已加入想买':'已移出想买');break}
     case 'rovisit':{const o=S.rv[v]||{};if(o.visited&&pend!=='unro'+v){pend='unro'+v;render();break}if(o.visited){o.visited=false;delete o.at;toast('已取消到店打卡')}else{o.visited=true;o.at=Date.now();toast('到店打卡成功')}pend=null;S.rv[v]=o;store();render();break}
@@ -1299,7 +1173,7 @@ document.addEventListener('click',e=>{
     case 'sback':shopC=null;selS=null;selCity=selP=null;zPend={home:1};render();break;
     case 'want':{const k=sid(v),o=S.visits[k]||{};o.want=!o.want;S.visits[k]=o;store();render();toast(o.want?'已加入想去':'已移出想去');break}
     case 'unvisit':{const k=sid(v),o=S.visits[k];if(!o)break;if(pend!=='unv'+k){pend='unv'+k;render();break}
-      checksOf(k).forEach(c=>touch('check:'+c.id));phDel(checksOf(k).map(c=>c.id));o.been=false;delete o.at;delete o.checks;delete o.base;delete o.note;pend=null;store();render();toast('已取消打卡');break}
+      phDel(checksOf(k).map(c=>c.id));o.been=false;delete o.at;delete o.checks;delete o.base;delete o.note;pend=null;store();render();toast('已取消打卡');break}
     case 'check':closeSheet();newCheck(v?sid(v):null);break;
     case 'bshop':B.shop=sid(v);sCheck();break;
     case 'bsdel':B.shop=null;sCheck();break;
@@ -1308,7 +1182,7 @@ document.addEventListener('click',e=>{
     case 'ck':sCk(v);break;
     case 'ckall':ckAll=true;render();break;
     case 'editck':closeSheet();editCheck(v);break;
-    case 'delck':{if(pend!=='ck'+v){pend='ck'+v;sCk(v);break}const k=checks().find(x=>x.id===v);if(k){const o=S.visits[k.shop];o.checks=o.checks.filter(x=>x.id!==v);fixVisit(k.shop);phDel([v]);touch('check:'+v);store()}closeSheet();render();toast('已删除这次打卡');break}
+    case 'delck':{if(pend!=='ck'+v){pend='ck'+v;sCk(v);break}const k=checks().find(x=>x.id===v);if(k){const o=S.visits[k.shop];o.checks=o.checks.filter(x=>x.id!==v);fixVisit(k.shop);phDel([v]);store()}closeSheet();render();toast('已删除这次打卡');break}
     case 'card':{const k=checks().find(x=>x.id===v);$('#mkcard').hidden=true;if(!k)break;closeSheet();sCard('打卡分享图','coffee-check-in.png',()=>drawCheck(k));break}
     case 'cardshare':if(CARD&&CARD.file)navigator.share({files:[CARD.file]}).catch(e=>{if(e&&e.name!=='AbortError')toast('没能打开分享，可以长按图片保存')});break;
     case 'cardsave':if(CARD&&CARD.blob){const l=document.createElement('a');l.href=URL.createObjectURL(CARD.blob);l.download=CARD.name;l.click();toast('已保存')}break;
@@ -1330,18 +1204,17 @@ document.addEventListener('click',e=>{
         else{const{data,error}=await c.auth.signUp({email:e,password:pw,options:{emailRedirectTo:location.origin}});if(error)throw error;
           if(data&&data.session)toast('注册成功，已登录');else{authMsg='注册成功。去邮箱点确认链接，再回来登录。';sData()}}
       }catch(er){authMsg=errTxt(er);sData()}})();break}
-    case 'logout':(async()=>{try{await SB.auth.signOut()}catch(e){}AU=null;frReset();header();if(tab==='feed')render();sData();toast('已退出 · 本机记录都还在')})();break;
+    case 'logout':(async()=>{try{await SB.auth.signOut()}catch(e){}AU=null;header();sData();toast('已退出 · 本机记录都还在')})();break;
     case 'smode':S.sync.mode=v;save0();sData();header();if(v!=='off')doSync();break;
     case 'syncnow':doSync(true);break;
     case 'reload':$('#upd').textContent='更新中…';location.reload();break;
     case 'chkupd':chkUpd(true);break;
-    case 'reseed':if(pend==='seed'){const y=S.sync,sc=S.soc;S=mig(seed());S.sync=y;S.soc=sc;store();closeSheet();render();toast('已恢复示例数据')}else{pend='seed';sData()}break;
-    case 'wipe':if(pend==='wipe'){S.beans.forEach(b=>touch('bean:'+b.id));S.brews.forEach(r=>touch('brew:'+r.id));checks().forEach(k=>touch('check:'+k.id));S={beans:[],brews:[],visits:{},rv:{},myro:{},sample:false,sync:S.sync,soc:S.soc};phClear();syncRO();store();closeSheet();render();toast('已清空，去录第一包豆吧')}else{pend='wipe';sData()}break;
+    case 'reseed':if(pend==='seed'){const y=S.sync;S=mig(seed());S.sync=y;store();closeSheet();render();toast('已恢复示例数据')}else{pend='seed';sData()}break;
+    case 'wipe':if(pend==='wipe'){S={beans:[],brews:[],visits:{},rv:{},myro:{},sample:false,sync:S.sync};phClear();syncRO();store();closeSheet();render();toast('已清空，去录第一包豆吧')}else{pend='wipe';sData()}break;
   }
 });
 document.addEventListener('input',e=>{
   const t=e.target;
-  if(t.id==='fr-q'){frQ=t.value;return}if(t.id==='fr-name'){frName=t.value;return}
   if(t.id==='ro-q'){roQ=t.value;const l=$('#rolist');if(l)l.innerHTML=roList();return}
   if(t.id==='s-q'){shopQ=t.value;const l=$('#shoplist');if(l)l.innerHTML=shopList();return}
   if(t.dataset.sn){const o=S.visits[t.dataset.sn];if(o){o.note=t.value;store()}return}
@@ -1354,7 +1227,7 @@ document.addEventListener('change',async e=>{if(e.target.id==='m-pvs'&&MR){MR.pv
   if(B&&e.target.dataset.b){B[e.target.dataset.b]=e.target.value;if(e.target.id==='b-country'){const sc=$('.panel').scrollTop;sNewBean();$('.panel').scrollTop=sc}}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet()});
 
-const APPV='0.6.0'; // 每次发布新版本：这里和 version.json 一起改
+const APPV='0.5.1'; // 每次发布新版本：这里和 version.json 一起改
 async function chkUpd(manual){try{const r=await fetch('/version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json(),nw=!!(j.v&&j.v!==APPV);$('#upd').hidden=!nw;if(manual&&!nw)toast('已经是最新版 '+APPV)}catch(e){if(manual)toast('检查失败：连不上服务器')}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)chkUpd()});
 const MAPV='7'; // map.json 改了就加 1，避免浏览器用旧缓存
@@ -1390,7 +1263,6 @@ function start(d){
   S=(d&&d.beans)?d:(saved&&saved.beans?saved:{beans:[],brews:[],visits:{},rv:{},sample:false});
   S.beans.forEach(b=>{if(b.farm===undefined){const r=(REG[b.country]||[]).find(r=>(b.region||'').includes(r[0]));b.farm=r?(b.region.replace(r[0],'').replace(/^[·\s]+|[·\s]+$/g,'')):(b.region||'');b.region=r?r[0]:''}});
   mig(S);mergeRo(S);save0();
-  const inv=frCode(location.search);if(inv){try{localStorage.setItem('cc-add',inv);history.replaceState(null,'',location.pathname)}catch(e){}tab='feed'}
   syncRO();
   loadGeo();
   chkUpd();
