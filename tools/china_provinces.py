@@ -12,17 +12,19 @@
 依赖：shapely>=2.1 pyproj
 """
 import glob, json, os, re, sys
-from pyproj import Proj
 from shapely import coverage_simplify, make_valid
 from shapely.geometry import shape
 from shapely.ops import polylabel, transform
 from compact_map import walk
+from to_mercator import NE, merc, pos
 
-# 世界底图用的投影：Natural Earth；系数由 map.json 里已有城市的位置反推，误差小于 0.2
-NE = Proj(proj='natearth', R=1)
-def pt(lon, lat):
+# 世界底图是墨卡托投影（见 to_mercator.py）
+pt = merc
+
+def city_pt(lon, lat):
+    # 0.5.0 及以前直接把城市位置存进了用户记录（旧投影、两位小数），这里走同一条换算，新旧记录才会落在同一点
     x, y = NE(lon, lat)
-    return 175.473 * x + 480.015, -175.534 * y + 249.624
+    return pos((round(175.473 * x + 480.015, 2), round(-175.534 * y + 249.624, 2)))
 
 TOL = .025  # 简化容差，地图单位（约 1 公里）
 SPECK = .0015  # 比这小的岛只留南海诸岛和台湾附属岛屿，其余沿岸小岛省略
@@ -50,7 +52,7 @@ def cities(folder, codes, provs):
     for r in rows:
         n = place(r['name'])
         if n in cp and not r['area'] and (r['city'] or n in ('北京', '天津', '上海', '重庆')):
-            ci[n] = [*(round(v, 2) for v in pt(*cp[n])), prov[r['province']]]
+            ci[n] = [*city_pt(*cp[n]), prov[r['province']]]
     parent = {(r['province'], r['city']): place(r['name']) for r in rows if r['city'] and not r['area']}
     cx, dup = {}, set()
     for r in rows:
@@ -61,7 +63,7 @@ def cities(folder, codes, provs):
         if n in ci or n in cx:
             dup.add(n)
         up = parent.get((r['province'], r['city']))
-        cx[n] = up if up in ci else [*(round(v, 2) for v in pt(*cp[n])), i] if n in cp else [i]
+        cx[n] = up if up in ci else [*city_pt(*cp[n]), i] if n in cp else [i]
     return ci, {n: v for n, v in cx.items() if n not in dup}
 
 def ring(r):
@@ -84,7 +86,8 @@ def main(src, folder, codes):
         b = big.bounds
         P[n] = {'d': d, 'p': [round(v, 2) for v in c], 'bb': [round(v, 2) for v in b]}
     # 取景范围：上边多留一点给按钮，下边到南海诸岛
-    bb = [660.8, 70, 799.4, round(max(g.bounds[3] for g in raw), 2)]
+    x0, x1 = min(g.bounds[0] for g in raw), max(g.bounds[2] for g in raw)
+    bb = [round(x0, 2), round(min(g.bounds[1] for g in raw) - 14, 2), round(x1, 2), round(max(g.bounds[3] for g in raw), 2)]
     M = json.load(open('map.json', encoding='utf-8'))
     ci, cx = cities(folder, codes, list(P))
     M['wz']['cn'] = {'bb': bb, 'p': P, 'ci': ci, 'cx': cx}
