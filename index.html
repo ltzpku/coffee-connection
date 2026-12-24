@@ -18,7 +18,7 @@
 :root{color-scheme:light dark;
 --bg:light-dark(#f7f4f0,#140e0b);--card:light-dark(#ffffff,#1f1712);--ink:light-dark(#21160f,#f2ebe4);--mut:light-dark(#76665a,#b1a194);
 --line:light-dark(#e8e0d7,#33261d);--top:light-dark(#2e1c13,#0d0806);--topink:#f6eee6;--acc:light-dark(#c9372a,#ff6450);--acc2:light-dark(#fbe3df,#3a1914);
---amb:light-dark(#b9770f,#f0b03c);--amb2:light-dark(#fbefd6,#3a2a0e);--chip:light-dark(#f1ebe4,#2a1f18);--sip:#f2a28f}
+--amb:light-dark(#b9770f,#f0b03c);--amb2:light-dark(#fbefd6,#3a2a0e);--chip:light-dark(#f1ebe4,#2a1f18);--sip:#f2a28f;--mk:#c48a2c}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -87,7 +87,7 @@ nav button[aria-current=page]{color:var(--acc);font-weight:700}
 .stamp{border:1.5px dashed var(--line);border-radius:12px;padding:10px;text-align:left;min-height:64px}
 .stamp.on{border:1.5px solid var(--acc);background:var(--acc2)}
 .stamp.on.sip{border-color:var(--sip);background:none}
-.lg{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--acc);vertical-align:-1px;margin-right:4px}.lg.s{background:var(--sip)}.lg.n{background:#8a6750}.lg.o{background:none;border:2.5px solid var(--acc)}.lg.d{border-radius:50%;background:#ffd98a;box-shadow:inset 0 0 0 1px #2e1c13}.lg.d.l{background:var(--acc);box-shadow:inset 0 0 0 2px #fff,0 0 0 1px #2e1c1366}
+.lg{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--acc);vertical-align:-1px;margin-right:4px}.lg.s{background:var(--sip)}.lg.g{background:var(--mk)}.lg.n{background:#8a6750}.lg.o{background:none;border:2.5px solid var(--acc)}.lg.d{border-radius:50%;background:#ffd98a;box-shadow:inset 0 0 0 1px #2e1c13}.lg.d.l{background:var(--acc);box-shadow:inset 0 0 0 2px #fff,0 0 0 1px #2e1c1366}
 .leg{display:flex;flex-wrap:wrap;gap:4px 14px;margin:8px 2px 4px;font-size:12px;color:var(--mut)}
 .ckph{display:block;width:100%;max-height:340px;object-fit:cover;border-radius:14px;margin-top:10px}
 .phpick{display:grid;place-items:center;cursor:pointer;margin-top:0}.phpick input{position:absolute;opacity:0;width:1px;height:1px}
@@ -107,9 +107,14 @@ nav button[aria-current=page]{color:var(--acc);font-weight:700}
 /* 中国：34 个省级行政区各是一块；省名和省界缩放到能看清时才显示 */
 .cp{fill:#6b4b38;stroke:#6b4b38;stroke-width:.6;stroke-linejoin:round;cursor:pointer}
 #zmap.cnl .cp{stroke:#d9b8a0;stroke-opacity:.6;stroke-width:.8}#zmap.cnl .cp.on{fill:#8a644d;stroke:#fff;stroke-opacity:.95;stroke-width:1.5}
-.cn{pointer-events:none;display:none}.cn text{font:500 11px "Noto Sans SC",system-ui,sans-serif;fill:#ecd8c8;text-anchor:middle;paint-order:stroke;stroke:#2e1c13;stroke-width:2.5px;stroke-linejoin:round}
+/* 按省点亮：g 标记过，s 只在店里喝过，l 买过或打过卡 */
+.cp.g{fill:var(--mk);stroke:var(--mk)}.cp.s{fill:var(--sip);stroke:var(--sip)}.cp.l{fill:var(--acc);stroke:var(--acc)}
+#zmap.cnl .cp.g,#zmap.cnl .cp.s,#zmap.cnl .cp.l{stroke:#fff;stroke-opacity:.85}#zmap.cnl .cp.g.on{fill:var(--mk)}#zmap.cnl .cp.s.on{fill:var(--sip)}#zmap.cnl .cp.l.on{fill:var(--acc)}
+#zmap .cp.pre{fill:#6b4b38}
+#zmap.cnw .zp.zcn:not(.tgt){display:none}.cn .has{fill:#fff;font-weight:700}
+.cn{pointer-events:none;display:none}.cn .pn[data-act]{pointer-events:auto;cursor:pointer}.cn text{font:500 11px "Noto Sans SC",system-ui,sans-serif;fill:#ecd8c8;text-anchor:middle;paint-order:stroke;stroke:#2e1c13;stroke-width:2.5px;stroke-linejoin:round}
 #zmap.cnl .cn{display:block}.cn .nt{display:none}#zmap.cnw .cn text{font-size:9.5px}
-#zmap.cnw .zp.zcn:not(.sel) .cl{display:none}
+
 .zp .d{fill:#f6eee6;stroke:#2e1c13;stroke-width:1.5}
 .zp .d.l{fill:var(--acc);stroke:#fff}.zp .d.w{fill:#f0b03c}
 .zp.sel .d{stroke:#fff;stroke-width:3}
@@ -387,8 +392,8 @@ function vMap(){const seg=`<div class="seg" style="margin-bottom:14px">${[['orig
 const ZV={};
 const ckey=(city,ct)=>ct+'|'+String(city).replace(/（.*?）/g,'').trim();
 function zEnts(kind){const Z=GEO.wz;
-  if(kind==='roaster')return RO.map(r=>{const st=roState(r[0]);return{id:r[0],name:r[1],city:r[2],ct:r[3],p:roPos(r[0]),own:!!roFix(r[0])||r[6][0]==='mine',lit:st.lit,sip:st.sip,want:st.want&&!st.lit}});
-  return SHOPS.filter(x=>shPos(x[0])).map(x=>{const v=S.visits[x[0]]||{};return{id:x[0],name:x[1],city:x[2],ct:x[3],p:shPos(x[0]),own:!!shFix(x[0])||myShop(x[0]),lit:!!v.been,want:!!v.want&&!v.been}})}
+  if(kind==='roaster')return RO.map(r=>{const st=roState(r[0]);return{id:r[0],name:r[1],city:r[2],ct:r[3],p:roPos(r[0]),own:!!roFix(r[0])||r[6][0]==='mine',pv:((S.myro||{})[r[0]]||{}).pv,mk:r[6][0]==='mine'||st.want,lit:st.lit,sip:st.sip,want:st.want&&!st.lit}});
+  return SHOPS.filter(x=>shPos(x[0])).map(x=>{const v=S.visits[x[0]]||{};return{id:x[0],name:x[1],city:x[2],ct:x[3],p:shPos(x[0]),own:!!shFix(x[0])||myShop(x[0]),pv:(v.shop||{}).pv,mk:!!v.shop||!!v.want,lit:!!v.been,want:!!v.want&&!v.been}})}
 // 同一个城市的标记缩小时合成一个，放大到分得开时拆开。名单自带的位置只精确到城市，始终算一组；用户自己标的各算各的。
 // 每个节点只在「屏幕上 ZGAP 像素对应的地图距离」落在 [lo,hi) 时显示
 const ZGAP=20,ZMIN=.013,cName=c=>String(c).replace(/（.*?）/g,'').trim();
@@ -404,27 +409,50 @@ function zClusters(kind){const m={};zEnts(kind).forEach(e=>{if(!e.p)return;const
 // 飞到某一家：同城还有别家时放大到能单独看见它
 const zSolo=(kind,id)=>{const c=zClusters(kind).find(c=>c.items.some(e=>e.id===id));const w=c&&/^中国/.test(c.ct)?20:4;return Math.min(w,c?c.hi*14:w)};
 const geoBox=()=>`<div class="loading"><span>${esc(geoMsg)}</span>${geoBad?'<button class="go" style="width:auto;margin:12px auto 0;padding:0 24px" data-act="georetry">重新加载地图</button>':''}</div>`;
-// 中国按省画：每个省一块闭合轮廓，点第一下放大到中国，再点放大到省
-const cnLayer=cn=>cn&&cn.p&&cn.p.北京.d?Object.entries(cn.p).map(([n,o])=>`<path class="cp${selP===n?' on':''}" d="${o.d}" data-act="zprov" data-v="${n}" vector-effect="non-scaling-stroke"/>`).join(''):'';
-const cnText=cn=>cn&&cn.p&&cn.p.北京.d?`<g class="cn">${Object.entries(cn.p).map(([n,o])=>`<g class="pn" data-x="${o.p[0]}" data-y="${o.p[1]}"><text y="4">${n}</text></g>`).join('')}</g>`:'';
+// 中国按省画、按省点亮：每个省一块闭合轮廓，点第一下放大到中国，再点放大到省
+const cnP=()=>{const p=GEO&&GEO.wz&&GEO.wz.cn&&GEO.wz.cn.p;return p&&p.北京.d?p:null},isCN=ct=>/^(中国|中国大陆|china)$/i.test(String(ct).trim());
+// 查市县表：返回 {p:位置,pv:省}；县和县级市用所属地级市的位置
+function cnCity(city){const P=cnP(),cn=P&&GEO.wz.cn;if(!cn||!cn.cx)return null;const c=cName(city),n=Object.keys(P);
+  const q=n.find(x=>x===c.replace(/省$/,''));if(q&&!cn.ci[c]||q==='海南')return{p:P[q].p,pv:q}; // 只填了省名
+  for(const k of [c,c.replace(/(市|地区|盟)$/,''),c.replace(/[县旗]$/,'')]){let v=cn.ci[k]||cn.cx[k];if(typeof v==='string')v=cn.ci[v];if(v)return v.length>1?{p:v.slice(0,2),pv:n[v[2]]}:{p:P[n[v[0]]].p,pv:n[v[0]]}}
+  return null}
+// 一家店属于哪个省：自己选的 > 按城市查 > 按标记落在哪块里
+const pvHit={};
+function provAt(p){const P=cnP();if(!P||!p)return null;const k=p.join();if(k in pvHit)return pvHit[k];const g=provAt.g=provAt.g||document.createElement('canvas').getContext('2d');
+  return pvHit[k]=Object.keys(P).find(n=>g.isPointInPath(P[n].q=P[n].q||new Path2D(P[n].d),p[0],p[1]))||null}
+const provOf=e=>{const m=/香港|澳门|台湾/.exec(e.ct);if(m)return cnP()?m[0]:null;return isCN(e.ct)&&cnP()?e.pv||(cnCity(e.city)||{}).pv||provAt(e.p):null};
+const pvLv=e=>e.lit?(e.sip?2:3):e.mk?1:0; // 3 买过或打过卡，2 只在店里喝过，1 标记过或想去，0 名单自带、还没动过
+function provMap(kind){const m={};if(cnP())zEnts(kind).forEach(e=>{const v=provOf(e);if(!v)return;const o=m[v]=m[v]||{lv:0,items:[]};o.items.push(e);o.lv=Math.max(o.lv,pvLv(e))});return m}
+const cnLayer=(cn,pm)=>cnP()?Object.entries(cn.p).map(([n,o])=>`<path class="cp${['',' g',' s',' l'][pm[n]?pm[n].lv:0]}${selP===n?' on':''}" d="${o.d}" data-act="zprov" data-v="${n}" vector-effect="non-scaling-stroke"/>`).join(''):'';
+const cnText=(cn,pm)=>cnP()?`<g class="cn">${Object.entries(cn.p).map(([n,o])=>`<g class="pn" data-x="${o.p[0]}" data-y="${o.p[1]}" data-n="${n}" data-act="zprov" data-v="${n}"><text y="4"${pm[n]?' class="has"':''}>${n}${pm[n]?' '+pm[n].items.length:''}</text></g>`).join('')}</g>`:'';
+const cnLeg=kind=>`<div class="leg">${kind==='shop'?'<span><i class="lg"></i>打过卡</span><span><i class="lg g"></i>标记过或想去</span>':'<span><i class="lg"></i>买过豆子</span><span><i class="lg s"></i>只在店里喝过</span><span><i class="lg g"></i>标记过或想买</span>'}<span>数字是这个省有几家</span></div>`;
+// 省份卡片：按城市列出店名
+function provCard(kind,cur){const P=cnP();if(!P)return'';const pm=provMap(kind),ro=kind==='roaster',w=ro?'烘焙商':'咖啡馆';
+  if(!selP){if(!/^中国/.test(cur||''))return'';const L=Object.entries(pm).filter(([,o])=>o.lv).sort((a,b)=>b[1].items.length-a[1].items.length);
+    return cnLeg(kind)+`<div class="card" style="margin:12px 0"><div class="row"><div class="bn">点亮 ${L.length} / 34 个省份</div></div>${L.length?`<div class="chips" style="margin-top:8px">${L.map(([n,o])=>`<button class="chip" data-act="zprov" data-v="${n}">${n} · ${o.items.length} 家</button>`).join('')}</div>`:`<div class="meta">标记一家${w}，它所在的省份就会亮起。</div>`}</div>`}
+  const o=pm[selP]||{items:[]},g={};o.items.forEach(e=>{const c=cName(e.city)||'城市待核实';(g[c]=g[c]||[]).push(e)});
+  const st=e=>e.lit?` · <b style="color:var(--acc)">${ro?(e.sip?'店里喝过':'已点亮'):'已打卡'}</b>`:e.want?' · 想'+(ro?'买':'去'):'';
+  return cnLeg(kind)+`<div class="card" style="margin:12px 0" id="provcard"><div class="row"><div class="bn">${selP}</div><span class="meta">${Object.keys(g).length} 个城市 · ${o.items.length} 家${w}</span></div>
+  ${Object.entries(g).sort((a,b)=>b[1].length-a[1].length).map(([c,l])=>`<div class="cont" style="margin:12px 0 6px">${esc(c)}</div><div class="city" style="margin-top:0">${l.map(e=>`<button class="chip" style="justify-content:flex-start;height:auto;min-height:44px;text-align:left;white-space:normal" data-act="${ro?'ro':'shop'}" data-v="${esc(e.id)}">${esc(e.name)}${st(e)}</button>`).join('')}</div>`).join('')||`<div class="meta" style="margin-top:6px">这里还没有${w}。</div>`}
+  <button class="go" style="margin-top:12px" data-act="myronew"${ro?'':' data-k="shop"'} data-pv="${selP}">＋ 在${selP}标记一家</button></div>`}
 const ctBB=c=>{const Z=GEO&&GEO.wz,o=Z&&(c==='中国'?Z.cn:Z.c[c]);return o&&o.bb};
 // 省名避开标记和城市名：原位放不下就往旁边挪一点（靠海的小地方挪到海上），实在放不下再等放大。看全国时先保证省名，城市名放大后再出来
 const PNEAR=[[0,0],[0,-6],[0,6],[-7,0],[7,0],[0,-11],[0,11],[-7,-8],[7,-8],[-7,8],[7,8],[-14,0],[14,0]],PSEA={天津:[[15,5],[18,9]],上海:[[15,0],[17,5]],香港:[[13,8],[16,12],[14,16],[20,11]],澳门:[[-8,13],[-12,17]],海南:[[0,0],[0,15]],台湾:[[0,0],[17,3],[3,17],[-3,21],[8,-22]]},PORD=['天津','北京','上海','香港','澳门','宁夏','重庆','海南','台湾'];
 function cnNames(svg,st,s,cw,ch){const on=st.w<300,wide=st.w>90;svg.classList.toggle('cnl',on);svg.classList.toggle('cnw',on&&wide);if(!on)return;
   const at=e=>[(e.dataset.x-st.x)/s,(e.dataset.y-st.y)/s],used=[],hw=wide?4.75:5.5,hh=wide?4.5:6;
-  svg.querySelectorAll('.zp:not(.zoff)').forEach(p=>{const[x,y]=at(p);if(x<-90||x>cw+20||y<-20||y>ch+20)return;const l=p.classList,r=wide&&!p.querySelector('.cnt')?6:9,t=p.querySelector('.cl');used.push([x-r,y-r,x+r,y+r]);
-    if(t&&(l.contains('sel')||!(wide&&l.contains('zcn'))&&(svg.classList.contains('lab')||l.contains('ic'))))used.push([x+8,y-8,x+12+[...t.textContent].reduce((n,c)=>n+(c.charCodeAt(0)<0x2000?7:12),0),y+8])});
-  const rk=g=>{const i=PORD.indexOf(g.textContent);return i<0?99:i};
-  [...svg.querySelectorAll('.pn')].sort((a,b)=>rk(a)-rk(b)).forEach(g=>{const[x,y]=at(g),n=g.textContent,w=n.length*hw;if(x<-60||x>cw+60||y<-40||y>ch+40){g.classList.add('nt');return}
+  svg.querySelectorAll('.zp:not(.zoff)').forEach(p=>{const[x,y]=at(p);const l=p.classList;if(x<-90||x>cw+20||y<-20||y>ch+20||wide&&l.contains('zcn'))return;const r=wide&&!p.querySelector('.cnt')?6:9,t=p.querySelector('.cl');used.push([x-r,y-r,x+r,y+r]);
+    if(t&&(l.contains('sel')||(svg.classList.contains('lab')||l.contains('ic'))))used.push([x+8,y-8,x+12+[...t.textContent].reduce((n,c)=>n+(c.charCodeAt(0)<0x2000?7:12),0),y+8])});
+  const tw=t=>[...t].reduce((n,c)=>n+(c.charCodeAt(0)<0x2000?.6:1),0),rk=g=>{const i=PORD.indexOf(g.dataset.n);return i<0?99:i};
+  [...svg.querySelectorAll('.pn')].sort((a,b)=>rk(a)-rk(b)).forEach(g=>{const[x,y]=at(g),n=g.dataset.n,w=tw(g.textContent)*hw;if(x<-60||x>cw+60||y<-40||y>ch+40){g.classList.add('nt');return}
     const q=(wide?[...(PSEA[n]||[]),...PNEAR]:PNEAR.slice(0,1)).find(([a,b])=>(x+a+w<cw-2||x>cw)&&!used.some(u=>x+a-w<u[2]&&x+a+w>u[0]&&y+b-hh<u[3]&&y+b+hh>u[1]));
     g.classList.toggle('nt',!q);if(!q)return;used.push([x+q[0]-w,y+q[1]-hh,x+q[0]+w,y+q[1]+hh]);g.setAttribute('transform',`translate(${+g.dataset.x+q[0]*s} ${+g.dataset.y+q[1]*s}) scale(${s})`)})}
 function zmap(kind,curC){
-  const Z=GEO.wz,cs=zClusters(kind),has=new Set(cs.map(c=>c.ct)),vb=ZV[kind];
+  const Z=GEO.wz,pm=provMap(kind),cs=zClusters(kind),has=new Set(cs.map(c=>c.ct)),vb=ZV[kind];
   const countries=Object.entries(Z.c).filter(([n])=>has.has(n)).map(([n,o])=>`<path class="zc ${curC===n?'on':''}" d="${o.d}" data-act="zc" data-v="${esc(n)}" vector-effect="non-scaling-stroke"/>`).join('');
   const selId=kind==='roaster'?selRo:selS,isSel=c=>selCity===c.k||selId!=null&&c.items.some(e=>e.id===selId);
   const pins=cs.sort((a,b)=>(a.lit+a.want*.5+(isSel(a)?3:0))-(b.lit+b.want*.5+(isSel(b)?3:0))).map(c=>{const n=c.items.length;
     return`<g class="zp ${isSel(c)?'sel':''} ${curC===c.ct?'ic':''} ${/^中国/.test(c.ct)?'zcn':''}"${c.lo||c.hi<Infinity?` data-lo="${c.lo}" data-hi="${c.hi}"`:''} data-x="${c.x}" data-y="${c.y}" data-act="zcity" data-v="${esc(c.k)}" transform="translate(${c.x} ${c.y}) scale(.3)"><circle r="16" fill="transparent"/><circle class="d ${c.lit?(c.sip?'l s':'l'):c.want?'w':''}" r="${n>1?8:5.5}"/>${n>1?`<text class="cnt" y="3.2">${n}</text>`:''}<text class="cl" x="${n>1?12:9}" y="4">${esc(c.label)}${n>1?' · '+n:''}</text></g>`}).join('');
-  return `<div class="zwrap"><svg id="zmap" class="${isPlacing(kind)?'placing':''}" data-kind="${kind}" ${vb?`viewBox="${vb.x} ${vb.y} ${vb.w} ${vb.h}"`:''} preserveAspectRatio="xMidYMid meet" aria-label="可缩放世界地图"><path class="zl" d="${Z.land}"/>${countries}${cnLayer(Z.cn)}${cnText(Z.cn)}${pins}</svg>
+  return `<div class="zwrap"><svg id="zmap" class="${isPlacing(kind)?'placing':''}" data-kind="${kind}" ${vb?`viewBox="${vb.x} ${vb.y} ${vb.w} ${vb.h}"`:''} preserveAspectRatio="xMidYMid meet" aria-label="可缩放世界地图"><path class="zl" d="${Z.land}"/>${countries}${cnLayer(Z.cn,pm)}${cnText(Z.cn,pm)}${pins}</svg>
   <div class="zbtn"><button data-act="zin" aria-label="放大">+</button><button data-act="zout" aria-label="缩小">−</button></div>
   <div class="zbtn l"><button class="t" data-act="zhome">全球</button>${Z.cn?'<button class="t" data-act="zc" data-v="中国">中国</button>':''}</div>
   <div class="zhint">${isPlacing(kind)?'先拖动缩放到位置，再点一下放标记':'拖动平移 · 双指或滚轮缩放 · 点国家放大'}</div></div>`;
@@ -500,7 +528,7 @@ function vRoasters(){
   const sel=selRo&&roById(selRo),st=sel?roState(selRo):null,bs=sel?roBeans(selRo):[];
   return `${placeBar()}<div class="row" style="margin-bottom:10px;gap:18px"><div class="mstat"><b class="num">${lit.length}</b><span class="meta">/ ${RO.length} 家已点亮</span></div><div class="meta">${cn} 个国家/地区 · 想买 ${RO.filter(r=>roState(r[0]).want).length}</div></div>
   ${map}
-  ${!sel?cityCard('roaster'):''}
+  ${!sel&&!selP?cityCard('roaster'):''}
   ${sel?`<div class="card" style="margin:12px 0">${sel[8]<=50?`<span class="pill p-best num">Roastful 2024 · No.${sel[8]}</span>`:sel[8]===100?'<span class="pill p-best">Roastful 2024 · Top 100</span>':''}<div class="bn" style="font-size:19px;margin-top:6px">${esc(sel[1])}</div><div class="meta">${esc(sel[2])} · ${esc(sel[3])}</div>
     <div class="chips" style="margin-top:8px">${sel[6].map(k=>`<span class="pill p-best">${esc(SRC[k]||k)}</span>`).join('')}${(()=>{const n=String(sel[7]||'').replace(/^Roastful[^；]*；?/,'');return n?`<span class="pill p-rest">${esc(n)}</span>`:''})()}</div>
     <div class="last">${bs.length?'你买过 '+bs.length+' 包：'+bs.map(b=>esc(b.name)).join('、'):'还没买过这家的豆子。入库时选这家，就会自动点亮。'}${st.cp?'<br>在咖啡馆喝过 '+st.cp+' 次：'+[...new Set(cups().filter(k=>k.roasterId===selRo).map(k=>k.cafe))].map(esc).join('、'):''}${st.visited?'<br>已于 '+fmtD(st.at)+' 到店打卡':''}</div>
@@ -508,6 +536,7 @@ function vRoasters(){
     <button class="go" style="margin:0" data-act="rovisit" data-v="${esc(sel[0])}">${st.visited?(pend==='unro'+sel[0]?'再点一次取消':'取消到店打卡'):'到店打卡'}</button></div>
     <button class="save" style="margin-top:8px;min-height:46px" data-act="newbeanro" data-v="${esc(sel[0])}">用这家新豆入库</button>
     ${sel[6][0]==='mine'?`<button class="sec" style="margin-top:8px" data-act="myroedit" data-v="${esc(sel[0])}">修改名称、城市、备注</button><div class="g2" style="margin-top:8px"><button class="sec" style="margin:0" data-act="myromove" data-v="${esc(sel[0])}">修改位置</button><button class="sec danger" style="margin:0" data-act="myrodel" data-v="${esc(sel[0])}">${pend==='myro'+sel[0]?'再点一次删除':'删除这个标记'}</button></div>`:`<div class="g2" style="margin-top:8px"><button class="sec" style="margin:0" data-act="posfix" data-v="${esc(sel[0])}">${roPos(sel[0])?'修改位置':'标上位置'}</button>${roFix(sel[0])?`<button class="sec" style="margin:0" data-act="posreset" data-v="${esc(sel[0])}">恢复原来的位置</button>`:''}</div>`}</div>`:''}
+  ${GEO?provCard('roaster',roC):''}
   <div class="seg" style="grid-template-columns:repeat(4,1fr);margin:14px 0 8px">${[['all','全部'],['want','想买'],['lit','已点亮'],['todo','未点亮']].map(([k,l])=>`<button data-act="rof" data-v="${k}" aria-pressed="${roF===k}">${l}</button>`).join('')}</div>
   <label class="fld"><span>搜索烘焙商、城市或国家</span><input id="ro-q" class="s" value="${esc(roQ)}" placeholder="如 Oslo、东京、La Cabra" autocomplete="off"></label>
   <button class="go" style="margin-top:8px" data-act="myronew">＋ 名单里没有？自己标记一家</button>
@@ -528,7 +557,7 @@ function vShops(){
   const sel=selS&&shopById(selS),sv=sel?(V[selS]||{}):null;
   return `${placeBar()}<div class="row" style="margin-bottom:10px;gap:18px"><div class="mstat"><b class="num">${been.length}</b><span class="meta">/ ${SHOPS.length} 家已打卡</span></div><div class="meta">想去 ${want.length} · 走过 ${cn} 个国家</div></div>
   ${map}
-  ${!sel?cityCard('shop'):''}
+  ${!sel&&!selP?cityCard('shop'):''}
   ${sel?`<div class="card" style="margin:12px 0"><div class="row">${myShop(sel[0])?'<span class="pill p-best">你补充的</span>':`<span class="pill p-best num">No.${sel[0]}</span><span class="meta">世界百佳咖啡馆 2026</span>`}</div>
     <div class="bn" style="margin-top:6px;font-size:19px">${esc(sel[1])}</div><div class="meta">${esc(sel[2]||'城市待核实')} · ${esc(sel[3])}</div>
     ${sv.been?`<div class="last">${sv.at?'首次打卡 '+fmtD(sv.at):'已打卡'}${timesOf(selS)>1?' · 一共 '+timesOf(selS)+' 次':''}</div>`:''}
@@ -538,6 +567,7 @@ function vShops(){
     <div class="g2" style="margin-top:8px"><button class="go" style="margin:0" data-act="want" data-v="${esc(sel[0])}">${sv.want?'取消想去':'想去'}</button>
     ${sv.been?`<button class="sec danger" style="margin:0" data-act="unvisit" data-v="${esc(sel[0])}">${pend==='unv'+sel[0]?'再点一次，连同记录删除':'取消打卡'}</button>`:''}</div>
     ${myShop(sel[0])?`<button class="sec" style="margin-top:8px" data-act="myroedit" data-k="shop" data-v="${esc(sel[0])}">修改名称、城市、备注</button><div class="g2" style="margin-top:8px"><button class="sec" style="margin:0" data-act="myromove" data-k="shop" data-v="${esc(sel[0])}">修改位置</button><button class="sec danger" style="margin:0" data-act="myrodel" data-k="shop" data-v="${esc(sel[0])}">${pend==='myro'+sel[0]?'再点一次，连同打卡删除':'删除这家店'}</button></div>`:`<div class="g2" style="margin-top:8px"><button class="sec" style="margin:0" data-act="posfix" data-k="shop" data-v="${esc(sel[0])}">${shPos(sel[0])?'修改位置':'标上位置'}</button>${shFix(sel[0])?`<button class="sec" style="margin:0" data-act="posreset" data-k="shop" data-v="${esc(sel[0])}">恢复原来的位置</button>`:''}</div>`}</div>`:''}
+  ${GEO?provCard('shop',shopC):''}
   <div class="seg" style="grid-template-columns:repeat(4,1fr);margin:14px 0 8px">${[['all','全部'],['want','想去'],['been','已打卡'],['todo','未去过']].map(([k,l])=>`<button data-act="sf" data-v="${k}" aria-pressed="${shopF===k}">${l}</button>`).join('')}</div>
   <label class="fld"><span>搜索店名、城市或国家</span><input id="s-q" class="s" value="${esc(shopQ)}" placeholder="如 Oslo、东京、秘鲁" autocomplete="off"></label>
   <button class="go" style="margin-top:8px" data-act="myronew" data-k="shop">＋ 名单里没有？自己补充一家</button>
@@ -618,16 +648,16 @@ const litKeys=()=>new Set(lits().flatMap(b=>[...orx(b).flatMap(o=>o.r?[o.c,o.c+'
 function litDiff(before,b){const m=new Map();orx(b).forEach(({c,r})=>{if(!C.some(x=>x[0]===c))return;const nc=!before.has(c),nr=r&&!before.has(c+'|'+r)&&(REG[c]||[]).some(x=>x[0]===r);if(!nc&&!nr)return;
   const e=m.get(c)||{c,nc,rs:[],fs:[]};if(nr&&!e.rs.includes(r))e.rs.push(r);m.set(c,e)});
   farmsIn(b).forEach(([c,n])=>{if(before.has('庄园|'+c+'|'+n))return;const e=m.get(c)||{c,nc:false,rs:[],fs:[]};e.fs.push(n);m.set(c,e)});return[...m.values()]}
-const litMark=(cls,v)=>[...document.querySelectorAll('#zmap .zc.o,#zmap .zreg,#zmap .zout,#zmap .zp')].filter(e=>e.dataset.v===v).forEach(e=>e.classList.add(cls));
+const litMark=(cls,v)=>[...document.querySelectorAll('#zmap .zc.o,#zmap .cp,#zmap .zreg,#zmap .zout,#zmap .zp')].filter(e=>e.dataset.v===v).forEach(e=>e.classList.add(cls));
 function litCap(kind,name){const w=$('.zwrap');if(!w)return;w.querySelector('.litcap')?.remove();const d=document.createElement('div');d.className='litcap';d.setAttribute('role','status');d.innerHTML=`<span>${kind}</span><b>${esc(name)}</b>`;w.appendChild(d)}
 function litEnd(){const me=LA;if(!me)return;LA=null;cancelAnimationFrame(me.raf);clearTimeout(me.t);
   document.querySelectorAll('#zmap .pre').forEach(e=>e.classList.remove('pre'));document.querySelectorAll('.litfx').forEach(e=>e.remove());$('#zmap')?.classList.remove('litting');
   const cap=$('.litcap');if(cap)setTimeout(()=>cap.remove(),1200);if(me.stale)setTimeout(()=>{if(!LA)render()},1300)}
 function litIgnite(me,v,p,ms=950,rings=3){const svg=$('#zmap'),NS='http://www.w3.org/2000/svg',mk=(t,a)=>{const e=document.createElementNS(NS,t);Object.entries(a).forEach(([k,x])=>e.setAttribute(k,x));return e};
-  const path=[...svg.querySelectorAll('path.zc.o,path.zreg')].find(e=>e.dataset.v===v),pins=[...svg.querySelectorAll('.zp')].filter(e=>e.dataset.v===v),pin=pins[0];
+  const path=[...svg.querySelectorAll('path.zc.o,path.zreg,path.cp')].find(e=>e.dataset.v===v),pins=[...svg.querySelectorAll('.zp')].filter(e=>e.dataset.v===v),pin=pins[0];
   svg.querySelectorAll('.tgt').forEach(e=>e.classList.remove('tgt'));if(pin){pins.forEach(e=>{e.classList.remove('pre');e.classList.add('tgt')});Array.from({length:rings},(_,i)=>i).forEach(i=>{const c=mk('circle',{r:9,class:'litfx litring'});c.style.animationDelay=i*.22+'s';pin.insertBefore(c,pin.firstChild)})}
   let circ=null,cl=null,rad=0;
-  if(path){svg.style.setProperty('--lf',path.classList.contains('s')?'var(--sip)':'var(--acc)');const b=path.getBBox();rad=Math.max(...[[b.x,b.y],[b.x+b.width,b.y],[b.x,b.y+b.height],[b.x+b.width,b.y+b.height]].map(q=>Math.hypot(q[0]-p[0],q[1]-p[1])))*1.02;
+  if(path){svg.style.setProperty('--lf',path.classList.contains('s')?'var(--sip)':path.classList.contains('g')?'var(--mk)':'var(--acc)');const b=path.getBBox();rad=Math.max(...[[b.x,b.y],[b.x+b.width,b.y],[b.x,b.y+b.height],[b.x+b.width,b.y+b.height]].map(q=>Math.hypot(q[0]-p[0],q[1]-p[1])))*1.02;
     const cp=mk('clipPath',{id:'litclip',class:'litfx'});circ=mk('circle',{cx:p[0],cy:p[1],r:0});cp.appendChild(circ);svg.appendChild(cp);
     cl=mk('path',{d:path.getAttribute('d'),class:'litfx litfill','clip-path':'url(#litclip)','vector-effect':'non-scaling-stroke'});path.after(cl)}
   return new Promise(ok=>{const t0=performance.now(),step=now=>{const k=Math.max(0,Math.min(1,(now-t0)/ms));if(circ)circ.setAttribute('r',rad*(1-Math.pow(1-k,2.2)));
@@ -635,16 +665,17 @@ function litIgnite(me,v,p,ms=950,rings=3){const svg=$('#zmap'),NS='http://www.w3
     if(path)path.classList.remove('pre');svg.querySelectorAll('.zout.pre').forEach(e=>e.dataset.v===v&&e.classList.remove('pre'));if(cl)cl.classList.add('out');ok()};me.raf=requestAnimationFrame(step)})}
 // 步骤有两种：{pin:'shop'|'roaster',id,cap,name,small} 点亮一个标记；{c,nc,rs} 点亮国家和产区
 const pinCity=s=>{const x=s.pin==='shop'?shopById(s.id):roById(s.id);return x?{k:ckey(x[2],x[3]),ct:x[3]}:null};
-function litView(mode,c,pin){tab='map';mapMode=mode;mapC=c||null;placing=null;selR=selF=shopC=selS=roC=selRo=selCity=zPend=null;
-  if(pin){const ci=pinCity(pin);selCity=ci.k;if(mode==='shop'){selS=pin.id;shopC=ci.ct}else{selRo=pin.id;roC=ci.ct}}}
+function litView(mode,c,pin){tab='map';mapMode=mode;mapC=c||null;placing=null;selP=null;selR=selF=shopC=selS=roC=selRo=selCity=zPend=null;
+  if(pin){const ci=pinCity(pin);selCity=ci.k;if(mode==='shop'){selS=pin.id;shopC=ci.ct}else{selRo=pin.id;roC=ci.ct}const e=GEO&&GEO.wz&&zEnts(mode).find(x=>x.id===pin.id);selP=e&&provOf(e)||null;if(selP&&e.p)zPend={bb:cnP()[selP].bb,pad:.15}}}
 async function litPlay(steps){
   litEnd();const me=LA={raf:0,t:0,stale:false},live=()=>LA===me,q=steps.reduce((n,x)=>n+(x.pin?1:(x.nc?1:0)+x.rs.length+x.fs.length),0)>2?.6:1, // 一次点亮很多时放快一点
     wait=ms=>new Promise(ok=>me.t=setTimeout(ok,ms*q));
-  const show=(mode,c,pin)=>{litView(mode,c,pin);ZV[c?'cty:'+c:mode]=null;render();$('#main').scrollTop=0;const z=$('#zmap');z.classList.add('litting');return z};
+  const show=(mode,c,pin)=>{litView(mode,c,pin);ZV[c?'cty:'+c:mode]=null;zPend=null;render();$('#main').scrollTop=0;const z=$('#zmap');z.classList.add('litting');return z};
   for(const[i,s] of steps.entries()){
-    if(s.pin){const svg=show(s.pin,null,s),r0=svg.getBoundingClientRect(),T=ZGAP*zHome(s.pin,r0.width,r0.height).w/30/r0.width,mine=zClusters(s.pin).filter(c=>c.items.some(e=>e.id===s.id)),cl=mine.find(c=>c.lo<=T&&T<c.hi)||mine[mine.length-1],pt=[cl.x,cl.y];
+    if(s.pin){const svg=show(s.pin,null,s),r0=svg.getBoundingClientRect(),T=ZGAP*zHome(s.pin,r0.width,r0.height).w/30/r0.width,mine=zClusters(s.pin).filter(c=>c.items.some(e=>e.id===s.id)),cl=mine.find(c=>c.lo<=T&&T<c.hi)||mine[mine.length-1],pt=[cl.x,cl.y],me0=zEnts(s.pin).find(e=>e.id===s.id),pv=provOf(me0),pvNew=pv&&!s.small&&!zEnts(s.pin).some(e=>e.id!==s.id&&provOf(e)===pv&&pvLv(e)>=pvLv(me0)),PV=pv&&cnP()[pv];if(pvNew)litMark('pre',pv);
       if(!s.small)mine.filter(c=>!c.items.some(e=>e.lit&&e.id!==s.id)).forEach(c=>litMark('pre',c.k));
-      await wait(s.small?150:350);if(!live())return;await svg._fly([...pt,...pt],0,30,(s.small?500:800)*q);if(!live())return;
+      await wait(s.small?150:350);if(!live())return;if(PV){await svg._fly(PV.bb,.15,60,(s.small?500:800)*q);if(!live())return;if(pvNew){litCap('点亮省份',pv);await litIgnite(me,pv,pt,950*q);if(!live())return;await wait(500);if(!live())return}}
+      else await svg._fly([...pt,...pt],0,30,(s.small?500:800)*q);if(!live())return;
       litCap(s.cap,s.name);await litIgnite(me,cl.k,pt,(s.small?450:950)*q,s.small?1:3);if(!live())return;await wait(s.small?450:650);if(!live())return;continue}
     if(s.nc){const svg=show('origin',null),o=GEO.wz.o[s.c];steps.slice(i).forEach(x=>x.nc&&litMark('pre',x.c));
       await wait(350);if(!live())return;await svg._fly(o.bb,.45,7,800*q);if(!live())return;
@@ -674,38 +705,52 @@ function ctNames(){return[...new Set(RO0.map(r=>r[3]).concat(SHOPS.map(x=>x[3]),
 // 城市位置：先查名单自带的店，再查国内城市表，最后才参考自己标过的
 function cityPos(city,ct){if(!GEO)return null;const k=ckey(city,ct),c=cName(city),es=zEnts('roaster').concat(zEnts('shop')).filter(e=>e.p),same=l=>(l.find(e=>ckey(e.city,e.ct)===k)||l.find(e=>nrm(cName(e.city))===nrm(c)&&(!ct||nrm(e.ct)===nrm(ct)))||{}).p;
   const ci=GEO.wz.cn&&nrm(ct)==='中国'&&GEO.wz.cn.ci;return same(es.filter(e=>!e.own))||ci&&(ci[c]||ci[c.replace(/(市|地区|盟)$/,'')])||same(es)||null}
-function sMyRo(){const m=MR,cp=m.city.trim()&&m.ct.trim()?cityPos(m.city.trim(),m.ct.trim()):null;
+// 中国的店：填了城市自动认省，认不出就让用户选
+const mrPv=()=>MR&&isCN(MR.ct)&&cnP()?MR.pv||(cnCity(MR.city)||{}).pv||'':'';
+function pvField(){if(!isCN(MR.ct)||!cnP())return'';const v=mrPv();return`<label class="fld"><span>省份${v&&!MR.pv?'（按城市自动认的，可以改）':v?'':'（没认出来，请选一个）'}</span><select id="m-pvs" class="s">${v?'':'<option value="">选择省份</option>'}${Object.keys(cnP()).filter(n=>!/香港|澳门|台湾/.test(n)).sort((a,b)=>a.localeCompare(b,'zh')).map(n=>`<option${n===v?' selected':''}>${n}</option>`).join('')}</select></label>`}
+// 不用自己点位置时，标记放在哪：城市的位置；省份和城市对不上，或城市认不出时，放在省的中间
+function mrPos(){const c=MR.city.trim(),ct=MR.ct.trim();if(!c||!ct)return null;const v=mrPv();if(!v)return cityPos(c,ct);const h=cnCity(c);return h&&h.pv===v?cityPos(c,'中国')||h.p:cnP()[v].p}
+const mrRe=()=>{const g=$('#m-go'),f=$('#m-pv');if(g)g.innerHTML=myroBtns(mrPos());if(f)f.innerHTML=pvField()};
+function sMyRo(){const m=MR,cp=mrPos();
   openSheet(`<div class="phead"><h3>${m.id?(m.kind==='shop'?'修改咖啡馆':'修改烘焙商'):m.kind==='shop'?'补充一家咖啡馆':'标记一家烘焙商'}</h3><button class="x" data-act="myroclose" aria-label="关闭">×</button></div>
   <div class="hint" style="margin-top:0">${m.id?'改完点保存，打卡和买过的豆子都会保留。':m.kind==='shop'?'名单里没有的店，标在地图上，之后打卡能直接选它。':'名单里没有的烘焙商，标在地图上，之后入库时也能直接选它。'}</div>
   <div class="list" style="margin-top:10px"><label class="fld"><span>${m.kind==='shop'?'咖啡馆':'烘焙商'}名称 *</span><input id="m-name" class="s" data-m="name" value="${esc(m.name)}" placeholder="${m.kind==='shop'?'如：街角那家手冲店':'如：Coffee Collective'}" autocomplete="off"></label>
   <label class="fld"><span>城市 *</span><input id="m-city" class="s" data-m="city" value="${esc(m.city)}" placeholder="如：哥本哈根" autocomplete="off"></label>
   <label class="fld"><span>国家 / 地区 *</span><input id="m-ct" class="s" data-m="ct" value="${esc(m.ct)}" list="m-cts" placeholder="如：丹麦" autocomplete="off"></label>
   <datalist id="m-cts">${ctNames().map(n=>`<option value="${esc(n)}">`).join('')}</datalist>
+  <div id="m-pv">${pvField()}</div>
   <label class="fld"><span>备注（选填）</span><input id="m-note" class="s" data-m="note" value="${esc(m.note)}" placeholder="如：朋友推荐、去过的店"></label></div>
   <div id="m-go">${myroBtns(cp)}</div>
   ${m.back==='bean'?`<button class="sec" data-act="myroback">返回${B&&B.check?'打卡':'入库'}</button>`:''}`)}
-function myroBtns(cp){const m=MR,city=esc(m.city.trim());
-  if(m.id){const mv=m.city.trim()!==m.was.city||m.ct.trim()!==m.was.ct,keep=c=>`<button class="${c}" data-act="myrosave">${mv?'保存，标记留在原处':'保存'}</button>`;
+function myroBtns(cp){const m=MR,v=mrPv(),city=esc(v&&!m.city.includes(v)?v+' · '+m.city.trim():m.city.trim());
+  if(m.id){const mv=m.city.trim()!==m.was.city||m.ct.trim()!==m.was.ct||v!==m.was.pv,keep=c=>`<button class="${c}" data-act="myrosave">${mv?'保存，标记留在原处':'保存'}</button>`;
     return(mv?(cp?`<button class="save" data-act="myrocity">保存，标记移到「${city}」</button>`:''):keep('save'))+`<button class="${mv&&!cp?'save':'sec'}" data-act="myroplace">保存，再到地图上点位置</button>`+(mv?keep('sec'):'')}
-  return`${cp?`<button class="save" data-act="myrocity">直接用「${esc(m.city.trim())}」的位置保存</button>`:''}<button class="${cp?'sec':'save'}" data-act="myroplace">${cp?'自己在地图上点位置':'下一步：在地图上点位置'}</button>`}
-const mrObj=()=>({kind:MR.kind,id:MR.id,name:MR.name.trim(),city:MR.city.trim(),ct:MR.ct.trim(),note:MR.note.trim(),back:MR.back});
+  return`${cp?`<button class="save" data-act="myrocity">${v?'保存到「'+city+'」':'直接用「'+city+'」的位置保存'}</button>`:''}<button class="${cp?'sec':'save'}" data-act="myroplace">${cp?'自己在地图上点位置':'下一步：在地图上点位置'}</button>`}
+// 国家和城市的写法统一一下：China → 中国，香港 → 中国香港，杭州市 → 杭州
+const mrObj=()=>({kind:MR.kind,id:MR.id,name:MR.name.trim(),pv:mrPv(),...(isCN(MR.ct)?{city:MR.city.trim().replace(/市$/,x=>cnCity(MR.city)?'':x),ct:'中国'}:{city:MR.city.trim(),ct:MR.ct.trim().replace(/^(中国·)?(香港|澳门|台湾)$/,'中国$2')}),note:MR.note.trim(),back:MR.back});
 function myroOk(){const m=MR;if(!m.name.trim()||!m.city.trim()||!m.ct.trim()){toast('请填名称、城市和国家');return false}return true}
 function startPlace(o){const keepB=B;placing=o;selP=null;closeSheet();o.B=keepB;tab='map';mapMode=o.kind||'roaster';mapC=selRo=selS=selCity=roC=shopC=null;
   const bb=ctBB(o.ct),cp=o.p||cityPos(o.city,o.ct),cn=o.ct==='中国';zPend=cp?{pt:cp,w:o.id!=null&&o.p?(cn?20:6):cn?30:bb?Math.max(6,(bb[2]-bb[0])*1.4):12}:bb?{bb,pad:cn?.02:.12}:{home:1};render();$('#main').scrollTop=0}
 // 豆子和打卡里手写了名字、但还没标到地图上的烘焙商
 const srcs=()=>S.beans.concat(Object.values(S.visits||{}).flatMap(v=>v.checks||[])),unRo=()=>[...new Map(srcs().filter(b=>!b.roasterId&&b.roaster&&b.roaster!=='未填烘焙商').map(b=>[nrm(b.roaster),b.roaster])).values()];
 // 保存自己加的烘焙商 / 咖啡馆，返回 id；改名时，记着旧名字的豆子和打卡一起改；新标的会认领之前手写了同名的豆子
-function putOwn(o,p){const id=o.id||'my_'+uid(),d={name:o.name,city:o.city,ct:o.ct,note:o.note||'',p};
+function putOwn(o,p){const id=o.id||'my_'+uid(),d={name:o.name,city:o.city,ct:o.ct,note:o.note||'',p,...(o.pv?{pv:o.pv}:{})};
   if(o.kind==='shop')S.visits[id]={...S.visits[id],shop:d};
   else{const old=S.myro[id]||{};srcs().forEach(b=>{if(b.roasterId===id){if(b.roaster===old.name)b.roaster=o.name}else if(!o.id&&!b.roasterId&&nrm(b.roaster)===nrm(o.name))b.roasterId=id});
     S.myro[id]={...old,...d,at:old.at||Date.now()}}
   return id}
 function setFix(shop,id,p){const O=shop?S.visits:S.rv,o={...O[id]};if(p)o.p=p;else delete o.p;O[id]=o}
 // 改完位置后选中这一家，放大到能单独看见它
+// 选中一家中国的店时：同省一起看；同城标记挨得很近时才放大到能分开
+function provView(kind,id,p){const e=zEnts(kind).find(x=>x.id===id),v=e&&provOf(e);selP=v||null;if(!p)return;const w=zSolo(kind,id);zPend=v&&w>=20?{bb:cnP()[v].bb,pad:.15}:{pt:p,w}}
 function showPlace(shop,id,ct,city,p,msg){placing=null;syncRO();store();const kind=shop?'shop':'roaster';tab='map';mapMode=kind;mapC=selRo=selS=roC=shopC=null;
-  if(shop){selS=id;shopC=ct}else{selRo=id;roC=ct}selCity=ckey(city,ct);if(p)zPend={pt:p,w:zSolo(kind,id)};render();toast(msg)}
+  if(shop){selS=id;shopC=ct}else{selRo=id;roC=ct}selCity=ckey(city,ct);provView(kind,id,p);render();toast(msg)}
 function placeAt(x,y){const o=placing;if(!o)return;const shop=o.kind==='shop',p=[+x.toFixed(3),+y.toFixed(3)];let id=o.id;
+  const was=provMap(o.kind||'roaster');if(!o.auto&&!o.fix&&isCN(o.ct)){const v=provAt(p);if(v&&!/香港|澳门|台湾/.test(v))o.pv=v}
   if(o.fix)setFix(shop,id,p);else id=putOwn(o,p);
+  syncRO();
+  const nv=o.id==null&&o.back!=='bean'?provOf(zEnts(o.kind||'roaster').find(e=>e.id===id)||{ct:''}):null;
+  if(nv&&!(was[nv]&&was[nv].lv)){placing=null;syncRO();store();if(litGo([{pin:o.kind||'roaster',id,cap:'已标记',name:o.name}]))return}
   showPlace(shop,id,o.ct,o.city,p,(o.id!=null?'位置已更新：':shop?'已补充：':'已标记：')+o.name);
   if(o.back==='bean'&&o.B){B=o.B;if(shop)B.shop=id;else{B.roasterId=id;B.roaster=o.name}sNewBean()}}
 
@@ -1090,30 +1135,30 @@ document.addEventListener('click',e=>{
       const steps=[...litRo(B.roasterId),...litDiff(litKeys(),B)],newRo=B.roasterId&&!roState(B.roasterId).lit?B.roaster:'';S.beans.push({id:uid(),at:Date.now(),name:B.name.trim(),roaster:B.roaster.trim()||'未填烘焙商',roasterId:B.roasterId||null,origins:B.origins.slice(),farm:(B.farm||'').trim(),process:(B.process||'').trim()||'未注明',roast:B.roast,weight:+B.weight,left:+B.weight,roastDate:B.roastDate||ymd(day0()),price:+B.price||0,...pf});
       const wasMap=tab==='map';store();closeSheet();if(!litGo(steps)){tab=wasMap?'map':'beans';render()}const okT=pf.past?'补录成功':'入库成功';toast(newRo?okT+' · 点亮烘焙商：'+newRo:nc.length?okT+' · 点亮新国家：'+[...new Set(nc)].join('、'):nr.length?okT+' · 点亮新产区：'+nr.join('、'):okT);break}
     case 'mode':placing=null;selP=null;mapMode=v;mapC=null;selR=selF=null;shopC=null;selS=null;roC=null;selRo=null;selCity=null;render();$('#main').scrollTop=0;break;
-    case 'shop':{const k=sid(v),sh=shopById(k),p=shPos(k);selS=k;if(sh&&p){shopC=sh[3];selCity=ckey(sh[2],sh[3]);zPend={pt:p,w:zSolo('shop',k)}}render();$('#main').scrollTop=0;break}
+    case 'shop':{const k=sid(v),sh=shopById(k),p=shPos(k);selS=k;selP=null;if(sh&&p){shopC=sh[3];selCity=ckey(sh[2],sh[3]);provView('shop',k,p)}render();$('#main').scrollTop=0;break}
     case 'bro':{const r=roById(v);B.roasterId=v;B.roaster=r[1];const sc=$('.panel').scrollTop;sNewBean();$('.panel').scrollTop=sc;break}
     case 'brodel':{B.roasterId=null;const sc=$('.panel').scrollTop;sNewBean();$('.panel').scrollTop=sc;break}
-    case 'ro':{const r=roById(v),p=roPos(v);selRo=v;roC=r[3];selCity=ckey(r[2],r[3]);if(p)zPend={pt:p,w:zSolo('roaster',v)};render();$('#main').scrollTop=0;break}
-    case 'roback':roC=null;selRo=null;selCity=selP=null;zPend={home:1};render();break;
+    case 'ro':{const r=roById(v),p=roPos(v);selRo=v;roC=r[3];selCity=ckey(r[2],r[3]);provView('roaster',v,p);render();$('#main').scrollTop=0;break}
+    case 'roback':selP=null;roC=null;selRo=null;selCity=selP=null;zPend={home:1};render();break;
     case 'zc':{if(Date.now()-zDrag<350)break;const bb=ctBB(v);if(mapMode==='roaster'){roC=v;selRo=null}else{shopC=v;selS=null}selCity=null;selP=null;if(bb)zPend={bb,pad:v==='中国'?.02:.12};render();break}
     case 'zprov':{if(Date.now()-zDrag<350)break;const sp=mapMode==='shop',L=sp?SHOPS:RO,ct=L.some(r=>r[3]==='中国'+v)?'中国'+v:'中国',cur=sp?shopC:roC,far=!/^中国/.test(cur||'')||ZV[mapMode]&&ZV[mapMode].w>300;if(sp){shopC=far?'中国':ct;selS=null}else{roC=far?'中国':ct;selRo=null}selCity=null;selP=far?null:v;zPend=far?{bb:ctBB('中国'),pad:.02}:{bb:GEO.wz.cn.p[v].bb,pad:.15};render();break}
-    case 'zcity':{if(Date.now()-zDrag<350)break;const c=zClusters(mapMode).find(x=>x.k===v);if(!c)break;selCity=v;if(mapMode==='roaster'){roC=c.ct;selRo=c.items.length===1?c.items[0].id:null}else{shopC=c.ct;selS=c.items.length===1?c.items[0].id:null}zPend={pt:[c.x,c.y],w:4};render();break}
+    case 'zcity':{if(Date.now()-zDrag<350)break;const c=zClusters(mapMode).find(x=>x.k===v);if(!c)break;selCity=v;if(mapMode==='roaster'){roC=c.ct;selRo=c.items.length===1?c.items[0].id:null}else{shopC=c.ct;selS=c.items.length===1?c.items[0].id:null}zPend={pt:[c.x,c.y],w:4};selP=provOf(c.items[0]);if(selP&&c.items.length===1)provView(mapMode,c.items[0].id,c.items[0].p);render();break}
     case 'zin':$('#zmap')?._zoom(.5);break;
     case 'zout':$('#zmap')?._zoom(2);break;
     case 'zhome':if(mapMode==='origin'){$('#zmap')?._home();break}if(mapMode==='roaster'){roC=null;selRo=null}else{shopC=null;selS=null}selCity=selP=null;zPend={home:1};render();break;
     case 'georetry':loadGeo();break;
     case 'rof':roF=v;render();break;
-    case 'myronew':{const sp=el.dataset.k==='shop';MR={kind:sp?'shop':'roaster',name:el.dataset.n||(v==='bean'?(B&&(sp?B.shopQ:B.roaster)||''):v==='q'?(sp?shopQ:roQ):''),city:'',ct:(sp?shopC:roC)||'',note:'',back:v==='bean'?'bean':''};sMyRo();break}
+    case 'myronew':{const sp=el.dataset.k==='shop';MR={kind:sp?'shop':'roaster',name:el.dataset.n||(v==='bean'?(B&&(sp?B.shopQ:B.roaster)||''):v==='q'?(sp?shopQ:roQ):''),city:'',pv:el.dataset.pv||'',ct:el.dataset.pv?(/香港|澳门|台湾/.test(el.dataset.pv)?'中国'+el.dataset.pv:'中国'):(sp?shopC:roC)||'',note:'',back:v==='bean'?'bean':''};sMyRo();break}
     case 'myroclose':if(MR&&MR.back==='bean')sNewBean();else closeSheet();break;
     case 'myroback':sNewBean();break;
-    case 'myroplace':if(myroOk()){const o=mrObj();if(o.id){putOwn(o,MR.p);syncRO();store();if(o.city===MR.was.city&&o.ct===MR.was.ct)o.p=MR.p}startPlace(o)}break;
-    case 'myrocity':if(myroOk()){const cp=cityPos(MR.city.trim(),MR.ct.trim());if(cp){placing={...mrObj(),B};closeSheet();placeAt(cp[0],cp[1])}}break;
+    case 'myroplace':if(myroOk()){const o=mrObj();if(o.id){putOwn(o,MR.p);syncRO();store();if(o.city===MR.was.city&&o.ct===MR.was.ct&&o.pv===MR.was.pv)o.p=MR.p}startPlace(o)}break;
+    case 'myrocity':if(myroOk()){const cp=mrPos();if(cp){placing={...mrObj(),B,auto:true};closeSheet();placeAt(cp[0],cp[1])}}break;
     case 'myrosave':if(myroOk()){const o=mrObj(),p=MR.p;putOwn(o,p);closeSheet();showPlace(o.kind==='shop',o.id,o.ct,o.city,p,'已保存：'+o.name)}break;
-    case 'myroedit':{const sp=el.dataset.k==='shop',m=sp?S.visits[v]&&S.visits[v].shop:S.myro[v];if(m){MR={kind:sp?'shop':'roaster',id:v,name:m.name,city:m.city,ct:m.ct,note:m.note||'',p:m.p,was:{city:m.city,ct:m.ct},back:''};sMyRo()}break}
+    case 'myroedit':{const sp=el.dataset.k==='shop',m=sp?S.visits[v]&&S.visits[v].shop:S.myro[v];if(m){MR={kind:sp?'shop':'roaster',id:v,name:m.name,city:m.city,ct:m.ct,note:m.note||'',p:m.p,pv:m.pv||provOf(m)||'',back:''};MR.was={city:m.city,ct:m.ct,pv:mrPv()};sMyRo()}break}
     case 'posfix':{const sp=el.dataset.k==='shop',k=sp?sid(v):v,r=sp?shopById(k):roById(k);if(r)startPlace({kind:sp?'shop':'roaster',fix:true,id:k,name:r[1],city:r[2],ct:r[3],p:sp?shPos(k):roPos(k)});break}
     case 'posreset':{const sp=el.dataset.k==='shop',k=sp?sid(v):v,r=sp?shopById(k):roById(k);if(r){setFix(sp,k,null);showPlace(sp,k,r[3],r[2],sp?shPos(k):roPos(k),'已恢复原来的位置：'+r[1])}break}
     case 'placecancel':{const o=placing;placing=null;render();if(o&&o.back==='bean'&&o.B){B=o.B;sNewBean()}break}
-    case 'myromove':{const sp=el.dataset.k==='shop',m=sp?S.visits[v]&&S.visits[v].shop:S.myro[v];if(m)startPlace({kind:sp?'shop':'roaster',id:v,name:m.name,city:m.city,ct:m.ct,note:m.note,p:m.p});break}
+    case 'myromove':{const sp=el.dataset.k==='shop',m=sp?S.visits[v]&&S.visits[v].shop:S.myro[v];if(m)startPlace({kind:sp?'shop':'roaster',id:v,name:m.name,city:m.city,ct:m.ct,note:m.note,pv:m.pv,p:m.p});break}
     case 'myrodel':if(pend==='myro'+v&&el.dataset.k==='shop'){const n=shopName(v);phDel(checksOf(v).map(k=>k.id));delete S.visits[v];syncRO();selS=null;selCity=null;pend=null;store();render();toast('已删除：'+n)}else if(pend==='myro'+v){const n=S.myro[v]&&S.myro[v].name;delete S.myro[v];delete S.rv[v];syncRO();selRo=null;selCity=null;pend=null;store();render();toast('已删除标记：'+n)}else{pend='myro'+v;render()}break;
 
     case 'rowant':{const o=S.rv[v]||{};o.want=!o.want;S.rv[v]=o;store();render();toast(o.want?'已加入想买':'已移出想买');break}
@@ -1169,17 +1214,17 @@ document.addEventListener('input',e=>{
   if(t.dataset.sn){const o=S.visits[t.dataset.sn];if(o){o.note=t.value;store()}return}
   if(F&&t.dataset.f){const k=t.dataset.f;F[k]=(k==='grind'||k==='note')?t.value:(+t.value||0);
     if(k==='dose'||k==='water'){const r=$('#ratio');if(r)r.textContent=ratio(F.dose,F.water);const s=$('.save .num');if(s)s.textContent=(F.dose||0)+'g'}}
-  if(MR&&t.dataset.m){MR[t.dataset.m]=t.value;if(t.dataset.m!=='note'){const g=$('#m-go');if(g)g.innerHTML=myroBtns(MR.city.trim()&&MR.ct.trim()?cityPos(MR.city.trim(),MR.ct.trim()):null)}return}
+  if(MR&&t.dataset.m){MR[t.dataset.m]=t.value;if(cnCity(MR.city))MR.pv='';if(t.dataset.m!=='note')mrRe();return}
   if(B&&t.dataset.b&&t.tagName!=='SELECT'){B[t.dataset.b]=t.value;if(t.id==='b-proc')document.querySelectorAll('#b-procs .chip').forEach(e=>e.setAttribute('aria-pressed',e.dataset.v===t.value.trim()));if(t.id==='b-shop'){const r=$('#b-sres');if(r)r.innerHTML=shopChips()}if(t.id==='b-q'){const r=$('#b-res');if(r)r.innerHTML=resChips();autoBc()}if(t.id==='b-roaster'){B.roasterId=null;const r=$('#b-rres');if(r)r.innerHTML=roChips()}}
 });
-document.addEventListener('change',async e=>{if(e.target.id==='b-photo'){const f=e.target.files[0],b=B;if(!f||!b)return;try{const x=await shrink(f);if(B!==b)return;b.ph=x;b.phUrl=URL.createObjectURL(x);b.had=false;const w=$('#b-ph');if(w)w.innerHTML=phBox()}catch(er){toast('这张图片打不开，换一张试试')}return}
+document.addEventListener('change',async e=>{if(e.target.id==='m-pvs'&&MR){MR.pv=e.target.value;mrRe();return}if(e.target.id==='b-photo'){const f=e.target.files[0],b=B;if(!f||!b)return;try{const x=await shrink(f);if(B!==b)return;b.ph=x;b.phUrl=URL.createObjectURL(x);b.had=false;const w=$('#b-ph');if(w)w.innerHTML=phBox()}catch(er){toast('这张图片打不开，换一张试试')}return}
   if(B&&e.target.dataset.b){B[e.target.dataset.b]=e.target.value;if(e.target.id==='b-country'){const sc=$('.panel').scrollTop;sNewBean();$('.panel').scrollTop=sc}}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet()});
 
-const APPV='0.4.3'; // 每次发布新版本：这里和 version.json 一起改
+const APPV='0.5.0'; // 每次发布新版本：这里和 version.json 一起改
 async function chkUpd(manual){try{const r=await fetch('/version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json(),nw=!!(j.v&&j.v!==APPV);$('#upd').hidden=!nw;if(manual&&!nw)toast('已经是最新版 '+APPV)}catch(e){if(manual)toast('检查失败：连不上服务器')}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)chkUpd()});
-const MAPV='5'; // map.json 改了就加 1，避免浏览器用旧缓存
+const MAPV='6'; // map.json 改了就加 1，避免浏览器用旧缓存
 const MAPC='cc-map',MAPU='/map.json?v='+MAPV; // 地图单独一个缓存，页面自己管，换版本时不会被 sw.js 清掉
 let geoOn=null,geoNew=false;
 async function getGeo(){ // 下载：20 秒没有新数据就当断了
