@@ -1,0 +1,4203 @@
+{
+ "coe_sources": {
+  "2023": "https://allianceforcoffeeexcellence.org/colombia-2023/",
+  "2022": "https://allianceforcoffeeexcellence.org/colombia-2022/",
+  "2021": "https://allianceforcoffeeexcellence.org/colombia-2021/",
+  "2020": "https://cupofexcellence.org/colombia-2020/",
+  "2019": "https://cupofexcellence.org/?p=216830",
+  "2018": "https://cupofexcellence.org/?p=212825",
+  "2017": "https://cupofexcellence.org/?p=2191",
+  "2015": "https://allianceforcoffeeexcellence.org/colombia-north-2015",
+  "2013": "https://cupofexcellence.org/?p=207875",
+  "2009": "https://cupofexcellence.org/?p=207882",
+  "2007": "https://cupofexcellence.org/?p=207885",
+  "2006": "https://allianceforcoffeeexcellence.org/colombia-north-2006/",
+  "2005": "https://allianceforcoffeeexcellence.org/farm-directory/87-93/"
+ },
+ "farms": [
+  {
+   "farm": "El Paraíso",
+   "region": "考卡",
+   "tier": 1,
+   "owner": "Diego Bermudez",
+   "town": "Piendamó",
+   "alt": "1960",
+   "note": "Los Arados 村；以热冲击和双重发酵处理出名",
+   "coe": [
+    2018,
+    2019
+   ],
+   "aliases": [
+    "天堂庄园",
+    "Finca El Paraiso",
+    "Indestec"
+   ],
+   "src": [
+    "https://archerscoffee.com/products/colombia-daniel-finca-el-paraiso",
+    "https://jacoffee.com/pages/finca-el-paraiso"
+   ]
+  },
+  {
+   "farm": "Finca Santuario",
+   "region": "考卡",
+   "tier": 1,
+   "owner": "Camilo Merizalde",
+   "town": "",
+   "alt": "1850-2050",
+   "note": "",
+   "coe": [],
+   "aliases": [
+    "Santuario",
+    "Santuario del Cauca"
+   ],
+   "src": [
+    "https://www.proudmarycoffee.com.au/products/colombia-finca-santuario-red-bourbon-natural-filter-250g"
+   ]
+  },
+  {
+   "farm": "Santa Bárbara",
+   "region": "考卡",
+   "tier": 1,
+   "owner": "Fundación Mundo Mujer",
+   "town": "Timbío",
+   "alt": "1850",
+   "note": "",
+   "coe": [],
+   "aliases": [],
+   "src": [
+    "https://proudmarycoffee.com.au/products/colombia-santa-barbara-pink-bourbon-washed"
+   ]
+  },
+  {
+   "farm": "El Diviso",
+   "region": "薇拉",
+   "tier": 1,
+   "owner": "Nestor / Adrian Lasso",
+   "town": "Pitalito",
+   "alt": "1750-1900",
+   "note": "Jose Uribe Lasso 创立，现在由三个儿子打理",
+   "coe": [],
+   "aliases": [
+    "Finca El Diviso"
+   ],
+   "src": [
+    "https://www.centralcoastcoffee.com.au/blogs/news/el-diviso-a-family-legacy-and-the-rise-of-one-of-colombia-s-most-influential-coffee-farms"
+   ]
+  },
+  {
+   "farm": "Las Flores",
+   "region": "薇拉",
+   "tier": 1,
+   "owner": "Jhoan Vergara",
+   "town": "Acevedo",
+   "alt": "1730-1800",
+   "note": "",
+   "coe": [],
+   "aliases": [
+    "Finca Las Flores"
+   ],
+   "src": [
+    "https://www.atlascoffee.com/?p=17680",
+    "https://www.centralcoastcoffee.com.au/blogs/news/el-diviso-a-family-legacy-and-the-rise-of-one-of-colombia-s-most-influential-coffee-farms"
+   ]
+  },
+  {
+   "farm": "Los Nogales",
+   "region": "薇拉",
+   "tier": 1,
+   "owner": "Oscar Hernandez",
+   "town": "Pitalito",
+   "alt": "1870-2000",
+   "note": "",
+   "coe": [],
+   "aliases": [
+    "Finca Los Nogales"
+   ],
+   "src": [
+    "https://www.thewaytocoffee.com/beans/los-nogales-oscar-hernandez"
+   ]
+  },
+  {
+   "farm": "Monteblanco",
+   "region": "薇拉",
+   "tier": 1,
+   "owner": "Rodrigo Sanchez Valencia",
+   "town": "Acevedo",
+   "alt": "1730",
+   "note": "",
+   "coe": [],
+   "aliases": [
+    "Finca Monteblanco",
+    "Monte Blanco"
+   ],
+   "src": [
+    "https://www.sucafina.com/emea/offerings/monteblanco-caturra-coconut-lemonade-extended-fermentation-natural?price=EUR"
+   ]
+  },
+  {
+   "farm": "La Loma",
+   "region": "薇拉",
+   "tier": 1,
+   "owner": "Rodrigo Sanchez Valencia",
+   "town": "Pitalito",
+   "alt": "",
+   "note": "Agua Negra 村",
+   "coe": [],
+   "aliases": [
+    "Finca La Loma"
+   ],
+   "src": [
+    "https://simonandbearns.coffee/en/pages/la-loma-ubersicht-zur-herkunft"
+   ]
+  },
+  {
+   "farm": "Villa Betulia",
+   "region": "薇拉",
+   "tier": 1,
+   "owner": "Luis Anibal Calderon",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [],
+   "aliases": [],
+   "src": [
+    "https://www.lamillcoffee.com/products/villa-betulia-gesha-colombia"
+   ]
+  },
+  {
+   "farm": "Tamana",
+   "region": "薇拉",
+   "tier": 1,
+   "owner": "Elias Roa",
+   "town": "El Pital",
+   "alt": "1750",
+   "note": "",
+   "coe": [],
+   "aliases": [
+    "Finca Tamana",
+    "Tamaná"
+   ],
+   "src": [
+    "https://commonfolkcoffee.com.au/pages/partners/finca-tamara"
+   ]
+  },
+  {
+   "farm": "El Vergel",
+   "region": "托利马",
+   "tier": 1,
+   "owner": "Elias / Shady Bayter",
+   "town": "",
+   "alt": "",
+   "note": "以米曲（Koji）发酵出名",
+   "coe": [],
+   "aliases": [
+    "El Vergel Estate"
+   ],
+   "src": [
+    "https://coffeereview.com/?p=21943",
+    "https://www.thewaytocoffee.com/beans/finca-el-vergel/"
+   ]
+  },
+  {
+   "farm": "Buenavista",
+   "region": "托利马",
+   "tier": 1,
+   "owner": "Astrid Medina Pereira",
+   "town": "Planadas",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2015
+   ],
+   "aliases": [
+    "Astrid Medina"
+   ],
+   "src": []
+  },
+  {
+   "farm": "La Claudina",
+   "region": "安蒂奥基亚",
+   "tier": 1,
+   "owner": "Juan Saldarriaga",
+   "town": "Ciudad Bolívar",
+   "alt": "1300-1800",
+   "note": "",
+   "coe": [],
+   "aliases": [
+    "Finca La Claudina"
+   ],
+   "src": [
+    "https://interamericancoffee.com/?p=18015"
+   ]
+  },
+  {
+   "farm": "Hacienda Venecia",
+   "region": "卡尔达斯",
+   "tier": 1,
+   "owner": "",
+   "town": "Manizales",
+   "alt": "",
+   "note": "可以参观、住宿",
+   "coe": [],
+   "aliases": [],
+   "src": [
+    "https://www.lonelyplanet.com/points-of-interest/hacienda-venecia/1167846",
+    "https://pelecanus.com.co/en/farms-coffee-axis-colombia/"
+   ]
+  },
+  {
+   "farm": "El Rubí",
+   "region": "卡尔达斯",
+   "tier": 1,
+   "owner": "Lorena Ossa / Juan Díaz Londoño",
+   "town": "Manizales",
+   "alt": "1900",
+   "note": "",
+   "coe": [],
+   "aliases": [
+    "Finca El Rubi"
+   ],
+   "src": [
+    "https://www.pulzo.com/economia/cafe-especial-en-colombia-el-auge-de-la-finca-el-rubi-y-el-impacto-del-cafe-geisha-premium-PP4777597A"
+   ]
+  },
+  {
+   "farm": "Mikava",
+   "region": "里萨拉尔达",
+   "tier": 1,
+   "owner": "Paul Kevin Doyle",
+   "town": "Marsella",
+   "alt": "",
+   "note": "由 Marsella、Santuario 两块地组成",
+   "coe": [
+    2019
+   ],
+   "aliases": [
+    "Mikava Coffee",
+    "Finca Marsella"
+   ],
+   "src": [
+    "https://www.jacoffee.com/pages/mikava"
+   ]
+  },
+  {
+   "farm": "Santa Mónica",
+   "region": "金迪奥",
+   "tier": 1,
+   "owner": "Jairo Arcila",
+   "town": "",
+   "alt": "1450-1500",
+   "note": "",
+   "coe": [],
+   "aliases": [
+    "Finca Santa Monica",
+    "圣塔莫妮卡"
+   ],
+   "src": [
+    "https://www.thewaytocoffee.com/beans/jairo-arcila-santa-monica/"
+   ]
+  },
+  {
+   "farm": "Villarazo",
+   "region": "金迪奥",
+   "tier": 1,
+   "owner": "Jairo Arcila",
+   "town": "Armenia",
+   "alt": "1500-1600",
+   "note": "",
+   "coe": [],
+   "aliases": [
+    "Finca Villarazo"
+   ],
+   "src": [
+    "https://www.th3rdwave.coffee/p/villarazo"
+   ]
+  },
+  {
+   "farm": "Jardines del Edén",
+   "region": "金迪奥",
+   "tier": 1,
+   "owner": "Felipe Arcila",
+   "town": "Armenia",
+   "alt": "1950",
+   "note": "",
+   "coe": [],
+   "aliases": [],
+   "src": [
+    "https://www.proudmarycoffee.com.au/products/colombia-jardines-del-eden-papayo-washed"
+   ]
+  },
+  {
+   "farm": "Campo Hermoso",
+   "region": "金迪奥",
+   "tier": 1,
+   "owner": "Edwin Noreña",
+   "town": "",
+   "alt": "1650",
+   "note": "",
+   "coe": [],
+   "aliases": [
+    "Finca Campo Hermoso"
+   ],
+   "src": [
+    "https://www.proudmarycoffee.com.au/products/colombia-campo-hermoso-red-bourbon-natural"
+   ]
+  },
+  {
+   "farm": "El Placer",
+   "region": "金迪奥",
+   "tier": 1,
+   "owner": "Sebastian Ramirez",
+   "town": "Calarcá",
+   "alt": "",
+   "note": "",
+   "coe": [],
+   "aliases": [
+    "Finca El Placer"
+   ],
+   "src": [
+    "https://darkwoodscoffee.co.uk/blogs/news/producer-focus-sebastian-ramirezs-el-placer"
+   ]
+  },
+  {
+   "farm": "Hacienda San Alberto",
+   "region": "金迪奥",
+   "tier": 1,
+   "owner": "",
+   "town": "Buenavista",
+   "alt": "",
+   "note": "可以参观",
+   "coe": [],
+   "aliases": [
+    "Finca San Alberto",
+    "Café San Alberto"
+   ],
+   "src": [
+    "https://pelecanus.com.co/en/farms-coffee-axis-colombia/"
+   ]
+  },
+  {
+   "farm": "El Ocaso",
+   "region": "金迪奥",
+   "tier": 1,
+   "owner": "",
+   "town": "Salento",
+   "alt": "",
+   "note": "可以参观",
+   "coe": [],
+   "aliases": [
+    "Finca El Ocaso"
+   ],
+   "src": [
+    "https://pelecanus.com.co/en/farms-coffee-axis-colombia/"
+   ]
+  },
+  {
+   "farm": "La Esperanza",
+   "region": "考卡山谷",
+   "tier": 1,
+   "owner": "Granja La Esperanza",
+   "town": "Trujillo",
+   "alt": "",
+   "note": "",
+   "coe": [],
+   "aliases": [
+    "希望庄园",
+    "Finca La Esperanza",
+    "Café Granja La Esperanza",
+    "CGLE"
+   ],
+   "src": [
+    "https://equatorcoffees.com/blogs/journal/an-ode-to-granja-la-esperanza"
+   ]
+  },
+  {
+   "farm": "Cerro Azul",
+   "region": "考卡山谷",
+   "tier": 1,
+   "owner": "Granja La Esperanza",
+   "town": "",
+   "alt": "",
+   "note": "以瑰夏出名",
+   "coe": [],
+   "aliases": [
+    "Finca Cerro Azul"
+   ],
+   "src": [
+    "https://equatorcoffees.com/blogs/journal/an-ode-to-granja-la-esperanza"
+   ]
+  },
+  {
+   "farm": "Las Margaritas",
+   "region": "考卡山谷",
+   "tier": 1,
+   "owner": "Granja La Esperanza",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [],
+   "aliases": [
+    "Finca Las Margaritas"
+   ],
+   "src": [
+    "https://equatorcoffees.com/blogs/journal/an-ode-to-granja-la-esperanza"
+   ]
+  },
+  {
+   "farm": "Potosí",
+   "region": "考卡山谷",
+   "tier": 1,
+   "owner": "Granja La Esperanza",
+   "town": "",
+   "alt": "",
+   "note": "Tres Dragones 系列在这里处理",
+   "coe": [],
+   "aliases": [
+    "Finca Potosi"
+   ],
+   "src": [
+    "https://equatorcoffees.com/blogs/journal/an-ode-to-granja-la-esperanza"
+   ]
+  },
+  {
+   "farm": "Inmaculada",
+   "region": "考卡山谷",
+   "tier": 1,
+   "owner": "Holguín 家族",
+   "town": "Pichindé",
+   "alt": "1700-2000",
+   "note": "",
+   "coe": [],
+   "aliases": [
+    "Finca Inmaculada",
+    "Inmaculada Coffee Farms",
+    "La Inmaculada"
+   ],
+   "src": [
+    "https://unionroasted.com/blogs/our-farmer-partners/finca-inmaculada-colombia",
+    "https://nomadcoffee.es/en/products/fellow-farms"
+   ]
+  },
+  {
+   "farm": "La Palma y El Tucán",
+   "region": "昆迪纳马卡",
+   "tier": 1,
+   "owner": "",
+   "town": "Zipacón",
+   "alt": "",
+   "note": "",
+   "coe": [],
+   "aliases": [
+    "La Palma & El Tucán",
+    "LPET"
+   ],
+   "src": [
+    "https://birdrockcoffee.com/farms/la-palma-y-el-tucan",
+    "https://colombia.travel/en/discover-immersive-experiences-behind-cup-colombian-coffee"
+   ]
+  },
+  {
+   "farm": "Hawaii",
+   "region": "昆迪纳马卡",
+   "tier": 1,
+   "owner": "Granja La Esperanza",
+   "town": "Sasaima",
+   "alt": "",
+   "note": "",
+   "coe": [],
+   "aliases": [
+    "Finca Hawaii"
+   ],
+   "src": [
+    "https://equatorcoffees.com/blogs/journal/an-ode-to-granja-la-esperanza"
+   ]
+  },
+  {
+   "farm": "Hacienda El Roble",
+   "region": "桑坦德",
+   "tier": 1,
+   "owner": "",
+   "town": "Mesa de los Santos",
+   "alt": "1650",
+   "note": "有机、鸟类友好认证",
+   "coe": [],
+   "aliases": [
+    "Mesa de los Santos",
+    "El Roble"
+   ],
+   "src": [
+    "https://nationalzoo.si.edu/migratory-birds/certified-coffee-farms/cafe-mesa-de-los-santos-hacienda-el-roble"
+   ]
+  },
+  {
+   "farm": "La Pradera",
+   "region": "桑坦德",
+   "tier": 1,
+   "owner": "Oscar Daza Bautista",
+   "town": "San Gil–Aratoca",
+   "alt": "1650-1900",
+   "note": "鸟类友好认证",
+   "coe": [
+    2019
+   ],
+   "aliases": [
+    "Hacienda La Pradera",
+    "Finca La Pradera"
+   ],
+   "src": [
+    "https://nationalzoo.si.edu/migratory-birds/certified-coffee-farms/hacienda-cafetera-la-pradera-sas-finca-la-pradera"
+   ]
+  },
+  {
+   "farm": "Hacienda Santa María",
+   "region": "桑坦德",
+   "tier": 1,
+   "owner": "Oscar Daza Bautista",
+   "town": "Jordán–Aratoca",
+   "alt": "1900",
+   "note": "鸟类友好认证",
+   "coe": [],
+   "aliases": [
+    "Finca Santa Maria"
+   ],
+   "src": [
+    "https://nationalzoo.si.edu/migratory-birds/certified-coffee-farms/hacienda-cafetera-santa-maria-sas"
+   ]
+  },
+  {
+   "farm": "La Victoria",
+   "region": "圣玛尔塔内华达山",
+   "tier": 1,
+   "owner": "",
+   "town": "Minca",
+   "alt": "",
+   "note": "十九世纪末建的老庄园，可以参观",
+   "coe": [],
+   "aliases": [
+    "Hacienda La Victoria",
+    "Finca La Victoria"
+   ],
+   "src": [
+    "https://www.lonelyplanet.com/points-of-interest/finca-la-victoria/1571808"
+   ]
+  },
+  {
+   "farm": "El Triunfo",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Jose Uribe Lasso",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2023
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Buena Vista",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Edier Perdomo Claros",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2023
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Betania",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Teresa de Jesus Ospina de Rodriguez",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2021
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Vega",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Teresa de Jesus Ospina de Rodriguez",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2023
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Guayabo",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Jose Duber Burbano Muñoz / Noralba Burbano Muñoz",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2022,
+    2023
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Cachingo",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Edinson Ricardo Bravo Urbano",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2023
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Los Cachingos",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Edinson Ramirez Lopez / Blanca Rubys Lopez Ibata",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2020,
+    2023
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Fortuna",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Victor Felix Ramirez Cruz",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2021,
+    2022,
+    2023
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Diamante",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Diego Campos",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2023
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Piragua",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Alexander Vargas Osorio",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2020,
+    2021,
+    2022,
+    2023
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Refugio",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Carmen Alicia Ruiz",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2023
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Pelota",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Maria Rovira Muñoz de Burbano",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2022
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Las Brisas",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Edmundo Alvear Toro",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2022
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Azucena",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Tito Augusto Burbano Muñoz",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2022
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Cedro",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Servio Tulio Botina Quinayas",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2020,
+    2021,
+    2022
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Santa Helena",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Ary Jose Solis",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2022
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Bosque",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Linarco Rodriguez Ospina",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2021,
+    2022
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Mirador",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Luis Gutierrez Rodriguez",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2022
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Siria",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Anibal Celestino Sanchez Burbano",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2021
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Casino",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Jose Elcías Martinez Guzmán",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2021
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Guaca",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Jose Herman Salazar",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2020,
+    2021
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Miel",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Miguel Angel Botina Ceron",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2019,
+    2021
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Las Palmas",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Adriana Patricia Mora Anacona",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2021
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Villa del Prado",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Javier Muñoz",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2021
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Los Eucaliptos",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Edinson Ramirez Lopez",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2021
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Carolina",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Cesar Augusto Ospina",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2021
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Buena Vista",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Gilberto Galindez Galindo",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2021
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Esperanza",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Gildardo Arias Mamian",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2021
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Porvenir",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Luis Orlando Sanchez Guevara",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2019,
+    2020
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Los Alpes",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Amparo Pajoy Trujillo",
+   "town": "La Plata",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2018,
+    2020
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Betania & El Diviso",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Linarco Rodriguez Ospina",
+   "town": "Palestina",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2018,
+    2019,
+    2020
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Chaferote",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Luis Gerardo Bravo Ordoñez",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2019
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Esmeralda",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Jose Alden Montero Muñoz",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2019
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Bella Vista",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Nito Arbey Molina Navia",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2019
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Cereza",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Andres Felipe Ospina Ramirez",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2019
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Los Arboles",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Arley Delgado Ortiz",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2019
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Encanto",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Miguel Angel Botina Morales",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2019
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Juncal",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Yeroby Chavarro Molina",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2019
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Mandarino",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Oscar Efren Gonzalez",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2019
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Orquidea",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Benjamin Collazos Rojas",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2019
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Alcatraz",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Wilfredo Ule Vargas",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2019
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Los Lagos",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Mauricio Botina Ceron",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2019
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Esperanza",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Ari Jesus Ome Jimenez",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2019
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Pensilvania",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Campo Elias Muñoz",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2019
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Ilución",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Rosebel Ortiz Scarpetta",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2019
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Buena Vista",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Rafael Lozana Molina",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2019
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Buena Vista",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Joaquin Ordoñez Buitron",
+   "town": "Pitalito",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2015,
+    2019
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Vergel",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Juval Antonio Gutierrez",
+   "town": "Santa María",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2018
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Villa Martinez",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Gustavo Ramos",
+   "town": "Gigante",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2018
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Buena Vista",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Edgar Motta Vargas",
+   "town": "Acevedo",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2018
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Quijiana",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Fernando Garcia Contreras",
+   "town": "El Pital",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2018
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Remanso",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Albeiro Roa Ipuz",
+   "town": "Neiva",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2017
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Betel",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Luis Arnobi Rodriguez Murcia",
+   "town": "Algeciras",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2017
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Esperanza",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Rafael Alfonso Mateus Camacho",
+   "town": "Palestina",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2017
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Florida",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Gilberto Rojas Mosquera",
+   "town": "Acevedo",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2015
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Mirador",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Ananias Perez Santanilla",
+   "town": "Suaza",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2015
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "San Isidro",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Alirio Aguilera Ospina",
+   "town": "Palestina",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2013,
+    2015
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Las Mercedes",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Edgar Heladio Ossa",
+   "town": "Acevedo",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2015
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Estrella",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Luis Alejandro Ortega",
+   "town": "San Agustín",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2015
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Peñitas",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Alfredo Baos Joaqui",
+   "town": "Palestina",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2015
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "San Isidro",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Alfredo Baos Joaqui",
+   "town": "Palestina",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2013
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Descanso",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Jose Heider Contreras Mancipe",
+   "town": "Guadalupe",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2015
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Diviso-Sanjon",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Ana Nelly Luna Muñoz",
+   "town": "Pitalito",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2015
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Buenos Aires",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Oscar Eduardo Alvarado Jojoa",
+   "town": "Pitalito",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2007,
+    2015
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Miraflores",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Orlando Perdomo",
+   "town": "Pitalito",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2015
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Villa",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Roberto Carvajal Penagos",
+   "town": "Guadalupe",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2015
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Buena Vista",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Yubely Ramirez Cruz",
+   "town": "Pitalito",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2013,
+    2015
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Mirador",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Jose Ricardo Sanchez Molina",
+   "town": "Pitalito",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2015
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Golondrina",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Lourdes Meneses Gomez",
+   "town": "Pitalito",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2015
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Lucitania",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Victor Felix Ibarra Fajardo",
+   "town": "Garzón",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2015
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Caracol",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Antonio Maria Castro Diaz",
+   "town": "Pitalito",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2007,
+    2015
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Las Fuentes",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Mercedes Narvaez de Camacho",
+   "town": "Acevedo",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2013
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Potrero Grande",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Nancy Muñoz Ñañez",
+   "town": "Pitalito",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2013
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Campo Vello",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Abellaned Carvajal Medina",
+   "town": "Pitalito",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2013
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Recuerdo",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Carlos Mario Guamanga Villaquiran",
+   "town": "Pitalito",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2013
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Recuerdo",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Miguel Angel Chilito",
+   "town": "Pitalito",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2013
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Esperanza",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Robinso Figueroa Hernandez",
+   "town": "Timaná",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2013
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Providencia",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Jesús Albeiro Noguera Gómez",
+   "town": "Pitalito",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2013
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Chorrillos",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Luis Alfredo Rojas Fierro",
+   "town": "Garzón",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2013
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Futuro",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Evelio Valderrama Chilito",
+   "town": "Pitalito",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2013
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Diamante",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Jesus Antonio Apache",
+   "town": "Acevedo",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2013
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Primavera",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "José Oliver Galindez Cerón",
+   "town": "Pitalito",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2013
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Cedro",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Faiber Santa Rivera",
+   "town": "Acevedo",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2013
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Esmeralda",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Libardo Piedrahita Santacruz",
+   "town": "Pitalito",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2009,
+    2013
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Bellavista",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Javier Sanjuan Gomez",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2009
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Progreso",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Leonte Collazos Rojas",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2009
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Cedro",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Leonte Collazos Rojas",
+   "town": "Acevedo",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2007
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Villarrica",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Cenen Bambague",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2009
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Divino Niño",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Maria Deya Camacho",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2009
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Providencia",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Disney Alexander Corredor",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2009
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Villa Juan",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "German Valenzuela Gomez",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2009
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Buena Vista",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Jaime Vasquez Oyola",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2009
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Japón",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Raul Efredy Muñoz",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2009
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Cacho",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Tomas Rodriguez Diaz",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2009
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Pedregal",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Aldemar Gasca Rodriguez",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2009
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Cedro",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Marcos Tierradentro Ciceri",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2009
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Mirador",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Maria Deicy Bautista Rivera",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2009
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Esperanza",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Isaias Cantillo Osa",
+   "town": "Suaza",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2007
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Las Brisas",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Lucila Escalante",
+   "town": "Pitalito",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2007
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Buenos Aires",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "José Ordoñes",
+   "town": "Pitalito",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2007
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Caimo",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Celestino Castro Ramos",
+   "town": "Guadalupe",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2007
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Caucho",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Reinaldo Vargas Suárez",
+   "town": "Pitalito",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2007
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Buena Vista",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Ana Luz Vargas de Cuspián",
+   "town": "Acevedo",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2007
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Paraiso",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Hernán Carlosama Suárez",
+   "town": "Acevedo",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2007
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Buena Vista",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Ezequiel Perdomo Guzmán",
+   "town": "Garzón",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2007
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Diviso",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Henry Cuellar Rojas",
+   "town": "Oporapa",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2007
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Perla del Otun",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Luis Alberto Jojoa",
+   "town": "Pitalito",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2006
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Progreso",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Neovan Manrique",
+   "town": "Pitalito",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2006
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Virginia",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Olga Lara",
+   "town": "Algeciras",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2006
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Dos Quebradas",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Alonso Sevilla Zúñiga",
+   "town": "Pitalito",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2006
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Porvenir",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Nicolas Delgado",
+   "town": "Acevedo",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2006
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Las Delicias",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Rosa Ebenide Abella Correa",
+   "town": "Acevedo",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2006
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Palmita",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "German Caviedes Cruz",
+   "town": "Colombia",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2006
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Esperanza",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Helio Francisco Rico",
+   "town": "Pitalito",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2006
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Bosque",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Maria Mabel Castro Oviedo",
+   "town": "Acevedo",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2006
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Mezón",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Rigoberto Canacue",
+   "town": "Timaná",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2006
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Mirador",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Jose Nolby Rodriguez Quiroga",
+   "town": "Pitalito",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2006
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Esperanza",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Omar Cárdenas",
+   "town": "Acevedo",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2006
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Palo Negro",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Miguel Antonio Quinayas",
+   "town": "Saladoblanco",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2006
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Progreso",
+   "region": "薇拉",
+   "tier": 2,
+   "owner": "Robert Sánchez Rico",
+   "town": "Elías",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2006
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Juan Martin",
+   "region": "考卡",
+   "tier": 2,
+   "owner": "Banexport",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2023
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Porvenir",
+   "region": "考卡",
+   "tier": 2,
+   "owner": "Oscar Eduardo Realpe",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2022
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Zafiro",
+   "region": "考卡",
+   "tier": 2,
+   "owner": "Nancy Liliana Maca Pinilla",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2021
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Naranjo",
+   "region": "考卡",
+   "tier": 2,
+   "owner": "Carlos Enrique Tunubala Vitovis",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2020
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Naranjo",
+   "region": "考卡",
+   "tier": 2,
+   "owner": "Yilmer Fabian Tunubala",
+   "town": "Inzá",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2018
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "San Antonio",
+   "region": "考卡",
+   "tier": 2,
+   "owner": "Diogenes Muchicon Perdomo",
+   "town": "Inzá",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2007
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Cauchito",
+   "region": "考卡",
+   "tier": 2,
+   "owner": "Libardo Cuellar",
+   "town": "Inzá",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2007
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Santo Tomás",
+   "region": "考卡",
+   "tier": 2,
+   "owner": "Eibar José Rojas",
+   "town": "Inzá",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2007
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Santa Ana",
+   "region": "纳里尼奥",
+   "tier": 2,
+   "owner": "Carlos Alberto Belalcazar",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2023
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Bohemia",
+   "region": "纳里尼奥",
+   "tier": 2,
+   "owner": "Raquel Lasso Muñoz / Carlos Alberto Belalcázar",
+   "town": "San Pedro de Cartago",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2017,
+    2022,
+    2023
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Juanambú",
+   "region": "纳里尼奥",
+   "tier": 2,
+   "owner": "Anayda Ximena Martinez Enriquez",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2023
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Cruz",
+   "region": "纳里尼奥",
+   "tier": 2,
+   "owner": "Artemio Libardo Lopez Loaiza",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2020,
+    2022,
+    2023
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Los Guayacanes",
+   "region": "纳里尼奥",
+   "tier": 2,
+   "owner": "Evelio Audias Lasso",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2023
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Mina",
+   "region": "纳里尼奥",
+   "tier": 2,
+   "owner": "Jeison Libano Lopez",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2023
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Cairo",
+   "region": "纳里尼奥",
+   "tier": 2,
+   "owner": "Lucas German Melo Pinchao",
+   "town": "Consacá",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2017,
+    2018,
+    2023
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Cairo",
+   "region": "纳里尼奥",
+   "tier": 2,
+   "owner": "Eiver Leonardo Gomez Melo",
+   "town": "Consacá",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2018
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Porvenir",
+   "region": "纳里尼奥",
+   "tier": 2,
+   "owner": "Abdias Lasso Muñoz",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2022
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Costa Rica",
+   "region": "纳里尼奥",
+   "tier": 2,
+   "owner": "Abdias Lasso Muñoz",
+   "town": "San Pedro de Cartago",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2017
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Mirador",
+   "region": "纳里尼奥",
+   "tier": 2,
+   "owner": "Alba Diela Lopez Riascos",
+   "town": "Buesaco",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2018,
+    2022
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Los Angeles",
+   "region": "纳里尼奥",
+   "tier": 2,
+   "owner": "Jose Ignacio Gomez Lopez",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2022
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Cuevita",
+   "region": "纳里尼奥",
+   "tier": 2,
+   "owner": "Libardo Martinez Gomez",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2022
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Obraje",
+   "region": "纳里尼奥",
+   "tier": 2,
+   "owner": "Pablo Andrés Guerrero Pérez",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2020,
+    2021
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Paraíso",
+   "region": "纳里尼奥",
+   "tier": 2,
+   "owner": "John Gomez",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2020
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Paraíso",
+   "region": "纳里尼奥",
+   "tier": 2,
+   "owner": "Jose Ignacio Gomez Lopez",
+   "town": "Buesaco",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2018,
+    2020
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Bella Vista",
+   "region": "纳里尼奥",
+   "tier": 2,
+   "owner": "Luz Dary Chavez Narvaez",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2020
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Bella Vista",
+   "region": "纳里尼奥",
+   "tier": 2,
+   "owner": "Franco Alirio Paz",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2020
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Sauce",
+   "region": "纳里尼奥",
+   "tier": 2,
+   "owner": "Pastor Gomez Gomez",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2020
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Estoraque",
+   "region": "纳里尼奥",
+   "tier": 2,
+   "owner": "Maria Ilda Armero Diaz",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2020
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Naranjo",
+   "region": "纳里尼奥",
+   "tier": 2,
+   "owner": "Piedad Ceron Dominguez",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2020
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Chirimoyo",
+   "region": "纳里尼奥",
+   "tier": 2,
+   "owner": "Henry Rodriguez Moncayo",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2020
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Peña",
+   "region": "纳里尼奥",
+   "tier": 2,
+   "owner": "Edgar Jimmy Gomez Cifuentes",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2020
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Mina",
+   "region": "纳里尼奥",
+   "tier": 2,
+   "owner": "Franco Hector Jose Lopez",
+   "town": "Buesaco",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2017,
+    2020
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Plan",
+   "region": "纳里尼奥",
+   "tier": 2,
+   "owner": "Juan Bautista Lasso Bolaños",
+   "town": "San Pedro de Cartago",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2018
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Llano Redondo",
+   "region": "纳里尼奥",
+   "tier": 2,
+   "owner": "Angel Maria Lopez",
+   "town": "Buesaco",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2017,
+    2018
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Mexico",
+   "region": "纳里尼奥",
+   "tier": 2,
+   "owner": "Milton Vicente Narvaez Jurado",
+   "town": "Buesaco",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2018
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Mirador-El Naranjo",
+   "region": "纳里尼奥",
+   "tier": 2,
+   "owner": "Rodrigo Arley Diaz Diaz",
+   "town": "Buesaco",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2017,
+    2018
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Cuchilla Loma Gorda",
+   "region": "纳里尼奥",
+   "tier": 2,
+   "owner": "Guillermo Leon / Luis Ancelmo Valencia Burbano",
+   "town": "Buesaco",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2017,
+    2018
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Trapiche",
+   "region": "纳里尼奥",
+   "tier": 2,
+   "owner": "Marco Avelio Lasso Muñoz",
+   "town": "San Pedro de Cartago",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2018
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Casa Blanca",
+   "region": "纳里尼奥",
+   "tier": 2,
+   "owner": "Darwin Fernandez Narvaez",
+   "town": "La Unión",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2018
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Altos de la Colina",
+   "region": "纳里尼奥",
+   "tier": 2,
+   "owner": "Oscar James Jurado Andrade",
+   "town": "Buesaco",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2018
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Salado",
+   "region": "纳里尼奥",
+   "tier": 2,
+   "owner": "Luis Alfredo Lopez Loaiza",
+   "town": "Buesaco",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2018
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Loma Gorda",
+   "region": "纳里尼奥",
+   "tier": 2,
+   "owner": "Moises Hernando Valencia",
+   "town": "Buesaco",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2018
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Loma",
+   "region": "纳里尼奥",
+   "tier": 2,
+   "owner": "José Antonio Gualguan Espada",
+   "town": "Buesaco",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2017
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "San Vicente",
+   "region": "纳里尼奥",
+   "tier": 2,
+   "owner": "Libardo Cabrera",
+   "town": "Buesaco",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2017
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "San Francisco",
+   "region": "纳里尼奥",
+   "tier": 2,
+   "owner": "Jorge Enrique Díaz",
+   "town": "Buesaco",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2017
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Limón",
+   "region": "纳里尼奥",
+   "tier": 2,
+   "owner": "Hideón Muñoz Chávez",
+   "town": "El Tablón",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2017
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Balso",
+   "region": "纳里尼奥",
+   "tier": 2,
+   "owner": "Libardo Lasso Muñoz",
+   "town": "Buesaco",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2017
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Bado-Gallinazera",
+   "region": "纳里尼奥",
+   "tier": 2,
+   "owner": "María Etelvina Díaz",
+   "town": "Buesaco",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2017
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Montreal",
+   "region": "托利马",
+   "tier": 2,
+   "owner": "Duberney Cifuentes Fajardo",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2022,
+    2023
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Palma",
+   "region": "托利马",
+   "tier": 2,
+   "owner": "Duberney Cifuentes Fajardo",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2022
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La España",
+   "region": "托利马",
+   "tier": 2,
+   "owner": "Duberney Cifuentes Fajardo",
+   "town": "Planadas",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2017,
+    2018
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Cedral",
+   "region": "托利马",
+   "tier": 2,
+   "owner": "Ángel María Rojas Vásquez",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2023
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Los Aguacates",
+   "region": "托利马",
+   "tier": 2,
+   "owner": "Doris Maria Cacais",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2023
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Buenos Aires",
+   "region": "托利马",
+   "tier": 2,
+   "owner": "Israel Hernandez",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2020,
+    2023
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Zamora",
+   "region": "托利马",
+   "tier": 2,
+   "owner": "German Sanchez Peñuela",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2023
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "San Pedro",
+   "region": "托利马",
+   "tier": 2,
+   "owner": "Milton Monroy",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2020,
+    2023
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Monteverde",
+   "region": "托利马",
+   "tier": 2,
+   "owner": "Johan Gutierrez Falla",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2023
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Roca",
+   "region": "托利马",
+   "tier": 2,
+   "owner": "Jorge Elías Rojas Vásquez",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2023
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Jardín",
+   "region": "托利马",
+   "tier": 2,
+   "owner": "Jorge Elías Rojas Vásquez",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2022
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Siberia",
+   "region": "托利马",
+   "tier": 2,
+   "owner": "Einar Ortiz Falla",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2021,
+    2022,
+    2023
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Las Delicias",
+   "region": "托利马",
+   "tier": 2,
+   "owner": "Eduar Giraldo Olaya",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2019
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Las Cuevas",
+   "region": "托利马",
+   "tier": 2,
+   "owner": "Robinson Olivera",
+   "town": "Planadas",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2018
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Brasil",
+   "region": "托利马",
+   "tier": 2,
+   "owner": "Duvier Tibaguy Guevara",
+   "town": "Planadas",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2018
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Tesoro",
+   "region": "托利马",
+   "tier": 2,
+   "owner": "Gildardo Cárdenas",
+   "town": "Planadas",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2017
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Estrella",
+   "region": "托利马",
+   "tier": 2,
+   "owner": "Yinyini Avilez",
+   "town": "Planadas",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2017
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Altamira",
+   "region": "托利马",
+   "tier": 2,
+   "owner": "Franco Alexis Garzón Rojas",
+   "town": "Planadas",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2017
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Bateas",
+   "region": "托利马",
+   "tier": 2,
+   "owner": "Fildardo Varón Paya",
+   "town": "Planadas",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2017
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Miranda",
+   "region": "托利马",
+   "tier": 2,
+   "owner": "Hever Arias Cespedes",
+   "town": "Planadas",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2017
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Bosque del Livano",
+   "region": "托利马",
+   "tier": 2,
+   "owner": "Gonzalo Cifuentes",
+   "town": "Planadas",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2017
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Los Laureles",
+   "region": "托利马",
+   "tier": 2,
+   "owner": "Javier Cruz Devia",
+   "town": "Planadas",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2017
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Villa Sofía",
+   "region": "托利马",
+   "tier": 2,
+   "owner": "Wilson Eduardo Rodríguez Enciso",
+   "town": "Planadas",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2017
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Lucitania",
+   "region": "托利马",
+   "tier": 2,
+   "owner": "Wilson Rodriguez Franco",
+   "town": "Planadas",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2009,
+    2017
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Vergel",
+   "region": "托利马",
+   "tier": 2,
+   "owner": "José Alvaro Cruz Chala",
+   "town": "Planadas",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2017
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Limón",
+   "region": "托利马",
+   "tier": 2,
+   "owner": "Willintog Peréz",
+   "town": "Planadas",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2017
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Porvenir",
+   "region": "托利马",
+   "tier": 2,
+   "owner": "Raul Duran",
+   "town": "Planadas",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2015
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Placer",
+   "region": "托利马",
+   "tier": 2,
+   "owner": "Rafael Alberto Valenzuela",
+   "town": "Cajamarca",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2015
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Fortuna",
+   "region": "托利马",
+   "tier": 2,
+   "owner": "Yhoimar Afranio Enciso Villamil",
+   "town": "Planadas",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2015
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Esmeralda",
+   "region": "托利马",
+   "tier": 2,
+   "owner": "Luis Hernando Morales Arias",
+   "town": "Planadas",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2015
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Consuelo",
+   "region": "托利马",
+   "tier": 2,
+   "owner": "Herley Rojas Alvarez",
+   "town": "Planadas",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2015
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Las Brisas",
+   "region": "托利马",
+   "tier": 2,
+   "owner": "Libardo Bustos Rojas",
+   "town": "Planadas",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2015
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Pradera-La Sivella",
+   "region": "托利马",
+   "tier": 2,
+   "owner": "Hernan Quintero",
+   "town": "Rioblanco",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2007,
+    2009
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Las Brisas y El Tesoro",
+   "region": "托利马",
+   "tier": 2,
+   "owner": "Humberto Gonzales",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2009
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "San Isidro Las Mercedes",
+   "region": "托利马",
+   "tier": 2,
+   "owner": "Luiz Reinoso",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2009
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Florestales",
+   "region": "托利马",
+   "tier": 2,
+   "owner": "Maximino Gutierrez",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2006,
+    2009
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Palma",
+   "region": "安蒂奥基亚",
+   "tier": 2,
+   "owner": "Pedro Miguel Echavarria",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2023
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Guayacanes-El Tejar",
+   "region": "安蒂奥基亚",
+   "tier": 2,
+   "owner": "Beatriz Elena Vélez Restrepo",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2021
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Falda",
+   "region": "安蒂奥基亚",
+   "tier": 2,
+   "owner": "Jose Arcadio Caro Rueda",
+   "town": "Urrao",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2013,
+    2021
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Los Palomos",
+   "region": "安蒂奥基亚",
+   "tier": 2,
+   "owner": "Leonardo Henao Triana",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2021
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Los Tres Mosqueteros",
+   "region": "安蒂奥基亚",
+   "tier": 2,
+   "owner": "Felipe Henao Triana",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2020
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Miranda",
+   "region": "安蒂奥基亚",
+   "tier": 2,
+   "owner": "Hiyder Adolfo Vargas Lezcano",
+   "town": "Caicedo",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2015
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Montero",
+   "region": "安蒂奥基亚",
+   "tier": 2,
+   "owner": "Luis Eduardo Restrepo Lujan",
+   "town": "Giraldo",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2013
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Vesubio",
+   "region": "安蒂奥基亚",
+   "tier": 2,
+   "owner": "Leonel Hernández",
+   "town": "Abejorral",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2006
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Alianza",
+   "region": "安蒂奥基亚",
+   "tier": 2,
+   "owner": "Leonardo Ruíz Cardona",
+   "town": "Andes",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2006
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Palma",
+   "region": "卡尔达斯",
+   "tier": 2,
+   "owner": "Wilmar Morales Sanchez",
+   "town": "Filadelfia",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2007
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Mango",
+   "region": "卡尔达斯",
+   "tier": 2,
+   "owner": "Alberto Vallejo Muñoz",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2009
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Las Delicias",
+   "region": "里萨拉尔达",
+   "tier": 2,
+   "owner": "Uriel Antonio Chiquito",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2009
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "San Jose",
+   "region": "金迪奥",
+   "tier": 2,
+   "owner": "Consuelo Maria Garcia Marin",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2021
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Esperanza & La Estrella",
+   "region": "金迪奥",
+   "tier": 2,
+   "owner": "Lopez Aguadelo y Cia",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2019
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Castellon",
+   "region": "金迪奥",
+   "tier": 2,
+   "owner": "Jairo Arcila",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2019
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Cumaral",
+   "region": "金迪奥",
+   "tier": 2,
+   "owner": "Andres Felipe Londoño Montoya",
+   "town": "Montenegro",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2018
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Pueblo Rico",
+   "region": "金迪奥",
+   "tier": 2,
+   "owner": "Luis Alfonso Torres Barrero",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2009
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Manantiales del Frontino",
+   "region": "考卡山谷",
+   "tier": 2,
+   "owner": "Andres Felipe Londoño Montoya",
+   "town": "",
+   "alt": "",
+   "note": "2018 年的获奖名单把它记在金迪奥的 Montenegro",
+   "coe": [
+    2018,
+    2022
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Gaviota",
+   "region": "考卡山谷",
+   "tier": 2,
+   "owner": "Fabio Londoño",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2019
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Calamar",
+   "region": "考卡山谷",
+   "tier": 2,
+   "owner": "Andres Felipe Londoño",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2019
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Esperanza",
+   "region": "考卡山谷",
+   "tier": 2,
+   "owner": "Oscar Humberto Agudelo",
+   "town": "Tuluá",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2005
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Meliza",
+   "region": "昆迪纳马卡",
+   "tier": 2,
+   "owner": "Maria Emilcen Sanchez Uribe",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2021
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Maria",
+   "region": "昆迪纳马卡",
+   "tier": 2,
+   "owner": "Orlando Ospina Salazar",
+   "town": "La Mesa",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2017
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Buena Vista",
+   "region": "博亚卡",
+   "tier": 2,
+   "owner": "Luis Ivan Guerrero",
+   "town": "Moniquirá",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2007
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Masatlan",
+   "region": "博亚卡",
+   "tier": 2,
+   "owner": "Hernando Saul Pineda",
+   "town": "Moniquirá",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2006
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "San Rafael",
+   "region": "博亚卡",
+   "tier": 2,
+   "owner": "Samuel Porras Hurtado",
+   "town": "Moniquirá",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2006
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Las Tapias",
+   "region": "桑坦德",
+   "tier": 2,
+   "owner": "Cosme Morales Cifuentes",
+   "town": "Vélez",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2007
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Aljibe",
+   "region": "桑坦德",
+   "tier": 2,
+   "owner": "Medardo Quintero Padilla",
+   "town": "Puente Nacional",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2007
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "San Cayetano",
+   "region": "桑坦德",
+   "tier": 2,
+   "owner": "Javier Rojas Pacheco",
+   "town": "Barbosa",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2007
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Buena Vista",
+   "region": "桑坦德",
+   "tier": 2,
+   "owner": "Absalon Ariza Parra",
+   "town": "Barbosa",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2007
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Paramito",
+   "region": "桑坦德",
+   "tier": 2,
+   "owner": "Bertha Cardozo de Ordoñez",
+   "town": "San Gil",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2006
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Silencio",
+   "region": "北桑坦德",
+   "tier": 2,
+   "owner": "Oscar Ortiz Gonzalez",
+   "town": "Toledo",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2013,
+    2015
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Tolú",
+   "region": "北桑坦德",
+   "tier": 2,
+   "owner": "Manuel Duarte Orduz",
+   "town": "Herrán",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2013,
+    2015
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Cuadra",
+   "region": "北桑坦德",
+   "tier": 2,
+   "owner": "Jorge Eliecer Rodriguez Sanchez",
+   "town": "Ragonvalia",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2015
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Paraiso",
+   "region": "北桑坦德",
+   "tier": 2,
+   "owner": "Gonzalo Moreno Blanco",
+   "town": "Toledo",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2015
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Palmira",
+   "region": "北桑坦德",
+   "tier": 2,
+   "owner": "Laureano A Villamizar",
+   "town": "Toledo",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2007
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Buena Vista",
+   "region": "北桑坦德",
+   "tier": 2,
+   "owner": "Maria Ruby Peña",
+   "town": "Toledo",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2007
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Porvenir",
+   "region": "梅塔",
+   "tier": 2,
+   "owner": "Alejandro Florez",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2009
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Mirador",
+   "region": "梅塔",
+   "tier": 2,
+   "owner": "Ana Mary Carranza",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2009
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Estrella",
+   "region": "梅塔",
+   "tier": 2,
+   "owner": "Jorge Elias Castañeda",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2009
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Porvenir",
+   "region": "梅塔",
+   "tier": 2,
+   "owner": "Rubiangel Peña España",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2009
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Florida",
+   "region": "梅塔",
+   "tier": 2,
+   "owner": "Maria de los Angeles Villa",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2009
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Esperanza",
+   "region": "梅塔",
+   "tier": 2,
+   "owner": "Julio Cesar Muriel Duque",
+   "town": "",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2009
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Llano Grande",
+   "region": "梅塔",
+   "tier": 2,
+   "owner": "Jorge Rincon",
+   "town": "Cubarral",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2007
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "San Gil",
+   "region": "梅塔",
+   "tier": 2,
+   "owner": "Emilio Muriel",
+   "town": "Cubarral",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2007
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Cedalia",
+   "region": "梅塔",
+   "tier": 2,
+   "owner": "Nohemi Arenas",
+   "town": "Cubarral",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2007
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Esmeralda",
+   "region": "梅塔",
+   "tier": 2,
+   "owner": "Luis Murcia",
+   "town": "Cubarral",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2007
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "Mirador",
+   "region": "梅塔",
+   "tier": 2,
+   "owner": "Jesus Lizcano",
+   "town": "Cubarral",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2007
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "El Mirador",
+   "region": "梅塔",
+   "tier": 2,
+   "owner": "Ramiro Marin",
+   "town": "Cubarral",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2007
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Esperanza",
+   "region": "梅塔",
+   "tier": 2,
+   "owner": "Campo Elías Benitez",
+   "town": "Mesetas",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2006
+   ],
+   "aliases": [],
+   "src": []
+  },
+  {
+   "farm": "La Estrella",
+   "region": "梅塔",
+   "tier": 2,
+   "owner": "Manuel León",
+   "town": "Cubarral",
+   "alt": "",
+   "note": "",
+   "coe": [
+    2006
+   ],
+   "aliases": [],
+   "src": []
+  }
+ ]
+}

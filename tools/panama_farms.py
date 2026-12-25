@@ -34,7 +34,7 @@ for f in F:
 def row(f):
     d=' · '.join(x for x in[f['alt'] and f['alt'].replace('-','–')+' 米',f['note']] if x);p=f.get('_p')
     return[f['name'],f['en'],f['region'],f['tier'],d,f['aliases'],f['owner']]+([round(p[0],3),round(p[1],3)] if p else [])
-G['f']={'巴拿马':[row(f) for f in F]}
+G.setdefault('f',{})['巴拿马']=[row(f) for f in F]
 names=[f['name'] for f in F];assert len(names)==len(set(names)),[n for n in names if names.count(n)>1]
 open('index.html','w').write(html[:m.start(2)]+json.dumps(G,ensure_ascii=False,separators=(',',':'))+html[m.end(2):]);print(len(F),sum(f['tier']==1 for f in F))
 own={}
