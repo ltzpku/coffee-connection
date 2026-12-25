@@ -196,6 +196,17 @@ nav button{position:relative}nav button i{position:absolute;top:6px;left:calc(50
 .starsel{display:flex;gap:4px}
 .starsel button{width:44px;height:44px;font-size:28px;color:var(--line)}
 .starsel button.on{color:var(--acc)}
+/* 风味图：五边形 + 每个维度 5 格 */
+.fl{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px 6px}
+.rad{display:block;width:100%;max-width:240px;margin:0 auto;height:auto;overflow:visible}
+.rad .g{fill:none;stroke:var(--line);stroke-width:1}.rad .g.o{fill:var(--bg)}
+.rad .a{fill:var(--acc);fill-opacity:.22;stroke:var(--acc);stroke-width:2;stroke-linejoin:round}.rad circle{fill:var(--acc);stroke:var(--card);stroke-width:1.5}
+.rad text{font-size:13px;fill:var(--mut);text-anchor:middle}.rad text tspan{fill:var(--ink);font-weight:700}
+.rad.tap{cursor:pointer;touch-action:manipulation}.rad.mini{width:34px;height:34px;margin:0;flex:none}.rad.mini .a{stroke-width:5}.rad.mini .g{stroke-width:3}
+.flr{display:grid;grid-template-columns:44px repeat(5,minmax(0,1fr));align-items:center;max-width:320px;margin:0 auto}.flr>span{font-size:14px}
+.flr button{width:100%;height:40px;display:grid;place-items:center}.flr button::after{content:"";width:22px;height:22px;border-radius:50%;background:var(--chip);border:1px solid var(--line)}
+.flr button.on::after{background:var(--acc);border-color:var(--acc)}
+button.hist{width:100%;text-align:left}.hr{display:flex;align-items:center;gap:8px}
 textarea{width:100%;min-height:64px;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px;font-size:16px;resize:vertical}
 .seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--chip);border-radius:12px;padding:3px;gap:3px}
 .seg button{min-height:40px;border-radius:9px;font-size:14px}
@@ -356,6 +367,33 @@ function header(){
   ${tab==='beans'?'<button class="cta" data-act="newbean">＋ 新豆入库</button>':tab==='brew'?'<button class="cta" data-act="brew">＋ 记一杯</button><button class="cta alt" data-act="check">打卡咖啡馆</button>':tab==='feed'&&FR.st==='ok'?'<button class="cta alt" data-act="friends">好友和邀请码</button>':''}`;
 }
 
+/* ---------- 风味图：存在冲煮 / 打卡记录的 fl 里，按 FL 的顺序，每项 0–5；全 0 当作没填，不存 ---------- */
+const FL=['酸度','甜感','花香','茶感','苦度'];
+const flOf=o=>{const l=o&&Array.isArray(o.fl)?o.fl:[];return FL.map((_,i)=>Math.max(0,Math.min(5,Math.round(+l[i]||0))))};
+const flHas=o=>flOf(o).some(n=>n>0),flSave=o=>flHas(o)?{fl:flOf(o)}:{};
+const flP=(i,n)=>{const a=(i*72-90)*Math.PI/180,R=64*n/5;return[100+R*Math.cos(a),94+R*Math.sin(a)]},flPoly=l=>l.map((n,i)=>flP(i,n).map(v=>v.toFixed(1)).join()).join(' ');
+const FLT=[[100,18],[176,70],[150,168],[50,168],[24,70]]; // 文字位置
+const flAlt=v=>'风味图：'+FL.map((t,i)=>t+' '+v[i]).join('，');
+function radar(v,tap){return`<svg class="rad${tap?' tap':''}" viewBox="0 6 200 168" role="img" aria-label="${flAlt(v)}"${tap?' data-act="flpt"':''}>${[5,4,3,2,1].map(n=>`<polygon class="g${n===5?' o':''}" points="${flPoly(FL.map(()=>n))}"/>`).join('')}${FL.map((_,i)=>{const p=flP(i,5);return`<path class="g" d="M100 94L${p[0].toFixed(1)} ${p[1].toFixed(1)}"/>`}).join('')}
+  <polygon class="a" points="${flPoly(v)}"/>${v.map((n,i)=>{const p=flP(i,n);return n?`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4"/>`:''}).join('')}${FL.map((t,i)=>`<text x="${FLT[i][0]}" y="${FLT[i][1]}">${t} <tspan>${v[i]||'–'}</tspan></text>`).join('')}</svg>`}
+const radMini=o=>flHas(o)?`<svg class="rad mini" viewBox="32 26 136 124" role="img" aria-label="${flAlt(flOf(o))}"><polygon class="g o" points="${flPoly(FL.map(()=>5))}"/><polygon class="a" points="${flPoly(flOf(o))}"/></svg>`:'';
+const flBox=o=>{const v=flOf(o);return`<div class="fl" id="flbox"><div id="flrad">${radar(v,true)}</div><div>${FL.map((t,i)=>`<div class="flr" role="group" aria-label="${t}"><span>${t}</span>${[1,2,3,4,5].map(n=>`<button data-act="flv" data-v="${i},${n}" class="${n<=v[i]?'on':''}" aria-pressed="${n===v[i]}" aria-label="${t} ${n} 分"></button>`).join('')}</div>`).join('')}</div></div>`};
+// 正在填的是哪一条：记一杯 F、打卡 B，或者点开的冲煮记录 RV（RV 每点一下直接保存）
+let RV=null;
+function flSet(i,n){const o=F||B||S.brews.find(r=>r.id===RV);if(!o)return;const v=flOf(o);v[i]=v[i]===n?0:n;if(v.some(x=>x))o.fl=v;else delete o.fl;
+  $('#flrad').innerHTML=radar(v,true);document.querySelectorAll('#flbox [data-act=flv]').forEach(b=>{const[j,m]=b.dataset.v.split(',').map(Number);b.classList.toggle('on',m<=v[j]);b.setAttribute('aria-pressed',m===v[j])});
+  if(!F&&!B){store();if(tab==='brew')render()}}
+// 直接点五边形：离哪个角近就算哪一项，离中心多远就是几分
+function flTap(el,e){if(!e.detail)return;const m=el.getScreenCTM();if(!m)return;const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(m.inverse()),x=p.x-100,y=p.y-94,d=Math.hypot(x,y);if(d<5)return;
+  const i=(Math.round((Math.atan2(y,x)*180/Math.PI+90)/72)+5)%5;flSet(i,Math.max(1,Math.min(5,Math.round(d/64*5))))}
+function sRec(id){const r=S.brews.find(x=>x.id===id);if(!r)return;const b=bean(r.beanId);RV=id;
+  openSheet(`<div class="phead"><h3>${esc(b?b.name:'已删除的豆')}</h3><button class="x" data-act="close" aria-label="关闭">×</button></div>
+  <div class="meta">${fmtD(r.at)} · ${esc(r.method)} · <span class="num">${r.dose}g : ${r.water}g · ${r.temp}° · ${esc(r.grind)} · ${mmss(r.time)}</span></div>
+  <div class="stars" style="font-size:20px;margin-top:8px">${stars(r.rating)}</div>
+  ${(r.tags||[]).length?`<div class="chips" style="margin-top:8px">${r.tags.map(t=>`<span class="pill p-old">${esc(t)}</span>`).join('')}</div>`:''}
+  ${r.note?`<div class="last" style="white-space:pre-wrap;overflow-wrap:anywhere">${esc(r.note)}</div>`:''}
+  <div class="lbl">风味图<span>点一下就保存，再点一次取消</span></div>${flBox(r)}`)}
+
 /* ---------- brew tab ---------- */
 function lastLine(r){return r?`<b>上次</b> ${esc(r.method)} · <span class="num">${r.dose}g : ${r.water}g</span>（${ratio(r.dose,r.water)}）· <span class="num">${r.temp}°</span> · ${esc(r.grind)} · <span class="num">${mmss(r.time)}</span> · <span class="stars">${stars(r.rating)}</span>`:'还没冲过，首次冲煮会用默认参数'}
 function week(){
@@ -369,7 +407,7 @@ function week(){
 let ckAll=false;
 const ckTags=k=>[...(k.origins||[]).map(o=>o.c+(o.r?' '+o.r:'')),k.farm,k.process,k.roaster].filter(Boolean);
 function ckRow(k){const d=new Date(k.at);return`<button class="hist" style="width:100%;text-align:left" data-act="ck" data-v="${esc(k.id)}"><div class="dt"><b class="num">${d.getDate()}</b>${d.getMonth()+1}月</div>
-  <div><div style="font-weight:500">${esc(shopName(k.shop))}</div><div class="meta">${[k.name,...ckTags(k),priceT(k)].filter(Boolean).map(esc).join(' · ')||esc((shopById(k.shop)||[])[2]||'')}</div></div><div class="stars">${k.rating?stars(k.rating):''}</div></button>`}
+  <div><div style="font-weight:500">${esc(shopName(k.shop))}</div><div class="meta">${[k.name,...ckTags(k),priceT(k)].filter(Boolean).map(esc).join(' · ')||esc((shopById(k.shop)||[])[2]||'')}</div></div><div class="hr">${radMini(k)}<div class="stars">${k.rating?stars(k.rating):''}</div></div></button>`}
 function vBrew(){
   const order={'p-best':0,'p-rest':1,'p-old':2};
   const act=S.beans.filter(b=>b.left>0).sort((a,b)=>order[status(a)[0]]-order[status(b)[0]]);
@@ -386,9 +424,9 @@ function vBrew(){
    <div><b class="num">${w.avg}</b><span>平均分</span></div><div><b class="num">${w.nc.length}</b><span>新产区</span></div></div>
    <button class="wbtn" data-act="weekcard">生成本周小结卡</button><button class="wbtn" style="margin-top:8px" data-act="year">${new Date().getFullYear()} 年度回顾</button></div>
   <h2>冲煮记录</h2><div class="card" style="padding:2px 14px">${hist.length?hist.map(r=>{const b=bean(r.beanId),d=new Date(r.at);return`
-  <div class="hist"><div class="dt"><b class="num">${d.getDate()}</b>${d.getMonth()+1}月</div>
+  <button class="hist" data-act="rec" data-v="${esc(r.id)}"><div class="dt"><b class="num">${d.getDate()}</b>${d.getMonth()+1}月</div>
   <div><div style="font-weight:500">${esc(b?b.name:'已删除的豆')}</div><div class="meta">${esc(r.method)} · <span class="num">${r.dose}:${r.water} · ${r.temp}° · ${mmss(r.time)}</span></div></div>
-  <div><div class="stars">${stars(r.rating)}</div><div class="vis">${VIS[r.vis][0]}</div></div></div>`}).join(''):'<div class="empty">还没有记录</div>'}</div>
+  <div class="hr">${radMini(r)}<div><div class="stars">${stars(r.rating)}</div><div class="vis">${VIS[r.vis][0]}</div></div></div></button>`}).join(''):'<div class="empty">还没有记录</div>'}</div>
   <h2>咖啡馆打卡${cks.length?`<span>共 ${cks.length} 次</span>`:''}</h2><div class="card" style="padding:2px 14px">${cks.length?cks.slice(0,ckAll?999:6).map(ckRow).join('')+(cks.length>6&&!ckAll?'<button class="sec" style="margin:8px 0" data-act="ckall">看全部</button>':''):'<div class="empty">去过喜欢的店？打个卡，点亮它</div>'}</div>
   ${S.sample?'<p class="sample">当前是示例数据，可在右上角「数据」里清空。</p>':''}`;
 }
@@ -798,7 +836,7 @@ const CURC={中国:'CNY','中国·香港':'HKD',中国香港:'HKD',香港:'HKD',
 const curOf=()=>B.cur!=null?B.cur:(x=>x&&x[3] in CURC?CURC[x[3]]:x?'':'CNY')(B.shop!=null&&shopById(B.shop));
 const priceT=k=>k.price?((CUR.find(c=>c[0]===(k.cur||''))||['','',''])[2]+k.price):'';
 function newCheck(shop){B={check:true,shop:shop||null,shopQ:'',name:'',origins:[],q:'',bc:'',roaster:'',roasterId:null,farm:'',process:'',price:'',cur:null,rating:0,note:'',date:ymd(day0()),ph:null,phUrl:'',had:false};sCheck()}
-async function editCheck(id){const k=checks().find(x=>x.id===id);if(!k)return;const b=B={check:true,edit:id,from:k.shop,shop:k.shop,shopQ:'',name:k.name||'',origins:(k.origins||[]).map(o=>({...o})),q:'',bc:((k.origins||[])[0]||{}).c||'',roaster:k.roaster||'',roasterId:k.roasterId||null,farm:k.farm||'',process:k.process||'',price:k.price||'',cur:k.price?k.cur||'':null,rating:k.rating||0,note:k.note||'',date:ymd(new Date(k.at)),at:k.at,ph:null,phUrl:'',had:!!k.photo,fr:k.fr,fr0:k.fr};sCheck();
+async function editCheck(id){const k=checks().find(x=>x.id===id);if(!k)return;const b=B={check:true,edit:id,from:k.shop,shop:k.shop,shopQ:'',name:k.name||'',origins:(k.origins||[]).map(o=>({...o})),q:'',bc:((k.origins||[])[0]||{}).c||'',roaster:k.roaster||'',roasterId:k.roasterId||null,farm:k.farm||'',process:k.process||'',price:k.price||'',cur:k.price?k.cur||'':null,rating:k.rating||0,...flSave(k),note:k.note||'',date:ymd(new Date(k.at)),at:k.at,ph:null,phUrl:'',had:!!k.photo,fr:k.fr,fr0:k.fr};sCheck();
   if(k.photo){const f=await phGet(id);if(f&&B===b&&b.had){b.phUrl=URL.createObjectURL(f);const e=$('#b-ph');if(e)e.innerHTML=phBox()}}}
 function shopChips(){if(B.shop!=null){const x=shopById(B.shop);return x?`<button class="chip" aria-pressed="true" data-act="bsdel">${esc(x[1])}${x[2]?' · '+esc(x[2]):''} ×</button>`:''}
   const chip=x=>`<button class="chip" data-act="bshop" data-v="${esc(x[0])}">${esc(x[1])} <span style="opacity:.6;font-size:12px">${esc(x[2]||x[3])}</span></button>`,q=nrm(B.shopQ);
@@ -815,6 +853,7 @@ function sCheck(){
   ${frSeg(B.fr)}
   <button class="save" data-act="savecheck">${B.edit?'保存修改':'打卡'}</button>
   <div class="lbl">评分</div><div class="starsel">${[1,2,3,4,5].map(i=>`<button data-act="star" data-v="${i}" class="${i<=B.rating?'on':''}" aria-label="${i}星">★</button>`).join('')}</div>
+  <div class="lbl">风味图<span>选填，再点一次取消</span></div>${flBox(B)}
   <div class="list" style="margin-top:8px"><label class="fld"><span>喝了什么</span><input id="b-name" class="s" data-b="name" value="${esc(B.name)}" placeholder="如：瑰夏手冲" autocomplete="off"></label>
   <label class="fld"><span>一句话感想</span><input id="b-note" class="s" data-b="note" value="${esc(B.note)}" placeholder="如：茉莉花香很明显" autocomplete="off"></label>
   <div class="g2"><label class="fld"><span>价格</span><input id="b-price" class="num" type="number" inputmode="decimal" min="0" step="any" data-b="price" value="${esc(B.price)}" placeholder="选填"></label>
@@ -839,7 +878,7 @@ function saveCheck(){
   const b=B,sh=b.shop,id=b.edit||'c'+uid(),now=new Date(),same=b.edit&&b.date===ymd(new Date(b.at));let at=same?b.at:Date.now();
   if(!same&&b.date&&b.date!==ymd(now)){const d=pday(b.date);d.setHours(12);at=Math.min(+d,Date.now())}
   const ro=litRo(b.roasterId),org=litDiff(litKeys(),b),old=S.visits[sh]||{},was=!!old.been;
-  const k={id,at,name:b.name.trim(),origins:b.origins.slice(),roaster:b.roaster.trim(),roasterId:b.roasterId||null,farm:b.farm||'',process:(b.process||'').trim(),...(+b.price>0?{price:+b.price,cur:curOf()}:{}),rating:b.rating,note:b.note.trim(),photo:!!(b.ph||b.had),...(b.fr?{fr:1}:{})};
+  const k={id,at,name:b.name.trim(),origins:b.origins.slice(),roaster:b.roaster.trim(),roasterId:b.roasterId||null,farm:b.farm||'',process:(b.process||'').trim(),...(+b.price>0?{price:+b.price,cur:curOf()}:{}),rating:b.rating,...flSave(b),note:b.note.trim(),photo:!!(b.ph||b.had),...(b.fr?{fr:1}:{})};
   if(b.edit){const f=S.visits[b.from];if(f){f.checks=(f.checks||[]).filter(x=>x.id!==id);if(b.from!==sh)fixVisit(b.from)}}
   const v=S.visits[sh]=S.visits[sh]||{};
   if(v.been&&!v.checks)v.base=1; // 旧版一键打卡过的，算作第 1 次
@@ -856,6 +895,7 @@ async function sCk(id){const k=checks().find(x=>x.id===id);if(!k)return;const sh
   <div class="meta">${[sh[2],sh[3],fmtD(k.at),priceT(k)].filter(Boolean).map(esc).join(' · ')}</div>
   <div id="ck-ph"></div>
   ${k.rating?`<div class="stars" style="font-size:20px;margin-top:8px">${stars(k.rating)}</div>`:''}
+  ${flHas(k)?`<div style="margin-top:10px">${radar(flOf(k))}</div>`:''}
   ${k.name?`<div class="bn" style="margin-top:8px">${esc(k.name)}</div>`:''}${k.note?`<div class="last">${esc(k.note)}</div>`:''}
   ${ckTags(k).length?`<div class="chips" style="margin-top:10px">${ckTags(k).map(t=>`<span class="pill p-best">${esc(t)}</span>`).join('')}</div>`:''}
   <button class="save" data-act="card" data-v="${esc(id)}">生成分享图</button>
@@ -1100,7 +1140,7 @@ function unFr(src){const i=src.indexOf(':'),t=src.slice(0,i),id=src.slice(i+1),s
 
 /* ---------- sheets ---------- */
 function openSheet(h){const s=$('#sheet');s.innerHTML=`<div class="panel" role="dialog" aria-modal="true"><div class="grab"></div>${h}</div>`;s.hidden=false}
-function closeSheet(){stopTimer();$('#sheet').hidden=true;$('#sheet').innerHTML='';F=null;B=null;CARD=null;pend=null}
+function closeSheet(){stopTimer();$('#sheet').hidden=true;$('#sheet').innerHTML='';F=null;B=null;RV=null;CARD=null;pend=null}
 
 function newBrew(beanId){
   const act=S.beans.filter(b=>b.left>0);
@@ -1124,6 +1164,7 @@ function sBrew(){
   <div class="timer"><div class="t num" id="tdisp">${mmss(F.time)}</div><button id="tbtn" data-act="timer">${tm.on?'停止':F.time?'继续':'开始计时'}</button>${F.time&&!tm.on?'<button class="ghost" data-act="treset">清零</button>':''}</div>
   <div class="hint">冲完点停止，时间自动填入。也可以不计时直接保存。</div>
   <div class="lbl">评分</div><div class="starsel">${[1,2,3,4,5].map(i=>`<button data-act="star" data-v="${i}" class="${i<=F.rating?'on':''}" aria-label="${i}星">★</button>`).join('')}</div>
+  <div class="lbl">风味图<span>选填，再点一次取消；也可以喝完再从记录里补</span></div>${flBox(F)}
   <div class="lbl">风味</div><div class="chips">${TAGS.map(t=>`<button class="chip" data-act="ftag" data-v="${t}" aria-pressed="${F.tags.has(t)}">${t}</button>`).join('')}</div>
   <div class="lbl">笔记</div><textarea id="f-note" data-f="note" placeholder="比如：降了一格，酸更圆了">${esc(F.note)}</textarea>
   <div class="lbl">这一杯谁能看到</div><div class="seg" style="grid-template-columns:repeat(${canFr()?4:3},1fr)">${Object.entries(VIS).filter(([k])=>k!=='friends'||canFr()).map(([k,v])=>`<button data-act="fvis" data-v="${k}" aria-pressed="${F.vis===k}">${v[0]}</button>`).join('')}</div>
@@ -1143,7 +1184,7 @@ function sBean(id){
   <div class="lbl">最佳配方</div><div class="last" style="margin-top:0">${best?lastLine(best).replace('<b>上次</b>','<b>最高分</b>'):'还没有记录'}</div>
   <div class="lbl">调整余量（称一下袋子）</div>
   <div class="row"><label class="fld" style="flex:1"><span>实际余量 g</span><input id="adj" class="num" type="number" inputmode="decimal" value="${b.left}"></label><button class="chip" style="min-height:52px" data-act="adj" data-v="${b.id}">更新</button></div>
-  <div class="lbl">记录</div><div class="card" style="padding:2px 14px">${rs.map(r=>{const d=new Date(r.at);return`<div class="hist"><div class="dt"><b class="num">${d.getDate()}</b>${d.getMonth()+1}月</div><div><div class="meta">${esc(r.method)} · <span class="num">${r.dose}:${r.water} · ${r.temp}° · ${esc(r.grind)} · ${mmss(r.time)}</span></div><div class="meta">${r.tags.map(esc).join(' · ')}</div></div><div class="stars">${stars(r.rating)}</div></div>`}).join('')||'<div class="empty">还没冲过</div>'}</div>`}
+  <div class="lbl">记录</div><div class="card" style="padding:2px 14px">${rs.map(r=>{const d=new Date(r.at);return`<button class="hist" data-act="rec" data-v="${esc(r.id)}"><div class="dt"><b class="num">${d.getDate()}</b>${d.getMonth()+1}月</div><div><div class="meta">${esc(r.method)} · <span class="num">${r.dose}:${r.water} · ${r.temp}° · ${esc(r.grind)} · ${mmss(r.time)}</span></div><div class="meta">${r.tags.map(esc).join(' · ')}</div></div><div class="hr">${radMini(r)}<div class="stars">${stars(r.rating)}</div></div></button>`}).join('')||'<div class="empty">还没冲过</div>'}</div>`}
   ${b.left>0?`<button class="save" data-act="brew" data-v="${b.id}">用这包豆记一杯</button>`:''}
   <button class="sec" data-act="editbean" data-v="${b.id}">编辑信息（名称、产地、烘焙商、日期…）</button>
   <button class="sec danger" data-act="delbean" data-v="${b.id}">${pend==='del'+b.id?'再点一次，确认删除这包豆和它的记录':'删除这包豆'}</button>`);
@@ -1245,12 +1286,15 @@ document.addEventListener('click',e=>{
     case 'fmeth':F.method=v;sBrew();break;
     case 'ftag':F.tags.has(v)?F.tags.delete(v):F.tags.add(v);el.setAttribute('aria-pressed',F.tags.has(v));break;
     case 'star':{const f=F||B;f.rating=B&&B.rating===+v?0:+v;document.querySelectorAll('.starsel button').forEach((b,i)=>b.classList.toggle('on',i<f.rating));break}
+    case 'flv':{const[i,n]=v.split(',').map(Number);flSet(i,n);break}
+    case 'flpt':flTap(el,e);break;
+    case 'rec':closeSheet();sRec(v);break;
     case 'fvis':F.vis=v;sBrew();break;
     case 'timer':if(tm.on){stopTimer();sBrew()}else{startTimer();el.textContent='停止'}break;
     case 'treset':F.time=0;sBrew();break;
     case 'savebrew':{
       stopTimer();const b=bean(F.beanId);if(!b||!(F.dose>0)){toast('请先选豆子并填粉量');break}
-      const rid=uid();S.brews.push({id:rid,beanId:b.id,method:F.method,dose:+F.dose,water:+F.water||0,temp:+F.temp||0,grind:F.grind,time:Math.round(F.time),rating:F.rating||3,tags:[...F.tags],note:F.note,vis:F.vis,at:Date.now()});if(F.vis==='friends')touch('brew:'+rid);
+      const rid=uid();S.brews.push({id:rid,beanId:b.id,method:F.method,dose:+F.dose,water:+F.water||0,temp:+F.temp||0,grind:F.grind,time:Math.round(F.time),rating:F.rating||3,...flSave(F),tags:[...F.tags],note:F.note,vis:F.vis,at:Date.now()});if(F.vis==='friends')touch('brew:'+rid);
       b.left=Math.max(0,Math.round((b.left-F.dose)*10)/10);store();closeSheet();tab='brew';render();
       toast(b.left>0?'已记录 · '+b.name+' 余 '+b.left+'g':'已记录 · '+b.name+' 喝完了，移到空袋墙');break}
     case 'bean':sBean(v);break;
@@ -1371,7 +1415,7 @@ document.addEventListener('change',async e=>{if(e.target.id==='m-pvs'&&MR){MR.pv
   if(B&&e.target.dataset.b){B[e.target.dataset.b]=e.target.value;if(e.target.id==='b-country'){const sc=$('.panel').scrollTop;sNewBean();$('.panel').scrollTop=sc}}});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('#sheet').hidden)closeSheet()});
 
-const APPV='0.6.0'; // 每次发布新版本：这里和 version.json 一起改
+const APPV='0.7.0'; // 每次发布新版本：这里和 version.json 一起改
 async function chkUpd(manual){try{const r=await fetch('/version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;const j=await r.json(),nw=!!(j.v&&j.v!==APPV);$('#upd').hidden=!nw;if(manual&&!nw)toast('已经是最新版 '+APPV)}catch(e){if(manual)toast('检查失败：连不上服务器')}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)chkUpd()});
 const MAPV='8'; // map.json 改了就加 1，避免浏览器用旧缓存
